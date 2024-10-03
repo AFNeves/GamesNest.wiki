@@ -16,6 +16,8 @@ Key features of GamesNest will include user registration and login, profile mana
 
 The platform’s business rules and technical requirements prioritize a smooth and reliable user experience. For example, when accounts are deleted, user-generated content such as reviews will be anonymized. The system will aim for fast response times (under 2 seconds), robust error handling, and scalability to support increasing traffic. Accessibility is also a key concern, ensuring that the platform is usable by individuals of all abilities and across different browsers. These considerations are essential to delivering a high-performance, inclusive, and reliable platform.
 
+For various user groups, GamesNest will offer features such as account management (including registration, login, profile editing, and account deletion with data anonymization), product search with full-text capabilities and filters, and browsing options by category. Users will be able to manage their shopping carts, complete secure checkouts, and maintain wishlists. Registered users can review products, receive personalized recommendations, and report inappropriate content. Order management tools will enable users to track and cancel orders, and receive notifications about payment status, price changes, and order updates. Administrators will have control over product listings, user purchases, order statuses, sales data, discounts, and system reports.
+
 ---
 
 ## A2: Actors and User stories
