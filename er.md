@@ -27,9 +27,17 @@ For various user groups, GamesNest will offer features such as account managemen
 
 ### 1. Actors
 
-> Diagram identifying actors and their relationships.  
-> Table identifying actors, including a brief description.
+| Identifier         | Description                                                                                     |
+|--------------------|-------------------------------------------------------------------------------------------------|
+| User               | A default user that has access to public information.                                            |
+| Visitors           | Users that can register themselves on the platform or Log-In in the system.                      |
+| Authenticated User | An Authenticated User that can add products to their wishlist or cart and checkout orders.        |
+| Buyer              | Buyers are an Authenticated User who had previously made a purchase, allowing them to check their previous purchases. |
+| Review Author      | An Authenticated User who had previously made a review and can edit/delete said reviews.          |
+| Administrator      | Administrator accounts responsible for managing users and managing activities on the website.    |
+| Google Oauth API   | External API that allows us to register or authenticate into the system with google accounts.     |
 
+![actorsLBAW.drawio](uploads/e758b03c3c7629243e08e374892161e2/actorsLBAW.drawio.png)
 
 ### 2. User Stories
 
