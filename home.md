@@ -1,6 +1,6 @@
-# Product name (e.g. MediaLibrary)
+# GamesNest
 
-> Project vision.
+GamesNest is an online marketplace designed for gamers to easily and securely buy digital game keys for platforms like Steam, Epic Games, and Origin. With a clean, user-friendly interface, it simplifies the shopping experience by offering essential features like reviews, personalized recommendations, and secure payments. Tailored for both casual and advanced users, GamesNest prioritizes accessibility and efficiency, making it the go-to platform for hassle-free game purchases.
 
 ## Project Components
 
@@ -11,14 +11,14 @@
 
 ## Artefacts Checklist
 
-* The artefacts checklist is available at: <docs.google.com/spreadsheets @ g.uporto>
+* The artefacts checklist is available at: [docs.google.com/spreadsheets](https://docs.google.com/spreadsheets/d/1OMP_jny0HgFBcwbVPytpfBxxblWqYwsO1TziV44ZpFE/edit?pli=1&gid=537406521#gid=537406521)
 
 ## Team
 
-* Group member 1 name, email
-* Group member 2 name, email
-* Group member 3 name, email
-* Group member 4 name, email
+* Afonso Neves, up202108884@up.pt
+* André Pinto, up202108856@up.pt
+* Beatriz Oliveira, up202204353@up.pt
+* Victor Velasco, up202401431@up.pt
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP24105, 03/10/2024
