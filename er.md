@@ -10,6 +10,12 @@ GamesNest is a platform being developed to provide a user-friendly experience fo
 
 The motivation behind GamesNest stems from the cluttered and overwhelming design of many existing digital game key marketplaces. These platforms often include distracting elements that encourage additional purchases, which can lead to confusion, especially for users with ADHD. To address this, GamesNest aims to provide a clean and easy-to-navigate interface that focuses on user comfort and simplicity. Along with a streamlined marketplace, the platform will include important features like product reviews, recommendations, and personalized user interfaces to enhance the shopping experience.
 
+The goal of GamesNest is to create an online shop tailored to the needs of video game enthusiasts, incorporating essential e-commerce functionalities. It will offer features that cater to both casual buyers and advanced users, with different levels of access based on the user type.
+
+Key features of GamesNest will include user registration and login, profile management, and a secure shopping cart system. The platform will serve both buyers and administrators, supporting account management, product browsing, and order tracking, as well as providing tools for effective system administration.
+
+The platform’s business rules and technical requirements prioritize a smooth and reliable user experience. For example, when accounts are deleted, user-generated content such as reviews will be anonymized. The system will aim for fast response times (under 2 seconds), robust error handling, and scalability to support increasing traffic. Accessibility is also a key concern, ensuring that the platform is usable by individuals of all abilities and across different browsers. These considerations are essential to delivering a high-performance, inclusive, and reliable platform.
+
 ---
 
 ## A2: Actors and User stories
