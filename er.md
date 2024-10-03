@@ -1,17 +1,16 @@
 # ER: Requirements Specification Component
 
-> Project vision.
+GamesNest is an online marketplace designed for gamers to easily and securely buy digital game keys for platforms like Steam, Epic Games, and Origin. With a clean, user-friendly interface, it simplifies the shopping experience by offering essential features like reviews, personalized recommendations, and secure payments. Tailored for both casual and advanced users, GamesNest prioritizes accessibility and efficiency, making it the go-to platform for hassle-free game purchases.
 
-## A1: Project Name
+## A1: Project Presentation
 
-> Goals, business context and environment.  
-> Motivation.  
-> Main features.  
-> User profiles.
+### Goals, Business Context, Motivation and Main Features.
 
+GamesNest is a platform being developed to provide a user-friendly experience for purchasing digital video game keys. Drawing inspiration from successful platforms like Eneba and G2A, GamesNest is designed to offer gamers a secure and efficient marketplace where they can buy game keys for popular platforms such as Steam, Epic Games, and Origin.
+
+The motivation behind GamesNest stems from the cluttered and overwhelming design of many existing digital game key marketplaces. These platforms often include distracting elements that encourage additional purchases, which can lead to confusion, especially for users with ADHD. To address this, GamesNest aims to provide a clean and easy-to-navigate interface that focuses on user comfort and simplicity. Along with a streamlined marketplace, the platform will include important features like product reviews, recommendations, and personalized user interfaces to enhance the shopping experience.
 
 ---
-
 
 ## A2: Actors and User stories
 
