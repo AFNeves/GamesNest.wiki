@@ -11,7 +11,7 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ## Artefacts Checklist
 
-* The artefacts checklist is available at: [docs.google.com/spreadsheets](https://docs.google.com/spreadsheets/d/1OMP_jny0HgFBcwbVPytpfBxxblWqYwsO1TziV44ZpFE/edit?pli=1&gid=537406521#gid=537406521)
+* The artefacts checklist is available at: [\<docs.google.com/spreadsheets @ g.uporto\>](https://docs.google.com/spreadsheets/d/1OMP_jny0HgFBcwbVPytpfBxxblWqYwsO1TziV44ZpFE/edit?pli=1&gid=537406521#gid=537406521)
 
 ## Team
 
