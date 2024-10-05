@@ -30,14 +30,14 @@ The following actor diagram and accompanying table provide a detailed overview o
 
 **Figure 1:** GamesNest Actors
 
-| Identifier          | Description                                                                                                        |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| User                | A default user that has access to public information.                                                              |
-| Visitors            | Users that can register themselves on the platform or Log-In in the system.                                        |
-| Registered Users    | Registered users who can log in, make purchases, manage profiles, and access personalized features.                |
-| Administrator       | System administrators responsible for managing the platform, including products, users, and orders.                |
-| Payment Gateway API | External service that processes payments securely during transactions between buyers and the platform.             |
-| OAuth API           | External service that handles user authentication and sign-in through third-party providers (e.g., Google, Steam). |
+| Identifier                   | Description                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| User                         | A default user that has access to public information.                                                              |
+| Visitors                     | Users that can register themselves on the platform or Log-In in the system.                                        |
+| Authenticated User           | Registered users who can log in, make purchases, manage profiles, and access personalized features.                |
+| Administrator                | System administrators responsible for managing the platform, including products, users, and orders.                |
+| Payment Gateway API          | External service that processes payments securely during transactions between buyers and the platform.             |
+| Authentication Proviader API | External service that handles user authentication and sign-in through third-party providers (e.g., Google, Steam). |
 
 **Table 1:** GamesNest Actors Description
 
@@ -49,7 +49,7 @@ The following section outlines the user stories for each actor in the system, de
 
 #### 2.2. Visitors
 
-#### 2.3. Registered Users
+#### 2.3. Authenticated User
 
 #### 2.4. Administrator
 
