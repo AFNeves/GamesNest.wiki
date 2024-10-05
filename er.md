@@ -18,9 +18,6 @@ GamesNest will offer various features tailored to different user groups. Visitor
 
 The platform’s business rules and technical requirements focus on delivering a smooth user experience. Deleted accounts will have their reviews anonymized. The system will ensure response times under 2 seconds, robust error handling, and scalability for growth. Accessibility is prioritized to support users of all abilities across various browsers, ensuring a high-performance and inclusive platform.
 
-
----
-
 ## A2: Actors and User stories
 
 This artifact contains the specification of the actors and their user stories. It outlines the key roles interacting with the system and describes the essential user interactions, helping guide the development team in prioritizing and estimating the effort required for implementation.
@@ -33,17 +30,28 @@ The following actor diagram and accompanying table provide a detailed overview o
 
 **Figure 1:** GamesNest Actors
 
-| Identifier          | Description                                                                                     |
-|---------------------|-------------------------------------------------------------------------------------------------|
-| User                | A default user that has access to public information.                                            |
-| Visitors            | Users that can register themselves on the platform or Log-In in the system.                      |
-| Authenticated Users | Registered users who can log in, make purchases, manage profiles, and access personalized features. |
-| Admins              | System administrators responsible for managing the platform, including products, users, and orders. |
-| Payment Gateway API | External service that processes payments securely during transactions between buyers and the platform. |
+| Identifier          | Description                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| User                | A default user that has access to public information.                                                              |
+| Visitors            | Users that can register themselves on the platform or Log-In in the system.                                        |
+| Registered Users    | Registered users who can log in, make purchases, manage profiles, and access personalized features.                |
+| Administrator       | System administrators responsible for managing the platform, including products, users, and orders.                |
+| Payment Gateway API | External service that processes payments securely during transactions between buyers and the platform.             |
 | OAuth API           | External service that handles user authentication and sign-in through third-party providers (e.g., Google, Steam). |
 
 **Table 1:** GamesNest Actors Description
+
 ### 2. User Stories
+
+The following section outlines the user stories for each actor in the system, detailing their interactions with the platform and highlighting the key functionalities they require to achieve their goals.
+
+#### 2.1. User
+
+#### 2.2. Visitors
+
+#### 2.3. Registered Users
+
+#### 2.4. Administrator
 
 > User stories organized by actor.  
 > For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
@@ -54,14 +62,6 @@ The following actor diagram and accompanying table provide a detailed overview o
 |  US01        | US Name 1 | High        | Ana Alice          | As an \<actor\>, I want to \<what\>, so that \<why\>. |
 |  US02        | US Name 2 | Medium      | John Silva         | As an \<actor\>, I want to \<what\>, so that \<why\>. |
 |  US03        | US Name 3 | Low         | Francisco Alves    | As an \<actor\>, I want to \<what\>, so that \<why\>. |
-
-
-#### 2.1. Actor 1
-
-#### 2.2. Actor 2
-
-#### 2.N. Actor n
-
 
 ### 3. Supplementary Requirements
 
