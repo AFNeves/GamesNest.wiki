@@ -23,23 +23,26 @@ The platform’s business rules and technical requirements focus on delivering a
 
 ## A2: Actors and User stories
 
-> Brief presentation of the artifact goals.
-
+This artifact contains the specification of the actors and their user stories. It outlines the key roles interacting with the system and describes the essential user interactions, helping guide the development team in prioritizing and estimating the effort required for implementation.
 
 ### 1. Actors
 
-| Identifier         | Description                                                                                     |
-|--------------------|-------------------------------------------------------------------------------------------------|
-| User               | A default user that has access to public information.                                            |
-| Visitors           | Users that can register themselves on the platform or Log-In in the system.                      |
-| Authenticated User | An Authenticated User that can add products to their wishlist or cart and checkout orders.        |
-| Buyer              | Buyers are an Authenticated User who had previously made a purchase, allowing them to check their previous purchases. |
-| Review Author      | An Authenticated User who had previously made a review and can edit/delete said reviews.          |
-| Administrator      | Administrator accounts responsible for managing users and managing activities on the website.    |
-| Google Oauth API   | External API that allows us to register or authenticate into the system with google accounts.     |
+The following actor diagram and accompanying table provide a detailed overview of the various actors interacting with the GamesNest system, outlining their roles and responsibilities within the platform.
 
-![actorsLBAW.drawio](uploads/e758b03c3c7629243e08e374892161e2/actorsLBAW.drawio.png)
+![actorsLBAW.drawio](A2-Actors.png)
 
+**Figure 1:** GamesNest Actors
+
+| Identifier          | Description                                                                                     |
+|---------------------|-------------------------------------------------------------------------------------------------|
+| User                | A default user that has access to public information.                                            |
+| Visitors            | Users that can register themselves on the platform or Log-In in the system.                      |
+| Authenticated Users | Registered users who can log in, make purchases, manage profiles, and access personalized features. |
+| Admins              | System administrators responsible for managing the platform, including products, users, and orders. |
+| Payment Gateway API | External service that processes payments securely during transactions between buyers and the platform. |
+| OAuth API           | External service that handles user authentication and sign-in through third-party providers (e.g., Google, Steam). |
+
+**Table 1:** GamesNest Actors Description
 ### 2. User Stories
 
 > User stories organized by actor.  
