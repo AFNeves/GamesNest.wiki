@@ -29,7 +29,7 @@ This artifact contains the specification of the actors and their user stories. I
 
 The following actor diagram and accompanying table provide a detailed overview of the various actors interacting with the GamesNest system, outlining their roles and responsibilities within the platform.
 
-![actorsLBAW.drawio](A2-Actors.png)
+![image](uploads/8bf54d27ecc74f02a2cbf534647e8944/image.png)
 
 **Figure 1:** GamesNest Actors
 
