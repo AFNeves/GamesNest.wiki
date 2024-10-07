@@ -60,7 +60,13 @@ The following section outlines the user stories for each actor in the system, de
 | US109      | Contextual Error Messages       | Medium   | Afonso      | As a User, I want to receive clear and relevant error messages while interacting with the platform, so I can easily understand what went wrong and how to correct any mistakes. |
 | US110      | Search over Multiple Attributes | Medium   | André       | As a User, I want to be able to search for products based on multiple attributes (e.g., title, platform, price), so that I can find products that best match my criteria.       |
 | US111      | Search Filtering                | Medium   | André       | As a User, I want to be able to apply filters (e.g., price range, platform, genre) to my search results, so that I can narrow down the results to fit my preferences.           |
+| US112      | About US                        | Medium   | Beatriz     | As a User, I want to be able to read information about the platform's history, so that I can understand its background and feel more confident in using the service.            |
+| US113      | FAQ                             | Medium   | Beatriz     | As a User, I want to be able to access the FAQ section, so that I can find answers to common questions about the platform and its features.                                     |
+| US114      | Main Feature List               | Medium   | Beatriz     | As a User, I want to see a list of the platform’s main features, so that I can understand what the platform offers and how it benefits me as a potential customer.              |
+| US115      | Contact Information             | Medium   | Beatriz     | As a User, I want to be able to view the platform’s contact information, so that I can easily reach out if I have questions or encounter issues while using the platform.       |
+| US116      | Placeholders in Form Inputs     | Medium   | Beatriz     | As a User, I want to see placeholders in form inputs, so that I can quickly understand what type of information is required.                                                    |
 | US118      | Ordering of Results             | Low      | André       | As a User, I want to be able to order search results by different criteria, so that I can view products in the order that matters most to me.                                   |
+| US119      | Best Sellers                    | Low      | Afonso      | As a User, I want to view a list of best-selling products, so that I can see which items are the most popular based on sales data.                                              |                                |
 
 **Table 2:** User's User Stories
 
