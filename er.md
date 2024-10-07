@@ -28,7 +28,7 @@ The following actor diagram and accompanying table provide a detailed overview o
 
 ![image](uploads/8bf54d27ecc74f02a2cbf534647e8944/image.png)
 
-**Figure 1:** GamesNest Actors
+**Figure 1:** GamesNest Actors.
 
 | Identifier                   | Description                                                                                                        |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -39,7 +39,7 @@ The following actor diagram and accompanying table provide a detailed overview o
 | Payment Gateway API          | External service that processes payments securely during transactions between buyers and the platform.             |
 | Authentication Proviader API | External service that handles user authentication and sign-in through third-party providers (e.g., Google, Steam). |
 
-**Table 1:** GamesNest Actors Description
+**Table 1:** GamesNest Actors Description.
 
 ### 2. User Stories
 
@@ -47,21 +47,45 @@ The following section outlines the user stories for each actor in the system, de
 
 #### 2.1. User
 
+| Identifier | Name                            | Priority | Responsible | Description                                                                                                                                                                     |
+| ---------- | ------------------------------- | -------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US101      | View Products List              | High     | Afonso      | As a User, I want to be able to view a list of available products, so that I can browse the platform’s offerings and find items of interest.                                    |
+| US102      | View Product Details            | High     | Afonso      | As a User, I want to be able to view detailed information about a product, so that I can make an informed decision before purchasing.                                           |
+| US107      | Browse Product Categories       | Medium   | Afonso      | As a User, I want to browse different product categories, so that I can easily navigate and explore products based on their type or genre.                                      |
+| US108      | View Product Reviews            | Medium   | Afonso      | As a User, I want to read reviews written by other customers about a product, so that I can evaluate its quality and suitability based on real user experiences.                |
+| US109      | Contextual Error Messages       | Medium   | Afonso      | As a User, I want to receive clear and relevant error messages while interacting with the platform, so I can easily understand what went wrong and how to correct any mistakes. |
+| US119      | Best Sellers                    | Low      | Afonso      | As a User, I want to view a list of best-selling products, so that I can see which items are the most popular based on sales data.                                              |
+
+**Table 2:** User's User Stories
+
 #### 2.2. Visitors
+
+
 
 #### 2.3. Authenticated User
 
+| Identifier | Name                             | Priority | Responsible | Description                                                                                                                                                                               |
+| ---------- | -------------------------------- | -------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US302      | View Profile                     | High     | Afonso      | As an Authenticated User, I want to be able to view my profile details (e.g., name, email, profile picture), so that I can review and manage my account information easily.               |
+| US303      | Edit Profile                     | High     | Afonso      | As an Authenticated User, I want to be able to edit my profile information (e.g., name, email, and password), so that I can keep my account details up-to-date and secure.                |
+| US304      | View Purchase History            | High     | Afonso      | As an Authenticated User, I want to be able to view my purchase history, so that I keep track of all my previous orders.                                                                  |
+| US305      | View Key Inventory               | High     | Afonso      | As an Authenticated User, I want to be able to view the keys of the games I have purchased, so that I can review the key I wish to do so.                                                 |
+| US307      | Recover Password                 | Medium   | Afonso      | As an Authenticated User, I want to be able to recover my password, so that I can regain access to my account.                                                                            |
+| US308      | Delete Account                   | Medium   | Afonso      | As an Authenticated User, I want to be able to delete my account, so that I can remove all my personal information from the platform.                                                     |
+| US309      | Support Profile Picture          | Medium   | Afonso      | As an Authenticated User, I want to be able to upload/change my profile picture, so that I can customize my account and better express my identity within the platform.                   |
+| US325      | Appeal for Unblock               | Low      | Afonso      | As an Authenticated User, I want to be able to submit an appeal to request a review of my account status, so that I can potentially regain full access to the platform's features.        |
+
+**Table 4:** Authenticated User's User Stories
+
 #### 2.4. Administrator
 
-> User stories organized by actor.  
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
-> Below is a template for presenting the user stories.
+| Identifier | Name                            | Priority | Responsible | Description                                                                                                                                                                 |
+| ---------- | ------------------------------- | -------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US401      | Administer User Accounts        | High     | Afonso      | As an Administrator, I want to be able to search, view, edit, and create user accounts, so that I can manage the user's account database more efficiently.                  |
+| US412      | Manage Product Discounts        | Low      | Afonso      | As an Administrator, I want to be able to manage product discounts, so that I can create promotional offers and attract more customers.                                     |
+| US413      | Manage Reports                  | Low      | Afonso      | As an Administrator, I want to be able to manage reports of inappropriate reviews, so that I can take appropriate actions, such as deleting the review or banning the user. |
 
-| Identifier   | Name      | Priority    | Responsible        | Description                                           |
-| ------------ | --------- | ----------- | ------------------ | ----------------------------------------------------- |
-|  US01        | US Name 1 | High        | Ana Alice          | As an \<actor\>, I want to \<what\>, so that \<why\>. |
-|  US02        | US Name 2 | Medium      | John Silva         | As an \<actor\>, I want to \<what\>, so that \<why\>. |
-|  US03        | US Name 3 | Low         | Francisco Alves    | As an \<actor\>, I want to \<what\>, so that \<why\>. |
+**Table 5:** Administrator's User Stories
 
 ### 3. Supplementary Requirements
 
