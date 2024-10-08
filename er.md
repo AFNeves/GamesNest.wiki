@@ -298,10 +298,37 @@ Here are the changes made to the different submissions of the document:
     *Afonso Machado Neves, (08/10/2024)*
     - Updated the Revision History format to the new standard.
 
+21. **v21 - Update er vic**
+    *Victor Bazaga Velasco, (08/10/2024)*
+    - Added the last version of the User Stories to the Wiki.
+
+22. **v22 - Update Technical Requeriments**
+    *Afonso Machado Neves, (08/10/2024)*
+    - Added an extra user story to the Authenticated User actor.
+    - Improved the Technical Requirements.
+
+23. **v23 - Added the SiteMap and A3 introduction text**
+    *Afonso Machado Neves, (08/10/2024)*
+    - Added an introduction text to the A3 section.
+    - Added the SiteMap image and introductory text to the Wiki.
+
+24. **v24 - Homepage wireframe uploaded**
+    *André Gonçalves Pinto, (08/10/2024)*
+    - Added an introduction text to the Wireframes section.
+    - Added the first Wireframe to the Wiki, and its description.
+
+25. **v25 - Uploaded final wireframe**
+    *Afonso Machado Neves, (08/10/2024)*
+    - Added the second and last Wireframe to the Wiki, and its description.
+
+26. **v26 - Update Review History**
+    *Afonso Machado Neves, (08/10/2024)*
+    - Updated the Revision History with the commits up to v25.
+
 ***
 GROUP24105, 08/10/2024
 
-* Afonso Neves, up202108884@up.pt
+* Afonso Neves, up202108884@up.pt (Editor)
 * André Pinto, up202108856@up.pt
 * Beatriz Oliveira, up202204353@up.pt
 * Victor Velasco, up202401431@up.pt
