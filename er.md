@@ -177,15 +177,13 @@ This section contains business rules, technical requirements and other non-funct
 
 ## A3: Information Architecture
 
-> Brief presentation of the artifact goals.
-
+The Information Architecture artifact provides an overview of the system's structure, focusing on content organization and user interface design. It includes a sitemap and wireframes for key screens, helping to identify user requirements, test interfaces, and enable iterative design improvements.
 
 ### 1. Sitemap
 
-> Sitemap presenting the overall structure of the web application.  
-> Each page must be identified in the sitemap.  
-> Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
+The GamesNest system is structured into various modules, each serving specific roles for users and administrators. At its core, the **Homepage** connects users to key sections such as **Static Pages** (FAQ, Contact Us, About Us, and Main Features), **Authentication Pages** (Login and Registration), and **Product Browsing Pages** (including Dynamic Promotions, Catalog, Product Page, and Search). Users can manage their purchases through **Purchase Pages** (Checkout and Shopping Cart) and their profiles, orders, key inventory, and wishlists via **User Pages**. **Admin Pages** offer tools for administrators to handle orders, product management, user accounts, and access reports.
 
+![A3_Sitemap](uploads/b737729d9fdcaeff62568216c80e3cd9/A3_Sitemap.png)
 
 ### 2. Wireframes
 
@@ -194,12 +192,24 @@ For the GamesNest system, the wireframes for the Homepage and the Product Page a
 #### UI01: Homepage
 
 ![Untitled](uploads/2d8b63453765118d2e90699dcac45894/Untitled.png)
+
 **Figure 2:** GamesNest Homepage.
 
 1. Direct access to the search feature.
 2. Trending games section showing in the main page.
 3. Access to the categories tab.
 4. Arrows to help navigate through the trending games.
+
+#### UI02: Product Page
+
+![ProductPage](uploads/5e15f53019f4dcaf50d699654eb77f68/ProductPage.png)
+
+**Figure 3:** GamesNest Product Page.
+
+1. Breadcrumbs to help to navigate the page.
+2. Button to wishlist the product.
+3. Button to add the product to the car.
+4. Arrows to help navigate through the game preview images.
 
 ## Revision History
 
