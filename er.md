@@ -120,10 +120,22 @@ The following section outlines the user stories for each actor in the system, de
 
 ### 3. Supplementary Requirements
 
-> Section including business rules, technical requirements, and restrictions.  
-> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
+This section contains business rules, technical requirements and other non-functional requirements on the project.
 
-#### 3.1. Business rules
+#### 3.1. Business Rules
+
+| Identifier | Name                       | Description                                                                                                                                                                                                  |
+| ---------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| BR01       | Administrator Accounts     | Administrator accounts are distinct from regular user accounts, granting full control over the platform, except they cannot purchase products, write reviews, or access users' personal payment information. |
+| BR02       | Data Anonymization         | When an account is deleted, all personal data is permanently removed, but any reviews or shared content from the user will remain anonymously attributed.                                                    |
+| BR03       | Pre-Order Policy           | Pre-orders are charged immediately upon purchase, and the game key is delivered on the release date.                                                                                                         |
+| BR04       | Review Policy              | Only users who have purchased a product are allowed to leave a review for that product.                                                                                                                      |
+| BR05       | Refund Policy              | Refunds are eligible only if the game activation key has not been viewed or accessed by the user.                                                                                                            |
+| BR06       | Discount Policy            | Discounts can be applied only once per order, and sale items are not eligible for further discounts.                                                                                                         |
+| BR07       | Purchase Limit Policy      | A user is limited to purchasing a specific quantity of the same game key per account to prevent bulk reselling and ensure fair access to all customers.                                                      |
+| BR08       | Shopping Cart Validade     | Visitor users' shopping carts expire after 24 hours of inactivity. Registered users’ carts are saved indefinitely until the items are purchased or removed.                                                  |
+
+**Table 6:** GamesNest Business Rules.
 
 #### 3.2. Technical requirements
 
