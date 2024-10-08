@@ -1,10 +1,10 @@
 # ER: Requirements Specification Component
 
-GamesNest is an online marketplace designed for gamers to easily and securely buy digital game keys for platforms like Steam, Epic Games, and Origin. With a clean, user-friendly interface, it simplifies the shopping experience by offering essential features like reviews, personalized recommendations, and secure payments. Tailored for both casual and advanced users, GamesNest prioritizes accessibility and efficiency, making it the go-to platform for hassle-free game purchases.
+GamesNest is an online marketplace designed for gamers to easily and securely buy digital game keys for platforms like Steam, Epic Games, and Origin. A clean, user-friendly interface, simplifies the shopping experience by offering essential features like reviews, personalized recommendations, and secure payments. Tailored for casual and advanced users, GamesNest prioritizes accessibility and efficiency, making it the go-to platform for hassle-free game purchases.
 
 ## A1: Project Presentation
 
-### Goals, Business Context, Motivation and Main Features.
+### Goals, Business Context, Motivation, and Main Features.
 
 GamesNest is a platform being developed to provide a user-friendly experience for purchasing digital video game keys. Drawing inspiration from successful platforms like Eneba and G2A, GamesNest is designed to offer gamers a secure and efficient marketplace where they can buy game keys for popular platforms such as Steam, Epic Games, and Origin.
 
@@ -14,13 +14,13 @@ The goal of GamesNest is to create an online shop tailored to the needs of video
 
 Key features of GamesNest will include user registration and login, profile management, and a secure shopping cart system. The platform will serve both buyers and administrators, supporting account management, product browsing, and order tracking, as well as providing tools for effective system administration.
 
-GamesNest will offer various features tailored to different user groups. Visitor users can browse products and manage shopping carts but cannot place orders. Authenticated users (those who have registered and logged in) will have access to additional features such as secure checkouts, creating and managing wishlists, reviewing products, receiving personalized recommendations, and reporting inappropriate content. They will also be able to track and cancel orders, and receive notifications about payment status, price changes, and order updates. Administrators will manage product listings, user purchases, order statuses, sales data, discounts, and system reports.
+GamesNest will offer various features tailored to different user groups. Visitor users can browse products and manage shopping carts but cannot place orders. Authenticated users (those who have registered and logged in) will have access to additional features such as secure checkouts, creating and managing wishlists, reviewing products, receiving personalized recommendations, and reporting inappropriate content. They will also be able to track and cancel orders and receive notifications about payment status, price changes, and order updates. Administrators will manage product listings, user purchases, order statuses, sales data, discounts, and system reports.
 
 The platform’s business rules and technical requirements focus on delivering a smooth user experience. Deleted accounts will have their reviews anonymized. The system will ensure response times under 2 seconds, robust error handling, and scalability for growth. Accessibility is prioritized to support users of all abilities across various browsers, ensuring a high-performance and inclusive platform.
 
 ## A2: Actors and User Stories
 
-This artifact contains the specification of the actors and their user stories. It outlines the key roles interacting with the system and describes the essential user interactions, helping guide the development team in prioritizing and estimating the effort required for implementation.
+This artifact contains the specifications of the actors and their user stories. It outlines the key roles interacting with the system and describes the essential user interactions, helping guide the development team in prioritizing and estimating the effort required for implementation.
 
 ### 1. Actors
 
@@ -33,7 +33,7 @@ The following actor diagram and accompanying table provide a detailed overview o
 | Identifier                   | Description                                                                                                        |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | User                         | A default user that has access to public information.                                                              |
-| Visitors                     | Users that can register themselves on the platform or Log-In in the system.                                        |
+| Visitors                     | Users that can register themselves on the platform or log in to the system.                                        |
 | Authenticated User           | Registered users who can log in, make purchases, manage profiles, and access personalized features.                |
 | Administrator                | System administrators responsible for managing the platform, including products, users, and orders.                |
 | Payment Gateway API          | External service that processes payments securely during transactions between buyers and the platform.             |
@@ -138,7 +138,7 @@ The following section outlines the user stories for each actor in the system, de
 
 ### 3. Supplementary Requirements
 
-This section contains business rules, technical requirements and other non-functional requirements on the project.
+This section contains business rules, technical requirements, and other non-functional requirements of the project.
 
 #### 3.1. Business Rules
 
@@ -162,7 +162,7 @@ This section contains business rules, technical requirements and other non-funct
 | **TR01**	 | **System Performance**                | **The platform must have a response time of less than 2 seconds to ensure smooth and efficient user interactions. <br><br> E-commerce websites thrive on user experience, and delays in loading times can cause frustration and potential cart abandonment. Since GamesNest aims to sell digital game keys, fast response times are vital for both browsing and checkout, ensuring a frictionless experience for users. Studies show that slow websites negatively affect sales and customer retention.** |                                    |
 | **TR02**   | **High Availability and Reliability** | **The platform must be available 24/7 with a minimum uptime of 99.9%, including robust error handling for external API failures. <br><br> As GamesNest will serve a global audience, consistent availability is essential for maintaining user satisfaction and preventing revenue loss. Frequent downtime could lead to missed opportunities, especially during peak gaming or sales periods.** |
 | **TR03**	 | **Security and Data Protection**      | **All data must be encrypted, personal information securely stored, and user inputs validated to prevent security breaches or attacks. <br><br> Security is paramount for any platform handling personal user data and financial transactions. As GamesNest involves payment gateways and stores sensitive information, the platform must secure user data and ensure compliance with regulations to avoid legal issues and maintain user trust.** |
-| TR04       | Accessability                         | The platform should adhere to web accessibility standards to ensure that people with disabilities can fully use the website, including features like screen reader support and keyboard navigation. |
+| TR04       | Accessibility                         | The platform should adhere to web accessibility standards to ensure that people with disabilities can fully use the website, including features like screen reader support and keyboard navigation. |
 
 **Table 7:** GamesNest Technical Rules.
 
@@ -196,7 +196,7 @@ For the GamesNest system, the wireframes for the Homepage and the Product Page a
 **Figure 2:** GamesNest Homepage.
 
 1. Direct access to the search feature.
-2. Trending games section showing in the main page.
+2. Trending games section showing on the main page.
 3. Access to the categories tab.
 4. Arrows to help navigate through the trending games.
 
@@ -233,7 +233,7 @@ Here are the changes made to the different submissions of the document:
 
 5. **v5 - Actors**  
    *André Gonçalves Pinto, (03/10/2024)*  
-   - Added the first version of the Actors diagram and table to the Wiki.
+   - Added the first version of the actor's diagram and table to the Wiki.
 
 6. **v6 - Update and refined er**  
    *Beatriz Filomena Remondes de Oliveira, (04/10/2024)*  
@@ -242,16 +242,16 @@ Here are the changes made to the different submissions of the document:
 7. **v7 - Update to the actors table**  
    *André Gonçalves Pinto, (05/10/2024)*  
    - Added the A2 introduction text.  
-   - Added the actors introduction text.  
-   - Updated the actors diagram and table.
+   - Added the actor's introduction text.  
+   - Updated the actor's diagram and table.
 
 8. **v8 - Fixed the actors table image**  
    *André Gonçalves Pinto, (05/10/2024)*  
-   - Fixed a mistake in the actors table image URL.
+   - Fixed a mistake in the actor's table image URL.
 
 9. **v9 - Added User Stories introduction text and fixed actor table naming**  
    *Afonso Machado Neves, (05/10/2024)*  
-   - Fixed the actors table naming mistake.  
+   - Fixed the actor's table naming mistake.  
    - Added the User Stories introduction text and sections.
 
 10. **v10 - Fix naming mistake**  
@@ -315,15 +315,19 @@ Here are the changes made to the different submissions of the document:
 24. **v24 - Homepage wireframe uploaded**
     *André Gonçalves Pinto, (08/10/2024)*
     - Added an introduction text to the Wireframes section.
-    - Added the first Wireframe to the Wiki, and its description.
+    - Added the first Wireframe to the Wiki and its description.
 
 25. **v25 - Uploaded final wireframe**
     *Afonso Machado Neves, (08/10/2024)*
-    - Added the second and last Wireframe to the Wiki, and its description.
+    - Added the second and last Wireframe to the Wiki and its description.
 
 26. **v26 - Update Review History**
     *Afonso Machado Neves, (08/10/2024)*
     - Updated the Revision History with the commits up to v25.
+
+27. **v27 - Final Update**
+    *Afonso Machado Neves, (08/10/2024)*
+    - Updated the ER document to its final version.
 
 ***
 GROUP24105, 08/10/2024
