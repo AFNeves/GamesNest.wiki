@@ -18,7 +18,7 @@ GamesNest will offer various features tailored to different user groups. Visitor
 
 The platform’s business rules and technical requirements focus on delivering a smooth user experience. Deleted accounts will have their reviews anonymized. The system will ensure response times under 2 seconds, robust error handling, and scalability for growth. Accessibility is prioritized to support users of all abilities across various browsers, ensuring a high-performance and inclusive platform.
 
-## A2: Actors and User stories
+## A2: Actors and User Stories
 
 This artifact contains the specification of the actors and their user stories. It outlines the key roles interacting with the system and describes the essential user interactions, helping guide the development team in prioritizing and estimating the effort required for implementation.
 
@@ -37,9 +37,13 @@ The following actor diagram and accompanying table provide a detailed overview o
 | Authenticated User           | Registered users who can log in, make purchases, manage profiles, and access personalized features.                |
 | Administrator                | System administrators responsible for managing the platform, including products, users, and orders.                |
 | Payment Gateway API          | External service that processes payments securely during transactions between buyers and the platform.             |
-| Authentication Provider API | External service that handles user authentication and sign-in through third-party providers (e.g., Google, Steam). |
+| Authentication Provider API  | External service that handles user authentication and sign-in through third-party providers (e.g., Google, Steam). |
 
 **Table 1:** GamesNest Actors Description.
+
+### 2. User Stories
+
+The following section outlines the user stories for each actor in the system, detailing their interactions with the platform and highlighting the key functionalities they require to achieve their goals.
 
 #### 2.1. User
 
@@ -108,6 +112,7 @@ The following actor diagram and accompanying table provide a detailed overview o
 | US324      | Manage Multiple Payment Methods  | Low      | André       | As an Authenticated User, I want to be able to add or remove multiple payment methods, so that I can choose my preferred payment option at checkout.                                      |
 | US325      | Appeal for Unblock               | Low      | Afonso      | As an Authenticated User, I want to be able to submit an appeal to request a review of my account status, so that I can potentially regain full access to the platform's features.        |
 | US326      | Report Review                    | Low      | Beatriz     | As an Authenticated User, I want to be able to report inappropriate reviews, so that I can help maintain the integrity of the product feedback system.                                    |
+| US327      | Preordering Games                | Low      | Beatriz     | As an Authenticated User, I want to be able to preorder upcoming games, so that I can reserve a copy in advance and receive it as soon as it is released.                                 |
 
 **Table 4:** Authenticated User's User Stories
 
@@ -124,13 +129,12 @@ The following actor diagram and accompanying table provide a detailed overview o
 | US407      | Manage Products Stock           | Medium   | Victor      | As an Administrator, I want to be able to add or remove product keys, so that I can maintain accurate inventory management and ensure the availability of products.         |
 | US408      | Manage Product Categories       | Medium   | Victor      | As an Administrator, I want to be able to manage product categories, so that I can organize products effectively for easier navigation.                                     |
 | US409      | View Users’ Purchase History    | Medium   | Victor      | As an Administrator, I want to be able to view users’ purchase history, so that I can analyze buying trends and assist with customer service.                               |
-| US410      | Manage Order Status             | Medium   | Victor      | As an Administrator, I want to be able to manage the status of orders, so that I can mannualy update users on their order progress.                                         |
+| US410      | Manage Order Status             | Medium   | Victor      | As an Administrator, I want to be able to manage the status of orders, so that I can manually update users on their order progress.                                         |
 | US411      | View Sales Statistics           | Low      | André       | As an Administrator, I want to view detailed sales statistics, so that I can analyze the platform's financial performance and make informed business decisions.             |
 | US412      | Manage Product Discounts        | Low      | Afonso      | As an Administrator, I want to be able to manage product discounts, so that I can create promotional offers and attract more customers.                                     |
 | US413      | Manage Reports                  | Low      | Afonso      | As an Administrator, I want to be able to manage reports of inappropriate reviews, so that I can take appropriate actions, such as deleting the review or banning the user. |
 
 **Table 5:** Administrator's User Stories
-
 
 ### 3. Supplementary Requirements
 
@@ -153,11 +157,12 @@ This section contains business rules, technical requirements and other non-funct
 
 #### 3.2. Technical requirements
 
-| Identifier | Name                 | Description                                                                                                                                    |
-| ---------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| TR01	     | Performance          | The system must maintain a response time of under 2 seconds to ensure a seamless user experience.                                              |
-| TR02	     | Reliability & Uptime | The platform must be available 24/7 with a minimum uptime of 99.9%, including robust error handling for external API failures.                 |
-| TR03	     | Security             | All data must be encrypted, personal information securely stored, and user inputs validated to prevent security breaches or attacks. |
+| Identifier | Name                                  | Description                                                                                                                          |
+| ---------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **TR01**	 | **System Performance**                | **The platform must have a response time of less than 2 seconds to ensure smooth and efficient user interactions. <br><br> E-commerce websites thrive on user experience, and delays in loading times can cause frustration and potential cart abandonment. Since GamesNest aims to sell digital game keys, fast response times are vital for both browsing and checkout, ensuring a frictionless experience for users. Studies show that slow websites negatively affect sales and customer retention.** |                                    |
+| **TR02**   | **High Availability and Reliability** | **The platform must be available 24/7 with a minimum uptime of 99.9%, including robust error handling for external API failures. <br><br> As GamesNest will serve a global audience, consistent availability is essential for maintaining user satisfaction and preventing revenue loss. Frequent downtime could lead to missed opportunities, especially during peak gaming or sales periods.** |
+| **TR03**	 | **Security and Data Protection**      | **All data must be encrypted, personal information securely stored, and user inputs validated to prevent security breaches or attacks. <br><br> Security is paramount for any platform handling personal user data and financial transactions. As GamesNest involves payment gateways and stores sensitive information, the platform must secure user data and ensure compliance with regulations to avoid legal issues and maintain user trust.** |
+| TR04       | Accessability                         | The platform should adhere to web accessibility standards to ensure that people with disabilities can fully use the website, including features like screen reader support and keyboard navigation. |
 
 **Table 7:** GamesNest Technical Rules.
 
@@ -165,7 +170,7 @@ This section contains business rules, technical requirements and other non-funct
 
 | Identifier | Name                  | Description                                                                                                                                                                        | 
 | ---------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | 
-| R01        | Deadlines             | The system must contain all the essential features by the 27th of November. The system must be completely functional by the 18th of December.                                       |
+| R01        | Deadlines             | The system must contain all the essential features by the 27th of November. The system must be completely functional by the 18th of December.                                      |
 | R02        | Media Types Supported | The platform exclusively supports digital game key sales for platforms like Steam, Epic Games, and Origin. Physical goods or non-game digital products are not available for sale. |
 
 **Table 8:** GamesNest Restrictions.
