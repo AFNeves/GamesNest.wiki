@@ -37,7 +37,7 @@ The following actor diagram and accompanying table provide a detailed overview o
 | Authenticated User           | Registered users who can log in, make purchases, manage profiles, and access personalized features.                |
 | Administrator                | System administrators responsible for managing the platform, including products, users, and orders.                |
 | Payment Gateway API          | External service that processes payments securely during transactions between buyers and the platform.             |
-| Authentication Proviader API | External service that handles user authentication and sign-in through third-party providers (e.g., Google, Steam). |
+| Authentication Provider API | External service that handles user authentication and sign-in through third-party providers (e.g., Google, Steam). |
 
 **Table 1:** GamesNest Actors Description.
 
@@ -133,17 +133,25 @@ This section contains business rules, technical requirements and other non-funct
 | BR05       | Refund Policy              | Refunds are eligible only if the game activation key has not been viewed or accessed by the user.                                                                                                            |
 | BR06       | Discount Policy            | Discounts can be applied only once per order, and sale items are not eligible for further discounts.                                                                                                         |
 | BR07       | Purchase Limit Policy      | A user is limited to purchasing a specific quantity of the same game key per account to prevent bulk reselling and ensure fair access to all customers.                                                      |
-| BR08       | Shopping Cart Validade     | Visitor users' shopping carts expire after 24 hours of inactivity. Registered users’ carts are saved indefinitely until the items are purchased or removed.                                                  |
+| BR08       | Shopping Cart Validity     | Visitor users' shopping carts expire after 24 hours of inactivity. Registered users’ carts are saved indefinitely until the items are purchased or removed.                                                  |
 
 **Table 6:** GamesNest Business Rules.
 
 #### 3.2. Technical requirements
 
+| Identifier | Name                 | Description                                                                                                                                    |
+| ---------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| TR01	     | Performance          | The system must maintain a response time of under 2 seconds to ensure a seamless user experience.                                              |
+| TR02	     | Reliability & Uptime | The platform must be available 24/7 with a minimum uptime of 99.9%, including robust error handling for external API failures.                 |
+| TR03	     | Security             | All data must be encrypted, personal information securely stored, and user inputs validated to prevent security breaches or attacks. |
+
+**Table 7:** GamesNest Technical Rules.
+
 #### 3.3. Restrictions
 
 | Identifier | Name                  | Description                                                                                                                                                                        | 
 | ---------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | 
-| R01        | Deadlines             | The system must contain all the essential features by the 27th of November. The system must be completly functional by the 18th of December.                                       |
+| R01        | Deadlines             | The system must contain all the essential features by the 27th of November. The system must be completely functional by the 18th of December.                                       |
 | R02        | Media Types Supported | The platform exclusively supports digital game key sales for platforms like Steam, Epic Games, and Origin. Physical goods or non-game digital products are not available for sale. |
 
 **Table 8:** GamesNest Restrictions.
