@@ -41,10 +41,6 @@ The following actor diagram and accompanying table provide a detailed overview o
 
 **Table 1:** GamesNest Actors Description.
 
-### 2. User Stories
-
-The following section outlines the user stories for each actor in the system, detailing their interactions with the platform and highlighting the key functionalities they require to achieve their goals.
-
 #### 2.1. User
 
 | Identifier | Name                            | Priority | Responsible | Description                                                                                                                                                                     |
@@ -65,19 +61,28 @@ The following section outlines the user stories for each actor in the system, de
 | US114      | Main Feature List               | Medium   | Beatriz     | As a User, I want to see a list of the platform’s main features, so that I can understand what the platform offers and how it benefits me as a potential customer.              |
 | US115      | Contact Information             | Medium   | Beatriz     | As a User, I want to be able to view the platform’s contact information, so that I can easily reach out if I have questions or encounter issues while using the platform.       |
 | US116      | Placeholders in Form Inputs     | Medium   | Beatriz     | As a User, I want to see placeholders in form inputs, so that I can quickly understand what type of information is required.                                                    |
+| US117      | Contextual Help                 | Medium   | Victor      | As a User, I want to access contextual help when using the platform, so that I can better understand how to use its features without needing external assistance.               |
 | US118      | Ordering of Results             | Low      | André       | As a User, I want to be able to order search results by different criteria, so that I can view products in the order that matters most to me.                                   |
-| US119      | Best Sellers                    | Low      | Afonso      | As a User, I want to view a list of best-selling products, so that I can see which items are the most popular based on sales data.                                              |                                |
+| US119      | Best Sellers                    | Low      | Afonso      | As a User, I want to view a list of best-selling products, so that I can see which items are the most popular based on sales data.                                              |
+| US120      | Change Language                 | Low      | Victor      | As a User, I want to be able to change the platform's language, so that I can navigate and interact with the website in my preferred language.                                  |
+| US121      | Subscribe to Newsletter         | Low      | Victor      | As a User, I want to be able to subscribe to the website's newsletter, so that I can receive updates, promotions, and news directly to my email.                                |
 
 **Table 2:** User's User Stories
 
 #### 2.2. Visitors
 
+| Identifier | Name         | Priority | Responsible | Description                                                                                                                                                          |
+| ---------- | ------------ | -------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US201      | Login        | High     | Victor      | As a Visitor, I want to be able to log in to the platform, so that I can access my account and utilize the features available to registered users.                   |
+| US202      | Registration | High     | Victor      | As a Visitor, I want to be able to register a new account, so that I can become a registered user and access the features specifically available to this user group. |
 
+**Table 3:** Visitor's User Stories
 
 #### 2.3. Authenticated User
 
 | Identifier | Name                             | Priority | Responsible | Description                                                                                                                                                                               |
 | ---------- | -------------------------------- | -------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US301      | Logout                           | High     | Victor      | As an Authenticated User, I want to be able to log out of my account, so that I can ensure my session is securely closed, protecting my personal information on shared or public devices. |
 | US302      | View Profile                     | High     | Afonso      | As an Authenticated User, I want to be able to view my profile details (e.g., name, email, profile picture), so that I can review and manage my account information easily.               |
 | US303      | Edit Profile                     | High     | Afonso      | As an Authenticated User, I want to be able to edit my profile information (e.g., name, email, and password), so that I can keep my account details up-to-date and secure.                |
 | US304      | View Purchase History            | High     | Afonso      | As an Authenticated User, I want to be able to view my purchase history, so that I keep track of all my previous orders.                                                                  |
@@ -96,11 +101,13 @@ The following section outlines the user stories for each actor in the system, de
 | US317      | Review Product                   | Medium   | Beatriz     | As an Authenticated User, I want to be able to write reviews for products I have purchased, so that I can provide helpful feedback to other users.                                        |
 | US318      | Edit Review                      | Medium   | Beatriz     | As an Authenticated User, I want to be able to edit my reviews, so that I can update my feedback if I gain new insights or experiences after my initial review.                           |
 | US319      | Remove Review                    | Medium   | Beatriz     | As an Authenticated User, I want to be able to remove my reviews, so that I can delete my feedback if I no longer stand by my original statements.                                        |
+| US320      | Add Product to Wishlist          | Medium   | Victor      | As an Authenticated User, I want to be able to add products to my wishlist, so that I can save items for future consideration.                                                            |
+| US321      | Manage Wishlist                  | Medium   | Victor      | As an Authenticated User, I want to be able to manage my wishlist, so that I can organize or remove items based on my changing preferences.                                               |
 | US322      | Have Product Recommendations     | Low      | André       | As an Authenticated User, I want to receive personalized product recommendations, so that I can discover new items that match my interests.                                               |
 | US323      | Use Account Credits              | Low      | André       | As an Authenticated User, I want to be able to use my account credits during checkout, so that I can apply them to reduce the total amount of my purchase.                                |
 | US324      | Manage Multiple Payment Methods  | Low      | André       | As an Authenticated User, I want to be able to add or remove multiple payment methods, so that I can choose my preferred payment option at checkout.                                      |
 | US325      | Appeal for Unblock               | Low      | Afonso      | As an Authenticated User, I want to be able to submit an appeal to request a review of my account status, so that I can potentially regain full access to the platform's features.        |
-| US326      | Report Review                    | Low      | Beatriz     | As an Authenticated User, I want to be able to report inappropriate reviews, so that I can help maintain the integrity of the product feedback system.                                    |       |
+| US326      | Report Review                    | Low      | Beatriz     | As an Authenticated User, I want to be able to report inappropriate reviews, so that I can help maintain the integrity of the product feedback system.                                    |
 
 **Table 4:** Authenticated User's User Stories
 
@@ -112,11 +119,18 @@ The following section outlines the user stories for each actor in the system, de
 | US402      | Administrator Accounts          | Medium   | André       | As an Administrator, I want to have a dedicated administrator account, so that I can manage the platform's operations without the limitations of regular user accounts.     |
 | US403      | Block and Unblock User Accounts | Medium   | André       | As an Administrator, I want to be able to block and unblock user accounts, so that I can moderate user behavior and ensure platform rules are followed.                     |
 | US404      | Delete User Accounts            | Medium   | André       | As an Administrator, I want to be able to delete user accounts, so that I can remove inactive or misconducting users from the platform.                                     |
+| US405      | Add / Remove Product Listing    | Medium   | Victor      | As an Administrator, I want to be able to add or remove products from the platform, so that I can manage the catalog and ensure it stays up-to-date.                        |
+| US406      | Edit Product Information        | Medium   | Victor      | As an Administrator, I want to be able to edit product information, so that I can ensure the information about a product remains accurate and appealing to users.           |
+| US407      | Manage Products Stock           | Medium   | Victor      | As an Administrator, I want to be able to add or remove product keys, so that I can maintain accurate inventory management and ensure the availability of products.         |
+| US408      | Manage Product Categories       | Medium   | Victor      | As an Administrator, I want to be able to manage product categories, so that I can organize products effectively for easier navigation.                                     |
+| US409      | View Users’ Purchase History    | Medium   | Victor      | As an Administrator, I want to be able to view users’ purchase history, so that I can analyze buying trends and assist with customer service.                               |
+| US410      | Manage Order Status             | Medium   | Victor      | As an Administrator, I want to be able to manage the status of orders, so that I can mannualy update users on their order progress.                                         |
 | US411      | View Sales Statistics           | Low      | André       | As an Administrator, I want to view detailed sales statistics, so that I can analyze the platform's financial performance and make informed business decisions.             |
 | US412      | Manage Product Discounts        | Low      | Afonso      | As an Administrator, I want to be able to manage product discounts, so that I can create promotional offers and attract more customers.                                     |
 | US413      | Manage Reports                  | Low      | Afonso      | As an Administrator, I want to be able to manage reports of inappropriate reviews, so that I can take appropriate actions, such as deleting the review or banning the user. |
 
 **Table 5:** Administrator's User Stories
+
 
 ### 3. Supplementary Requirements
 
