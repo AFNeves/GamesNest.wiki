@@ -181,8 +181,9 @@ Changes made to the first submission:
 1. ...
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP24105, 08/10/2024
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Afonso Neves, up202108884@up.pt
+* André Pinto, up202108856@up.pt
+* Beatriz Oliveira, up202204353@up.pt
+* Victor Velasco, up202401431@up.pt
