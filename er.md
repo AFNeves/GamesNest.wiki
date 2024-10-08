@@ -127,7 +127,7 @@ This section contains business rules, technical requirements and other non-funct
 | Identifier | Name                       | Description                                                                                                                                                                                                  |
 | ---------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | BR01       | Administrator Accounts     | Administrator accounts are distinct from regular user accounts, granting full control over the platform, except they cannot purchase products, write reviews, or access users' personal payment information. |
-| BR02       | Data Anonymization         | When an account is deleted, all personal data is permanently removed, but any reviews or shared content from the user will remain anonymously attributed.                                                    |
+| BR02       | Data Anonymization         | When an account is deleted, all personal data is permanently removed. However, any reviews or shared content from the user will remain anonymously attributed.                                                    |
 | BR03       | Pre-Order Policy           | Pre-orders are charged immediately upon purchase, and the game key is delivered on the release date.                                                                                                         |
 | BR04       | Review Policy              | Only users who have purchased a product are allowed to leave a review for that product.                                                                                                                      |
 | BR05       | Refund Policy              | Refunds are eligible only if the game activation key has not been viewed or accessed by the user.                                                                                                            |
@@ -141,9 +141,12 @@ This section contains business rules, technical requirements and other non-funct
 
 #### 3.3. Restrictions
 
+| Identifier | Name                  | Description                                                                                                                                                                        | 
+| ---------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | 
+| R01        | Deadlines             | The system must contain all the essential features by the 27th of November. The system must be completly functional by the 18th of December.                                       |
+| R02        | Media Types Supported | The platform exclusively supports digital game key sales for platforms like Steam, Epic Games, and Origin. Physical goods or non-game digital products are not available for sale. |
 
----
-
+**Table 8:** GamesNest Restrictions.
 
 ## A3: Information Architecture
 
