@@ -177,15 +177,13 @@ This section contains business rules, technical requirements and other non-funct
 
 ## A3: Information Architecture
 
-> Brief presentation of the artifact goals.
-
+The Information Architecture artifact provides an overview of the system's structure, focusing on content organization and user interface design. It includes a sitemap and wireframes for key screens, helping to identify user requirements, test interfaces, and enable iterative design improvements.
 
 ### 1. Sitemap
 
-> Sitemap presenting the overall structure of the web application.  
-> Each page must be identified in the sitemap.  
-> Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
+The GamesNest system is structured into various modules, each serving specific roles for users and administrators. At its core, the **Homepage** connects users to key sections such as **Static Pages** (FAQ, Contact Us, About Us, and Main Features), **Authentication Pages** (Login and Registration), and **Product Browsing Pages** (including Dynamic Promotions, Catalog, Product Page, and Search). Users can manage their purchases through **Purchase Pages** (Checkout and Shopping Cart) and their profiles, orders, key inventory, and wishlists via **User Pages**. **Admin Pages** offer tools for administrators to handle orders, product management, user accounts, and access reports.
 
+![A3_Sitemap](uploads/000029e2ee260c0bd986f46658ad01a9/A3_Sitemap.png)
 
 ### 2. Wireframes
 
