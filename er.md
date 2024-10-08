@@ -186,103 +186,88 @@ This section contains business rules, technical requirements and other non-funct
 
 Here are the changes made to the different submissions of the document:
 
-### v19 - Updated the Revision History
-Afonso Machado Neves, (08/10/2024)
+1. **v1 - Create er**  
+   *Afonso Machado Neves, (03/10/2024)*  
+   - Added the ER template to the Wiki.
 
-1. Updated the Revision History with the commits up to v18.
+2. **v2 - A1 Product Vision and Motivation**  
+   *Afonso Machado Neves, (03/10/2024)*  
+   - Added the Product Vision and Motivation to the A1 text.
 
-### v18 - Added the Technical Requeriments
-Afonso Machado Neves, (08/10/2024)
+3. **v3 - Update er**  
+   *André Gonçalves Pinto, (03/10/2024)*  
+   - Added the Project Goals, Key Features, and Supplementary Requirements to the A1 text.
 
-1. Added the Technical Requeriments to the Wiki.
+4. **v4 - A1 user profiles**  
+   *Victor Bazaga Velasco, (03/10/2024)*  
+   - Added the User Profiles to the A1 text.
 
-### v17 - Update team information
-Afonso Machado Neves, (08/10/2024)
+5. **v5 - Actors**  
+   *André Gonçalves Pinto, (03/10/2024)*  
+   - Added the first version of the Actors diagram and table to the Wiki.
 
-1. Updated the team information.
+6. **v6 - Update and refined er**  
+   *Beatriz Filomena Remondes de Oliveira, (04/10/2024)*  
+   - Improvements to the A1 text.
 
-### v16 - Added Project Restrictions
-Afonso Machado Neves, (08/10/2024)
+7. **v7 - Update to the actors table**  
+   *André Gonçalves Pinto, (05/10/2024)*  
+   - Added the A2 introduction text.  
+   - Added the actors introduction text.  
+   - Updated the actors diagram and table.
 
-1. Added the Project Restrictions to the Wiki.
+8. **v8 - Fixed the actors table image**  
+   *André Gonçalves Pinto, (05/10/2024)*  
+   - Fixed a mistake in the actors table image URL.
 
-### v15 - Added the Business Rules
-Afonso Machado Neves, (08/10/2024)
+9. **v9 - Added User Stories introduction text and fixed actor table naming**  
+   *Afonso Machado Neves, (05/10/2024)*  
+   - Fixed the actors table naming mistake.  
+   - Added the User Stories introduction text and sections.
 
-1. Added the Business Rules to the Wiki.
+10. **v10 - Fix naming mistake**  
+    *Afonso Machado Neves, (05/10/2024)*  
+    - Fixed a naming mistake.
 
-### v14 - Updated table 2.3
-Beatriz Filomena Remondes de Oliveira, (07/10/2024)
+11. **v11 - Added user stories - Afonso**  
+    *Afonso Machado Neves, (07/10/2024)*  
+    - Added the first version of the User Stories to the Wiki.
 
-1. Added the rest of third version of the User Stories to the Wiki.
+12. **v12 - Some more User Stories added**  
+    *André Gonçalves Pinto, (07/10/2024)*  
+    - Added the second version of the User Stories to the Wiki.
 
-### v13 - updated users table
-Beatriz Filomena Remondes de Oliveira, (07/10/2024)
+13. **v13 - Updated users table**  
+    *Beatriz Filomena Remondes de Oliveira, (07/10/2024)*  
+    - Added the third version of the User Stories to the Wiki.
 
-1. Added the third version of the User Stories to the Wiki.
+14. **v14 - Updated table 2.3**  
+    *Beatriz Filomena Remondes de Oliveira, (07/10/2024)*  
+    - Added the rest of the third version of the User Stories to the Wiki.
 
-### v12 - Some more User Stories added
-André Gonçalves Pinto, (07/10/2024)
+15. **v15 - Added the Business Rules**  
+    *Afonso Machado Neves, (08/10/2024)*  
+    - Added the Business Rules to the Wiki.
 
-1. Added the second version of the User Stories to the Wiki.
+16. **v16 - Added Project Restrictions**  
+    *Afonso Machado Neves, (08/10/2024)*  
+    - Added the Project Restrictions to the Wiki.
 
-### v11 - Added user stories - Afonso
-Afonso Machado Neves, (07/10/2024)
+17. **v17 - Updated team information**  
+    *Afonso Machado Neves, (08/10/2024)*  
+    - Updated the team information.
 
-1. Added the first version of the User Stories to the Wiki.
+18. **v18 - Added the Technical Requirements**  
+    *Afonso Machado Neves, (08/10/2024)*  
+    - Added the Technical Requirements to the Wiki.
 
-### v10 - Fix naming mistake
-Afonso Machado Neves, (05/10/2024)
+19. **v19 - Updated the Revision History**  
+    *Afonso Machado Neves, (08/10/2024)*  
+    - Updated the Revision History with the commits up to v18.
 
-1. Fixed a naming mistake.
-
-### v9 - Added User Stories introduction text and fixed actor table naming
-Afonso Machado Neves, (05/10/2024)
-
-1. Fixed the actors table naming mistake.
-2. Added the User Stories introduction text and sections.
-
-### v8 - Fixed the actors table image
-André Gonçalves Pinto, (05/10/2024)
-
-1. Fixed a mistake in the actors table image URL.
-
-### v7 - Update to the actors table
-André Gonçalves Pinto, (05/10/2024)
-
-1. Added the A2 introduction text.
-2. Added the actors introduction text.
-3. Updated the actors diagram and table.
-
-### v6 - Update and refined er
-Beatriz Filomena Remondes de Oliveira, (04/10/2024)
-
-1. Improvements to the A1 text.
-
-### v5 - Actors
-André Gonçalves Pinto, (03/10/2024)
-
-1. Added the first version of the Actors diagram and table to the Wiki.
-
-### v4 - A1 user profiles
-Victor Bazaga Velasco, (03/10/2024)
-
-1. Added the User Profiles to the A1 text.
-
-### v3 - Update er
-André Gonçalves Pinto, (03/10/2024)
-
-1. Added the Project Goals, Key Features and Supplementary Requirements to the A1 text.
-
-### v2 - A1 Product Vision and Motivation
-Afonso Machado Neves, (03/10/2024)
-
-1. Added the Product Vision and Motivation to the A1 text.
-
-### v1 - Create er
-Afonso Machado Neves, (03/10/2024)
-
-1. Added the ER template to the Wiki.
+20. **v20 - Updated the Revision History format**
+    *Afonso Machado Neves, (08/10/2024)*
+    - Updated the Revision History format to the new standard.
 
 ***
 GROUP24105, 08/10/2024
