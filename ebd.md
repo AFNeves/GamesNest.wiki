@@ -8,7 +8,7 @@
 
 ### 1. Class diagram
 
-![lbawUML4.1drawio.drawio](uploads/6e1fa908d938370c84d570a532a98956/lbawUML4.1drawio.drawio.png)
+![lbawUML5.1drawio.drawio](uploads/9efde7c916245e14b8c4b2e65afb88cd/lbawUML5.1drawio.drawio.png)
 
 ### 2. Additional Business Rules
  
