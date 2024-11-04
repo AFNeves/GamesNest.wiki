@@ -8,11 +8,12 @@
 
 ### 1. Class diagram
 
-![lbawUML5.1drawio.drawio](uploads/9efde7c916245e14b8c4b2e65afb88cd/lbawUML5.1drawio.drawio.png)
+![lbawUMLFinaldrawio](uploads/68b2cb24709ed3c54be5c6b23741fac6/lbawUMLFinaldrawio.png)
 
 ### 2. Additional Business Rules
  
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
+- BR01. A product can never be deleted from the database.
+- BR02. The deilver date of a order is when the key is opened.
 
 
 ---
