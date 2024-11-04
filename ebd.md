@@ -142,9 +142,229 @@
 >
 > The complete code of each script must be included in the group's git repository and links added here.
 
-### A.1. Database schema
+### A.1. Database Schema
 
-> The complete database creation must be included here and also as a script in the repository.
+```sql
+-----------------------------------------
+-- DROP AND CREATE SCHEMA
+-----------------------------------------
+
+DROP SCHEMA IF EXISTS lbaw24105 CASCADE;
+CREATE SCHEMA IF NOT EXISTS lbaw24105;
+SET search_path TO lbaw24105;
+
+-----------------------------------------
+-- DROP TABLES/TYPES TO AVOID ERRORS
+-----------------------------------------
+
+DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS administrator CASCADE;
+DROP TABLE IF EXISTS authenticated CASCADE;
+DROP TABLE IF EXISTS payment_methods CASCADE;
+DROP TABLE IF EXISTS orders CASCADE;
+DROP TABLE IF EXISTS transaction CASCADE;
+DROP TABLE IF EXISTS promotion CASCADE;
+DROP TABLE IF EXISTS discount CASCADE;
+DROP TABLE IF EXISTS product CASCADE;
+DROP TABLE IF EXISTS product_key CASCADE;
+DROP TABLE IF EXISTS category CASCADE;
+DROP TABLE IF EXISTS product_in_category CASCADE;
+DROP TABLE IF EXISTS shopping_cart CASCADE;
+DROP TABLE IF EXISTS wishlist CASCADE;
+DROP TABLE IF EXISTS review CASCADE;
+DROP TABLE IF EXISTS notification CASCADE;
+DROP TABLE IF EXISTS notified CASCADE;
+
+DROP TABLE IF EXISTS address CASCADE;
+DROP TABLE IF EXISTS provider CASCADE;
+DROP TABLE IF EXISTS product_type CASCADE;
+DROP TABLE IF EXISTS region CASCADE;
+DROP TABLE IF EXISTS status CASCADE;
+DROP TABLE IF EXISTS platform CASCADE;
+
+-----------------------------------------
+-- CREATE TYPES
+-----------------------------------------
+
+CREATE TYPE address AS (
+    address_line TEXT,
+    district VARCHAR(255),
+    city VARCHAR(255),
+    postal_code VARCHAR(255),
+    country VARCHAR(255),
+    phone_number VARCHAR(255)
+);
+
+CREATE TYPE provider AS ENUM ('Card', 'PayPal', 'MBWay', 'Revolut');
+
+CREATE TYPE product_type AS ENUM ('Game', 'DLC', 'Game Points', 'Subscription');
+
+CREATE TYPE region AS ENUM('Global', 'Europe', 'North America', 'South America', 'Africa', 'Asia', 'Oceania');
+
+CREATE TYPE status AS ENUM ('Completed', 'Rejected', 'Waiting Payment', 'Waiting Key', 'Waiting Delivery', 'Delivered');
+
+CREATE TYPE platform AS ENUM ('Steam','Xbox Live', 'Ubisoft Connect', 'Origin', 'Nintendo', 'PSN', 'Epic Games', 'Rockstar Games Launcher', 'Windows Store');
+
+-----------------------------------------
+-- CREATE TABLES
+-----------------------------------------
+
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY
+);
+
+CREATE TABLE administrator (
+    PRIMARY KEY (id),
+    first_name VARCHAR(255) NOT NULL,
+    last_name VARCHAR(255) NOT NULL,
+    username VARCHAR(255) NOT NULL CONSTRAINT admin_username_uk UNIQUE,
+    email VARCHAR(255) NOT NULL CONSTRAINT admin_email_uk UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    CONSTRAINT admin_username_length CHECK (LENGTH(username) >= 5 AND LENGTH(username) <= 20)
+) INHERITS (users);
+
+CREATE TABLE authenticated (
+    PRIMARY KEY (id),
+    first_name VARCHAR(255) NOT NULL,
+    last_name VARCHAR(255) NOT NULL,
+    username VARCHAR(255) NOT NULL CONSTRAINT auth_username_uk UNIQUE,
+    email VARCHAR(255) NOT NULL CONSTRAINT auth_email_uk UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    profile_picture TEXT NOT NULL DEFAULT 'default.jpg',
+    preferred_address address,
+    CONSTRAINT auth_username_length CHECK (LENGTH(username) >= 5 AND LENGTH(username) <= 20)
+) INHERITS (users);
+
+CREATE TABLE payment_methods (
+    id SERIAL PRIMARY KEY,
+    provider provider NOT NULL,
+    details TEXT NOT NULL,
+    user_id INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE
+);
+
+CREATE TABLE orders (
+    id SERIAL PRIMARY KEY,
+    price DECIMAL(5,2) NOT NULL,
+    status status NOT NULL DEFAULT 'Waiting Payment',
+    order_date TIMESTAMP NOT NULL DEFAULT now(),
+    deliver_date TIMESTAMP,
+    billing_address address,
+    user_id INT NOT NULL DEFAULT 1,
+    CONSTRAINT order_delivery_date_ck CHECK (deliver_date > order_date),
+    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE SET DEFAULT
+);
+
+CREATE TABLE transaction (
+    id SERIAL PRIMARY KEY,
+    date TIMESTAMP NOT NULL DEFAULT now(),
+    amount DECIMAL(5,2) NOT NULL,
+    provider provider NOT NULL,
+    status status NOT NULL DEFAULT 'Completed',
+    order_id INT NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+);
+
+CREATE TABLE promotion (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL CONSTRAINT promotion_name_uk UNIQUE,
+    description TEXT NOT NULL
+);
+
+CREATE TABLE discount (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL CONSTRAINT discount_name_uk UNIQUE,
+    percentage DECIMAL(3,2) NOT NULL,
+    start_date TIMESTAMP NOT NULL DEFAULT now(),
+    end_date TIMESTAMP NOT NULL,
+    promotion_id INT,
+    CONSTRAINT discount_percent_ck CHECK (percentage > 0 AND percentage < 1),
+    FOREIGN KEY (promotion_id) REFERENCES promotion(id) ON DELETE CASCADE
+);
+
+CREATE TABLE product (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL CONSTRAINT product_title_uk UNIQUE,
+    description TEXT NOT NULL,
+    images TEXT NOT NULL,
+    type product_type NOT NULL,
+    platform platform NOT NULL,
+    region region NOT NULL,
+    price DECIMAL(5,2) NOT NULL,
+    rating DECIMAL(3,2),
+    visibility BOOLEAN NOT NULL DEFAULT TRUE,
+    discount_id INT,
+    CONSTRAINT product_rating_ck CHECK (rating >= 0 AND rating <= 5),
+    FOREIGN KEY (discount_id) REFERENCES discount(id) ON DELETE SET NULL
+);
+
+CREATE TABLE product_key (
+    id SERIAL PRIMARY KEY,
+    key VARCHAR(255) NOT NULL,
+    receipt TEXT,
+    order_id INT,
+    product_id INT NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE
+);
+
+CREATE TABLE category (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL CONSTRAINT category_name_uk UNIQUE,
+    description TEXT NOT NULL
+);
+
+CREATE TABLE product_in_category (
+    product_id INT NOT NULL,
+    category_id INT NOT NULL,
+    PRIMARY KEY (product_id, category_id),
+    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE CASCADE
+);
+
+CREATE TABLE shopping_cart_item (
+    quantity INT NOT NULL DEFAULT 1,
+    user_id INT NOT NULL,
+    product_id INT NOT NULL,
+    PRIMARY KEY (user_id, product_id),
+    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE
+);
+
+CREATE TABLE wishlist (
+    user_id INT NOT NULL,
+    product_id INT NOT NULL,
+    PRIMARY KEY (user_id, product_id),
+    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE
+);
+
+CREATE TABLE review (
+    id SERIAL PRIMARY KEY,
+    text TEXT NOT NULL,
+    rating DECIMAL(3,2) NOT NULL,
+    review_date TIMESTAMP DEFAULT now(),
+    product_id INT NOT NULL,
+    user_id INT NOT NULL DEFAULT 1,
+    CONSTRAINT review_rating_ck CHECK (rating >= 0 AND rating <= 5),
+    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE SET DEFAULT
+);
+
+CREATE TABLE notification (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    message TEXT NOT NULL
+);
+
+CREATE TABLE notified (
+    user_id INT NOT NULL,
+    notification_id INT NOT NULL,
+    PRIMARY KEY (user_id, notification_id),
+    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE,
+    FOREIGN KEY (notification_id) REFERENCES notification(id) ON DELETE CASCADE
+);
+```
 
 ### A.2. Database population
 
@@ -160,7 +380,7 @@ Changes made to the first submission:
 1. ..
 
 ***
-GROUP24105, 08/10/2024
+GROUP24105, 04/11/2024
 
 * Afonso Neves, up202108884@up.pt (Editor)
 * André Pinto, up202108856@up.pt
