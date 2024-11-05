@@ -20,7 +20,7 @@
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artifact goals.
+> The purpose of this artifact is to establish a clear relational schema for the GamesNest database. It focus on the key relations, attributes, integrity constraints, and normalization processes necessary to ensure the database's robustness and efficiency. By defining the relational structure and validating it against functional dependencies, this artifact aims to support the core functionalities of the GamesNest platform while maintaining data integrity and optimizing performance.
 
 ### 1. Relational Schema
 
