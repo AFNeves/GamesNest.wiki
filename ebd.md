@@ -70,16 +70,29 @@
 
 ### 1. Database Workload
  
-> A study of the predicted system load (database load).
-> Estimate of tuples at each relation.
+This section provides an analysis of the predicted system load for the database. It includes an estimate of the number of tuples for each relation and their expected growth rates.
 
-| **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
-| ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth |
+| **Relation Reference** | **Relation Name**   | **Order of Magnitude**       | **Estimated Growth** |
+| ---------------------- | ------------------- | ---------------------------- | -------------------- |
+| R01                    | users               | 10k (tens of thousands)      | tens per day         |
+| R02                    | administrator       | 10 (tens)                    | no growth            |
+| R03                    | authenticated       | 10k (tens of thousands)      | tens per day         |
+| R04                    | payment_methods     | 10k (tens of thousands)      | units per day        |
+| R05                    | orders              | 100k (hundreds of thousands) | hundreds per day     |
+| R06                    | transaction         | 100k (hundreds of thousands) | hundreds per day     |
+| R07                    | promotion           | 100 (hundreds)               | units per month      |
+| R08                    | discount            | 1k (thousands)               | tens per month       |
+| R09                    | product             | 1k (thousands)               | tens per month       |
+| R10                    | product_key         | 100k (hundreds of thousands) | tens per day         |
+| R11                    | category            | 100 (hundreds)               | units per year       |
+| R12                    | product_in_category | 10k (tens of thousands)      | hundreds per month   |
+| R13                    | shopping_cart       | 10k (tens of thousands)      | hundreds per day     |
+| R14                    | wishlist            | 100k (hundreds of thousands) | tens per day         |
+| R15                    | review              | 10k (tens of thousands)      | tens per day         |
+| R16                    | notification        | 1k (thousands)               | tens per day         |
+| R17                    | notified            | 100k (hundreds of thousands) | thousands per day    |
 
+**Table N:** GamesNest Database Workload
 
 ### 2. Proposed Indices
 
