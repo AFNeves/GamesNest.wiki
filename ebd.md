@@ -190,7 +190,7 @@
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artifact goals.
+> This artifact aims to define the database workload, propose performance and full-text search indices, establish triggers for data integrity and automated updates, and outline critical transactions to maintain the integrity of the database. Each section is crafted to ensure efficient data handling, rapid query response times, and adherence to business rules.
 
 ### 1. Database Workload
 
