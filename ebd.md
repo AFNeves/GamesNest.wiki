@@ -28,21 +28,42 @@
 > The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
 > Relation schemas are specified in the compact notation:  
 
-| Relation reference | Relation Compact Notation                        |
-| ------------------ | ------------------------------------------------ |
-| R01                | Table1(<ins>id</ins>, attribute **NN**)                     |
-| R02                | Table2(<ins>id</ins>, attribute → Table1 **NN**)            |
-| R03                | Table3(<ins>id</ins>, id2 → Table2, attribute **UK NN**)   |
-| R04                | Table4((<ins>id1</ins>, <ins>id2</ins>) → Table3, id3, attribute **CK** attribute > 0) |
+
+| Reference | Relationships                                                                                          |
+|-----------|--------------------------------------------------------------------------------------------------------|
+| R01       | users(<ins>id</ins>)                                                                                              |
+| R02       | administrator(<ins>id</ins> -> user, first_name **NN**, last_name **NN**, username **NN**, email **NN** **UK**, password **NN**)          |
+| R03       | authenticated(<ins>id</ins> -> user, first_name **NN**, last_name **NN**, username **NN**, profile_picture **NN** DF "default.jpeg", email **NN** **UK**, password **NN**, preferred_address) |
+| R04       | notification(<ins>id</ins>, title **NN**, message **NN**)                                                                |
+| R05       | order(<ins>id</ins>, price **NN**, status **NN** DF 'Waiting Payment' **CK** status **IN** Order_status, order_date **NN** DF Today, deliver_date, billing_address, authenticated_id -> authenticated) |
+| R06       | product(<ins>id</ins>, title **NN**, description **NN**, price **NN**, rating **NN** **CK** rating > 0 AND rating <= 5, images **NN**, type **NN** **CK** product_type **IN** Types, platform **NN** **CK** platform **IN** Platforms, region **NN** **CK** region **IN** Regions, visibility **NN**, discount_id -> discount) |
+| R07       | category(<ins>id</ins>, name **NN** **UK**, description **NN**)                                                              |
+| R08       | product_key(<ins>id</ins>, key **NN**, product_id -> product, order_id -> order)                                     |
+| R09       | shopping_cart(quantity, <ins>authenticated_id</ins> -> authenticated, <ins>product_id</ins> -> product)                       |
+| R10       | wishlist(<ins>authenticated_id</ins> -> authenticated, <ins>product_id</ins> -> product)                                     |
+| R11       | review(<ins>id</ins>, text **NN**, rating **NN** **CK** rating > 0 AND rating <= 5, review_date **NN** DF Today, product_id -> product, authenticated_id -> authenticated) |
+| R12       | discount(<ins>id</ins>, name **NN** **UK**, percentage **NN** **CK** percentage > 0 AND percentage <= 1, start_date **NN**, end_date **NN**, promotion_id -> promotion) |
+| R13       | promotion(<ins>id</ins>, name **NN**, description **NN**)                                                                 |
+| R14       | payment_methods(<ins>id</ins>, provider **NN**, details **NN**, authenticated_id -> authenticated)                         |
+| R15       | transactions(<ins>id</ins>, date **NN**, amount **NN**, provider **NN** **CK** provider **IN** Payment_methods, details **NN**, status **NN** **CK** status **IN** Order_status, order -> order) |
+| R16       | notified(<ins>user</ins> -> authenticated, <ins>notification_id</ins> -> notification)                                       |
+| R17       | product_category(<ins>product_id</ins> -> product, <ins>category_id</ins> -> category)                                       |
+
+ 
 
 ### 2. Domains
 
 > The specification of additional domains can also be made in a compact form, using the notation:  
 
-| Domain Name | Domain Specification           |
-| ----------- | ------------------------------ |
-| Today	      | DATE DEFAULT CURRENT_DATE      |
-| Priority    | ENUM ('High', 'Medium', 'Low') |
+| Field         | Details                                       |
+|---------------|-----------------------------------------------|
+| Today         | DATE DEFAULT CURRENT_DATE                     |
+| product_type  | ENUM (‘Game’, ‘DLC’, ‘Game Points’, ‘Subscription’) |
+| platform      | ENUM (‘Steam’, ‘Xbox Live’, ‘Ubisoft Connect’, ‘Origin’, ‘Nintendo’, ‘PSN’, ‘Epic Games’, ‘Rockstar Games Launcher’, ‘Windows Store’) |
+| region        | ENUM (‘Global’, ‘Europe’, ‘North America’, ‘South America’, ‘Africa’, ‘Asia’, ‘Oceania’) |
+| status        | ENUM ('Completed', 'Rejected', 'Waiting Payment', 'Waiting Key', 'Waiting Delivery', 'Delivered') |
+| provider      | ENUM ('Card', 'PayPal', 'MBWay', 'Revolut') |
+| address       | address_line TEXT, district VARCHAR(255), city VARCHAR(255), postal_code VARCHAR(255), country VARCHAR(255), phone_number VARCHAR(255) |
 
 ### 3. Schema validation
 
