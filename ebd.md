@@ -445,12 +445,89 @@ $$ LANGUAGE plpgsql;
 
 > Transactions needed to assure the integrity of the data.
 
-| SQL Reference | Transaction Name |
-|---------------|------------------|
-| Justification | Justification for the transaction. |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code` |  |
+| **Transaction Name**                   | **Justification**                                                                                                        | **Isolation Level** | **Complete SQL Code** |
+|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------|----------------------|------------------------|
+| **Delete User**                        | This transaction removes all records associated with a specific user, ensuring the database maintains referential integrity when a user is deleted. | `SERIALIZABLE`       | See code below.        |
 
+```sql
+CREATE OR REPLACE PROCEDURE delete_user(user_to_delete INT)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    DELETE FROM notified
+    WHERE user_id = user_to_delete;
+
+    UPDATE review
+    SET user_id = 1
+    WHERE user_id = user_to_delete;
+
+    DELETE FROM wishlist
+    WHERE user_id = user_to_delete;
+
+    DELETE FROM shopping_cart
+    WHERE user_id = user_to_delete;
+
+    DELETE FROM payment_methods
+    WHERE user_id = user_to_delete;
+
+    UPDATE orders
+    SET user_id = 1
+    WHERE user_id = user_to_delete;
+
+    DELETE FROM authenticated
+    WHERE id = user_to_delete;
+
+    RAISE NOTICE 'User % was deleted successfully', user_to_delete;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE EXCEPTION 'Error occurred while deleting user %: %', user_to_delete, SQLERRM;
+END;
+$$;
+```
+| **Transaction Name**                   | **Justification**                                                                                                        | **Isolation Level** | **Complete SQL Code** |
+|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------|----------------------|------------------------|
+| **Apply Promotion to All Products**    | This transaction applies any active discount to all eligible products, updating prices based on a specified discount rate. | `READ COMMITTED`     | See code below.        |
+
+```sql
+CREATE OR REPLACE PROCEDURE apply_promotion_price()
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    original_price DECIMAL(5,2);
+    discount_percentage DECIMAL(3,2);
+    start_date TIMESTAMP;
+    end_date TIMESTAMP;
+    promotion_id INT;
+    product_rec RECORD;
+BEGIN
+    FOR product_rec IN 
+        SELECT p.id, p.price, d.percentage, d.start_date, d.end_date
+        FROM product p
+        JOIN discount d ON p.discount_id = d.id
+        WHERE d.start_date <= CURRENT_TIMESTAMP AND d.end_date >= CURRENT_TIMESTAMP
+    LOOP
+        original_price := product_rec.price;
+        discount_percentage := product_rec.percentage;
+
+        UPDATE product
+        SET price = original_price * (1 - discount_percentage)
+        WHERE id = product_rec.id;
+
+        RAISE NOTICE 'Applied discount of % to product %: new price is %', 
+                     discount_percentage, product_rec.id, original_price * (1 - discount_percentage);
+    END LOOP;
+
+    IF NOT FOUND THEN
+        RAISE NOTICE 'No active promotions; no products were updated.';
+    END IF;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE EXCEPTION 'Error applying promotions: %', SQLERRM;
+END;
+$$;
+```
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
