@@ -111,19 +111,83 @@ This section provides an analysis of the predicted system load for the database.
 | `SQL code`                                                  ||
 
 
-#### 2.2. Full-text Search Indices 
+#### 2.2. Full-Text Search Indices
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
+This section outlines the implementation of full-text search indices within the database. Full-text search indices are essential for enabling efficient and effective search capabilities on text-heavy fields.
 
-| **Index**           | IDX01                                  |
-| ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+<table>
+<thead>
+    <th>Index</th>
+    <td>IDX11</td>
+</thead>
+<tr>
+    <th>Relation</th>
+    <td>product</td>
+</tr>
+<tr>
+    <th>Attribute</th>
+    <td>title, region, platform, description</td>
+</tr>
+<tr>
+    <th>Type</th>
+    <td>GIN</td>
+</tr>
+<tr>
+    <th>Clustering</th>
+    <td>No</td>
+</tr>
+<tr>
+    <th>Justification</th>
+    <td>
+        To provide full-text search capabilities when searching for products based on their title, region, platform, or description. The index is of type GIN to support full-text search operations efficiently and doesn't require clustering as the search is not based on a specific order.
+    </td>
+</tr>
+<tr>
+    <th colspan = "2">SQL code</th>
+</tr>
+<tr>
+<td colspan = "2">
 
+```sql
+ALTER TABLE product
+ADD COLUMN tsvectors TSVECTOR;
+
+CREATE FUNCTION product_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+            setweight(to_tsvector('english', NEW.title), 'A') ||
+            setweight(to_tsvector('english', NEW.region), 'B') ||
+            setweight(to_tsvector('english', NEW.platform), 'C') ||
+            setweight(to_tsvector('english', NEW.description), 'D')
+        );
+    END IF;
+    IF TG_OP = 'UPDATE' THEN
+        IF (NEW.title <> OLD.title OR NEW.description <> OLD.description
+            OR NEW.region <> OLD.region OR NEW.platform <> OLD.platform) THEN
+            NEW.tsvectors = (
+                setweight(to_tsvector('english', NEW.title), 'A') ||
+                setweight(to_tsvector('english', NEW.region), 'B') ||
+                setweight(to_tsvector('english', NEW.platform), 'C') ||
+                setweight(to_tsvector('english', NEW.description), 'D')
+            );
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER product_search_update
+    BEFORE INSERT OR UPDATE ON product
+    FOR EACH ROW
+    EXECUTE PROCEDURE product_search_update();
+
+CREATE INDEX product_search_idx ON product USING GIN(tsvectors);
+```
+
+</td>
+</tr>
+</table>
 
 ### 3. Triggers
  
