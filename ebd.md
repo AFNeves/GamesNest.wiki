@@ -4,7 +4,7 @@
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artifact goals.
+> This artifact is crafted to capture the essential structure of GamesNest database. The included model aims to accurately represent the key entities, relationships, and added business rules necessary for managing users, products, orders, reviews, and other features integral to the platform. Serving as a foundational guide, the conceptual model will aid in designing and implementing a robust database that supports the core functions of GamesNest, including user management, game purchasing, reviews, and notifications. 
 
 ### 1. Class diagram
 
