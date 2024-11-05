@@ -11,13 +11,12 @@
 ![lbawUMLFinaldrawio](uploads/68b2cb24709ed3c54be5c6b23741fac6/lbawUMLFinaldrawio.png)
 
 ### 2. Additional Business Rules
- 
+
 - BR01. A product can never be deleted from the database.
 - BR02. The deilver date of a order is when the key is opened.
-
+- BR03. An user might only review a product once.
 
 ---
-
 
 ## A5: Relational Schema, validation and schema refinement
 
@@ -25,259 +24,250 @@
 
 ### 1. Relational Schema
 
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
-> Relation schemas are specified in the compact notation:  
+> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.\
+> Relation schemas are specified in the compact notation:
 
-
-| Reference | Relationships                                                                                          |
-|-----------|--------------------------------------------------------------------------------------------------------|
-| R01       | users(<ins>id</ins>)                                                                                              |
-| R02       | administrator(<ins>id</ins> -> user, first_name **NN**, last_name **NN**, username **NN**, email **NN** **UK**, password **NN**)          |
-| R03       | authenticated(<ins>id</ins> -> user, first_name **NN**, last_name **NN**, username **NN**, profile_picture **NN** DF "default.jpeg", email **NN** **UK**, password **NN**, preferred_address) |
-| R04       | notification(<ins>id</ins>, title **NN**, message **NN**)                                                                |
-| R05       | order(<ins>id</ins>, price **NN**, status **NN** DF 'Waiting Payment' **CK** status **IN** Order_status, order_date **NN** DF Today, deliver_date, billing_address, authenticated_id -> authenticated) |
-| R06       | product(<ins>id</ins>, title **NN**, description **NN**, price **NN**, rating **NN** **CK** rating > 0 AND rating <= 5, images **NN**, type **NN** **CK** product_type **IN** Types, platform **NN** **CK** platform **IN** Platforms, region **NN** **CK** region **IN** Regions, visibility **NN**, discount_id -> discount) |
-| R07       | category(<ins>id</ins>, name **NN** **UK**, description **NN**)                                                              |
-| R08       | product_key(<ins>id</ins>, key **NN**, product_id -> product, order_id -> order)                                     |
-| R09       | shopping_cart(quantity, <ins>authenticated_id</ins> -> authenticated, <ins>product_id</ins> -> product)                       |
-| R10       | wishlist(<ins>authenticated_id</ins> -> authenticated, <ins>product_id</ins> -> product)                                     |
-| R11       | review(<ins>id</ins>, text **NN**, rating **NN** **CK** rating > 0 AND rating <= 5, review_date **NN** DF Today, product_id -> product, authenticated_id -> authenticated) |
-| R12       | discount(<ins>id</ins>, name **NN** **UK**, percentage **NN** **CK** percentage > 0 AND percentage <= 1, start_date **NN**, end_date **NN**, promotion_id -> promotion) |
-| R13       | promotion(<ins>id</ins>, name **NN**, description **NN**)                                                                 |
-| R14       | payment_methods(<ins>id</ins>, provider **NN**, details **NN**, authenticated_id -> authenticated)                         |
-| R15       | transactions(<ins>id</ins>, date **NN**, amount **NN**, provider **NN** **CK** provider **IN** Payment_methods, details **NN**, status **NN** **CK** status **IN** Order_status, order -> order) |
-| R16       | notified(<ins>user</ins> -> authenticated, <ins>notification_id</ins> -> notification)                                       |
-| R17       | product_category(<ins>product_id</ins> -> product, <ins>category_id</ins> -> category)                                       |
-
- 
+| Reference | Relationships |
+|-----------|---------------|
+| R01 | users(<ins>id</ins>) |
+| R02 | administrator(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN**, email **NN** **UK**, password **NN**) |
+| R03 | authenticated(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN**, profile_picture **NN** DF "default.jpeg", email **NN** **UK**, password **NN**, preferred_address) |
+| R04 | notification(<ins>id</ins>, title **NN**, message **NN**) |
+| R05 | order(<ins>id</ins>, price **NN**, status **NN** DF 'Waiting Payment' **CK** status **IN** Order_status, order_date **NN** DF Today, deliver_date, billing_address, authenticated_id -\> authenticated) |
+| R06 | product(<ins>id</ins>, title **NN**, description **NN**, price **NN**, rating **NN** **CK** rating \> 0 AND rating \<= 5, images **NN**, type **NN** **CK** product_type **IN** Types, platform **NN** **CK** platform **IN** Platforms, region **NN** **CK** region **IN** Regions, visibility **NN**, discount_id -\> discount) |
+| R07 | category(<ins>id</ins>, name **NN** **UK**, description **NN**) |
+| R08 | product_key(<ins>id</ins>, key **NN**, product_id -\> product, order_id -\> order) |
+| R09 | shopping_cart(quantity, <ins>authenticated_id</ins> -\> authenticated, <ins>product_id</ins> -\> product) |
+| R10 | wishlist(<ins>authenticated_id</ins> -\> authenticated, <ins>product_id</ins> -\> product) |
+| R11 | review(<ins>id</ins>, text **NN**, rating **NN** **CK** rating \> 0 AND rating \<= 5, review_date **NN** DF Today, product_id -\> product, authenticated_id -\> authenticated) |
+| R12 | discount(<ins>id</ins>, name **NN** **UK**, percentage **NN** **CK** percentage \> 0 AND percentage \<= 1, start_date **NN**, end_date **NN**, promotion_id -\> promotion) |
+| R13 | promotion(<ins>id</ins>, name **NN**, description **NN**) |
+| R14 | payment_methods(<ins>id</ins>, provider **NN**, details **NN**, authenticated_id -\> authenticated) |
+| R15 | transactions(<ins>id</ins>, date **NN**, amount **NN**, provider **NN** **CK** provider **IN** Payment_methods, details **NN**, status **NN** **CK** status **IN** Order_status, order -\> order) |
+| R16 | notified(<ins>user</ins> -\> authenticated, <ins>notification_id</ins> -\> notification) |
+| R17 | product_category(<ins>product_id</ins> -\> product, <ins>category_id</ins> -\> category) |
 
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:  
+> The specification of additional domains can also be made in a compact form, using the notation:
 
-| Field         | Details                                       |
-|---------------|-----------------------------------------------|
-| Today         | DATE DEFAULT CURRENT_DATE                     |
-| product_type  | ENUM (‘Game’, ‘DLC’, ‘Game Points’, ‘Subscription’) |
-| platform      | ENUM (‘Steam’, ‘Xbox Live’, ‘Ubisoft Connect’, ‘Origin’, ‘Nintendo’, ‘PSN’, ‘Epic Games’, ‘Rockstar Games Launcher’, ‘Windows Store’) |
-| region        | ENUM (‘Global’, ‘Europe’, ‘North America’, ‘South America’, ‘Africa’, ‘Asia’, ‘Oceania’) |
-| status        | ENUM ('Completed', 'Rejected', 'Waiting Payment', 'Waiting Key', 'Waiting Delivery', 'Delivered') |
-| provider      | ENUM ('Card', 'PayPal', 'MBWay', 'Revolut') |
-| address       | address_line TEXT, district VARCHAR(255), city VARCHAR(255), postal_code VARCHAR(255), country VARCHAR(255), phone_number VARCHAR(255) |
+| Field | Details |
+|-------|---------|
+| Today | DATE DEFAULT CURRENT_DATE |
+| product_type | ENUM (‘Game’, ‘DLC’, ‘Game Points’, ‘Subscription’) |
+| platform | ENUM (‘Steam’, ‘Xbox Live’, ‘Ubisoft Connect’, ‘Origin’, ‘Nintendo’, ‘PSN’, ‘Epic Games’, ‘Rockstar Games Launcher’, ‘Windows Store’) |
+| region | ENUM (‘Global’, ‘Europe’, ‘North America’, ‘South America’, ‘Africa’, ‘Asia’, ‘Oceania’) |
+| status | ENUM ('Completed', 'Rejected', 'Waiting Payment', 'Waiting Key', 'Waiting Delivery', 'Delivered') |
+| provider | ENUM ('Card', 'PayPal', 'MBWay', 'Revolut') |
+| address | address_line TEXT, district VARCHAR(255), city VARCHAR(255), postal_code VARCHAR(255), country VARCHAR(255), phone_number VARCHAR(255) |
 
 ### 3. Schema validation
 
-> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
+> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
-| Table        | R01 (user)       |
-|--------------|------------------|
-| **Keys**     | {id}            |
-| **Functional Dependencies** | None         |
-| **Normal Form** | BCNF          |
-
-| Table        |R02 (administrator) |
-|--------------|----------------------|
-| **Keys**     | {id}, {email}        |
-| **Functional Dependencies**  |      |
-|FD0101| {id} -> {first_name, last_name, username, email, password}|
-|FD0102|{email} -> {first_name, last_name, username, id, password} |
-| **Normal Form** | BCNF |
-
-| Table        | R03 (authenticated)  |
-|--------------|-----------------------|
-| **Keys**     | {id}, {email}         |
-| **Functional Dependencies** | |
-|FD0301 |{id} -> {first_name, last_name, username, profile_pictures, email, password, prefered_address} |
-|FD0302 |{email} -> {first_name, last_name, username, profile_pictures, id, password, prefered_address} |
-| **Normal Form** | BCNF |
-
-| Table        | R04 (notification) |
-|--------------|--------------------|
-| **Keys**     | {id}               |
-| **Functional Dependencies** | |
-|FD0401 |  {id} -> {title, message} |
-| **Normal Form** | BCNF |
-
-| Table        | R05 (order)       |
-|--------------|--------------------|
-| **Keys**     | {id}               |
-| **Functional Dependencies** | |
-|FD0501| {id} -> {price, status, order_date, deliver_date, authenticated_id, billing_address} |
-| **Normal Form** | BCNF |
-
-| Table        | R06 (product)        |
-|--------------|-----------------------|
-| **Keys**     | {id}                  |
-| **Functional Dependencies** || 
-|FD0601 |{id} -> {title, description, price, rating, images, type, platform, region, visibility, discount_id} |
-| **Normal Form** | BCNF |
-
-| Table        | R07 (category)       |
-|--------------|-----------------------|
-| **Keys**     | {id}, {name}          |
-| **Functional Dependencies** | |
-|FD0701 |{id} -> {name, description} |
-|FD0702 |{name} -> {id, description} |
-| **Normal Form** | BCNF |
-
-| Table        | R08 (product_key)     |
-|--------------|-----------------------|
-| **Keys**     | {id}                  |
-| **Functional Dependencies** | |
-|FD0801 | {id} -> {key, product_id, order_id} |
-| **Normal Form** | BCNF |
-
-| Table        | R09 (shopping_cart) |
-|--------------|---------------------|
-| **Keys**     | {product_id, authenticated_id} |
-| **Functional Dependencies** | |
-FD0901 | {product_id, authenticated_id} -> {quantity} |
-| **Normal Form** | BCNF |
-
-| Table        | R10 (wishlist)      |
-|--------------|---------------------|
-| **Keys**     | {product_id, authenticated_id} |
+| Table | R01 (user) |
+|-------|------------|
+| **Keys** | {id} |
 | **Functional Dependencies** | None |
 | **Normal Form** | BCNF |
 
-| Table        | R11 (review)        |
-|--------------|---------------------|
-| **Keys**     | {id}                |
-| **Functional Dependencies** | |
-|FD1101 | {id} -> {text, rating, product_id, authenticated_id} |
+| Table | R02 (administrator) |
+|-------|---------------------|
+| **Keys** | {id}, {email} |
+| **Functional Dependencies** |  |
+| FD0101 | {id} -\> {first_name, last_name, username, email, password} |
+| FD0102 | {email} -\> {first_name, last_name, username, id, password} |
 | **Normal Form** | BCNF |
 
-| Table        | R12 (discount)       |
-|--------------|----------------------|
-| **Keys**     | {id}                 |
-| **Functional Dependencies** | |
-| FD1201 | {id} -> {name, percentage, start_date, end_date, promotion_id} |
+| Table | R03 (authenticated) |
+|-------|---------------------|
+| **Keys** | {id}, {email} |
+| **Functional Dependencies** |  |
+| FD0301 | {id} -\> {first_name, last_name, username, profile_pictures, email, password, prefered_address} |
+| FD0302 | {email} -\> {first_name, last_name, username, profile_pictures, id, password, prefered_address} |
 | **Normal Form** | BCNF |
 
-| Table        | R13 (promotion)      |
-|--------------|----------------------|
-| **Keys**     | {id}                 |
-| **Functional Dependencies** | |
-|FD1301 | {id} -> {name, description} |
+| Table | R04 (notification) |
+|-------|--------------------|
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD0401 | {id} -\> {title, message} |
 | **Normal Form** | BCNF |
 
-| Table        | R14 (payment_methods) |
-|--------------|-----------------------|
-| **Keys**     | {id}                  |
-| **Functional Dependencies** | |
-|FD1401| {id} -> {provider, details, authenticated_id} |
+| Table | R05 (order) |
+|-------|-------------|
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD0501 | {id} -\> {price, status, order_date, deliver_date, authenticated_id, billing_address} |
 | **Normal Form** | BCNF |
 
-| Table        | R15 (transactions)   |
-|--------------|-----------------------|
-| **Keys**     | {id}                  |
-| **Functional Dependencies** | |
-|FD1501 | {id} -> {date, amount, provider, details, status, order} |
+| Table | R06 (product) |
+|-------|---------------|
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD0601 | {id} -\> {title, description, price, rating, images, type, platform, region, visibility, discount_id} |
 | **Normal Form** | BCNF |
 
-| Table        | R16 (notified)       |
-|--------------|----------------------|
-| **Keys**     | {user, notification_id} |
+| Table | R07 (category) |
+|-------|----------------|
+| **Keys** | {id}, {name} |
+| **Functional Dependencies** |  |
+| FD0701 | {id} -\> {name, description} |
+| FD0702 | {name} -\> {id, description} |
+| **Normal Form** | BCNF |
+
+| Table | R08 (product_key) |
+|-------|-------------------|
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD0801 | {id} -\> {key, product_id, order_id} |
+| **Normal Form** | BCNF |
+
+| Table | R09 (shopping_cart) |
+|-------|---------------------|
+| **Keys** | {product_id, authenticated_id} |
+| **Functional Dependencies** |  |
+| FD0901 | {product_id, authenticated_id} -\> {quantity} |
+| **Normal Form** | BCNF |
+
+| Table | R10 (wishlist) |
+|-------|----------------|
+| **Keys** | {product_id, authenticated_id} |
 | **Functional Dependencies** | None |
 | **Normal Form** | BCNF |
 
-| Table        | R17 (product_category) |
-|--------------|-------------------------|
-| **Keys**     | {product_id, category_id} |
+| Table | R11 (review) |
+|-------|--------------|
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD1101 | {id} -\> {text, rating, product_id, authenticated_id} |
+| **Normal Form** | BCNF |
+
+| Table | R12 (discount) |
+|-------|----------------|
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD1201 | {id} -\> {name, percentage, start_date, end_date, promotion_id} |
+| **Normal Form** | BCNF |
+
+| Table | R13 (promotion) |
+|-------|-----------------|
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD1301 | {id} -\> {name, description} |
+| **Normal Form** | BCNF |
+
+| Table | R14 (payment_methods) |
+|-------|-----------------------|
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD1401 | {id} -\> {provider, details, authenticated_id} |
+| **Normal Form** | BCNF |
+
+| Table | R15 (transactions) |
+|-------|--------------------|
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD1501 | {id} -\> {date, amount, provider, details, status, order} |
+| **Normal Form** | BCNF |
+
+| Table | R16 (notified) |
+|-------|----------------|
+| **Keys** | {user, notification_id} |
 | **Functional Dependencies** | None |
 | **Normal Form** | BCNF |
 
+| Table | R17 (product_category) |
+|-------|------------------------|
+| **Keys** | {product_id, category_id} |
+| **Functional Dependencies** | None |
+| **Normal Form** | BCNF |
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.  
-> Justification of the BCNF.  
-
+> If necessary, description of the changes necessary to convert the schema to BCNF.\
+> Justification of the BCNF.
 
 ---
-
 
 ## A6: Indexes, triggers, transactions and database population
 
 > Brief presentation of the artifact goals.
 
 ### 1. Database Workload
- 
+
 This section provides an analysis of the predicted system load for the database. It includes an estimate of the number of tuples for each relation and their expected growth rates.
 
-| **Relation Reference** | **Relation Name**   | **Order of Magnitude**       | **Estimated Growth** |
-| ---------------------- | ------------------- | ---------------------------- | -------------------- |
-| R01                    | users               | 10k (tens of thousands)      | tens per day         |
-| R02                    | administrator       | 10 (tens)                    | no growth            |
-| R03                    | authenticated       | 10k (tens of thousands)      | tens per day         |
-| R04                    | payment_methods     | 10k (tens of thousands)      | units per day        |
-| R05                    | orders              | 100k (hundreds of thousands) | hundreds per day     |
-| R06                    | transaction         | 100k (hundreds of thousands) | hundreds per day     |
-| R07                    | promotion           | 100 (hundreds)               | units per month      |
-| R08                    | discount            | 1k (thousands)               | tens per month       |
-| R09                    | product             | 1k (thousands)               | tens per month       |
-| R10                    | product_key         | 100k (hundreds of thousands) | tens per day         |
-| R11                    | category            | 100 (hundreds)               | units per year       |
-| R12                    | product_in_category | 10k (tens of thousands)      | hundreds per month   |
-| R13                    | shopping_cart       | 10k (tens of thousands)      | hundreds per day     |
-| R14                    | wishlist            | 100k (hundreds of thousands) | tens per day         |
-| R15                    | review              | 10k (tens of thousands)      | tens per day         |
-| R16                    | notification        | 1k (thousands)               | tens per day         |
-| R17                    | notified            | 100k (hundreds of thousands) | thousands per day    |
+| **Relation Reference** | **Relation Name** | **Order of Magnitude** | **Estimated Growth** |
+|------------------------|-------------------|------------------------|----------------------|
+| R01 | users | 10k (tens of thousands) | tens per day |
+| R02 | administrator | 10 (tens) | no growth |
+| R03 | authenticated | 10k (tens of thousands) | tens per day |
+| R04 | payment_methods | 10k (tens of thousands) | units per day |
+| R05 | orders | 100k (hundreds of thousands) | hundreds per day |
+| R06 | transaction | 100k (hundreds of thousands) | hundreds per day |
+| R07 | promotion | 100 (hundreds) | units per month |
+| R08 | discount | 1k (thousands) | tens per month |
+| R09 | product | 1k (thousands) | tens per month |
+| R10 | product_key | 100k (hundreds of thousands) | tens per day |
+| R11 | category | 100 (hundreds) | units per year |
+| R12 | product_in_category | 10k (tens of thousands) | hundreds per month |
+| R13 | shopping_cart | 10k (tens of thousands) | hundreds per day |
+| R14 | wishlist | 100k (hundreds of thousands) | tens per day |
+| R15 | review | 10k (tens of thousands) | tens per day |
+| R16 | notification | 1k (thousands) | tens per day |
+| R17 | notified | 100k (hundreds of thousands) | thousands per day |
 
 **Table N:** GamesNest Database Workload
 
 ### 2. Proposed Indices
 
 #### 2.1. Performance Indices
- 
+
 > Indices proposed to improve performance of the identified queries.
 
-| **Index**           | IDX01                                  |
-| ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Cardinality**     | Attribute cardinality: low/medium/high |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
-
+| **Index** | IDX01 |
+|-----------|-------|
+| **Relation** | Relation where the index is applied |
+| **Attribute** | Attribute where the index is applied |
+| **Type** | B-tree, Hash, GiST or GIN |
+| **Cardinality** | Attribute cardinality: low/medium/high |
+| **Clustering** | Clustering of the index |
+| **Justification** | Justification for the proposed index |
+| `SQL code` |  |
 
 #### 2.2. Full-Text Search Indices
 
 This section outlines the implementation of full-text search indices within the database. Full-text search indices are essential for enabling efficient and effective search capabilities on text-heavy fields.
 
 <table>
-<thead>
-    <th>Index</th>
-    <td>IDX11</td>
-</thead>
 <tr>
-    <th>Relation</th>
-    <td>product</td>
+<th>Index</th>
+<td>IDX11</td>
 </tr>
 <tr>
-    <th>Attribute</th>
-    <td>title, region, platform, description</td>
+<th>Relation</th>
+<td>product</td>
 </tr>
 <tr>
-    <th>Type</th>
-    <td>GIN</td>
+<th>Attribute</th>
+<td>title, region, platform, description</td>
 </tr>
 <tr>
-    <th>Clustering</th>
-    <td>No</td>
+<th>Type</th>
+<td>GIN</td>
 </tr>
 <tr>
-    <th>Justification</th>
-    <td>
-        To provide full-text search capabilities when searching for products based on their title, region, platform, or description. The index is of type GIN to support full-text search operations efficiently and doesn't require clustering as the search is not based on a specific order.
-    </td>
+<th>Clustering</th>
+<td>No</td>
 </tr>
 <tr>
-    <th colspan = "2">SQL code</th>
+<th>Justification</th>
+<td>To provide full-text search capabilities when searching for products based on their title, region, platform, or description. The index is of type GIN to support full-text search operations efficiently and doesn't require clustering as the search is not based on a specific order.</td>
 </tr>
 <tr>
-<td colspan = "2">
+<th colspan="2">SQL code</th>
+</tr>
+<tr>
+<td colspan="2">
 
 ```sql
 ALTER TABLE product
@@ -315,38 +305,157 @@ CREATE TRIGGER product_search_update
 
 CREATE INDEX product_search_idx ON product USING GIN(tsvectors);
 ```
-
 </td>
 </tr>
 </table>
 
 ### 3. Triggers
- 
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
 
-| **Trigger**      | TRIGGER01                              |
-| ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
-| `SQL code`                                             ||
+> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
+
+<table>
+  <tr>
+    <th>Trigger</th>
+    <td>TRIGGER01</td>
+  </tr>
+  <tr>
+    <th>Description</th>
+    <td>This trigger checks if no user reviewed a product more than once, according to BR03.</td>
+  </tr>
+  <tr>
+    <th colspan="2">SQL Code</th>
+  </tr>
+  <tr>
+    <td colspan="2">
+  
+```sql
+CREATE OR REPLACE FUNCTION prevent_dup_reviews()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF EXISTS(
+        SELECT 1 FROM review
+        WHERE user_id = NEW.user_id AND 
+              product_id = NEW.product_id AND
+              user_id != 1
+    ) THEN
+        RAISE EXCEPTION 'This user already reviewed this product';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_prevent_dup_reviews
+BEFORE INSERT ON review
+FOR EACH ROW EXECUTE FUNCTION prevent_dup_reviews();
+```
+
+</td>
+</tr>
+</table>
+
+<table>
+  <tr>
+    <th>Trigger</th>
+    <td>TRIGGER02</td>
+  </tr>
+  <tr>
+    <th>Description</th>
+    <td>This trigger updates the average rating of a product according to their reviews.</td>
+  </tr>
+  <tr>
+    <th colspan="2">SQL Code</th>
+  </tr>
+  <tr>
+    <td colspan="2">
+  
+```sql
+CREATE OR REPLACE FUNCTION update_rating()
+RETURNS TRIGGER AS $$
+BEGIN
+    UPDATE product
+    SET rating = (
+        SELECT AVG(rating) FROM review WHERE product_id = NEW.product_id
+    )
+    WHERE id = NEW.product_id;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_update_rating
+AFTER INSERT OR UPDATE ON review
+FOR EACH ROW EXECUTE FUNCTION update_rating();
+```
+
+</td>
+</tr>
+</table>
+
+<table>
+  <tr>
+    <th>Trigger</th>
+    <td>TRIGGER03</td>
+  </tr>
+  <tr>
+    <th>Description</th>
+    <td>This trigger checks if the preferred address of an user is either all filled or not filled at all.</td>
+  </tr>
+  <tr>
+    <th colspan="2">SQL Code</th>
+  </tr>
+  <tr>
+    <td colspan="2">
+  
+```sql
+CREATE OR REPLACE FUNCTION verify_address_is_complete()
+RETURNS TRIGGER AS $$
+DECLARE
+    address_filled BOOLEAN;
+BEGIN
+    address_filled := (
+        NEW.preferred_address.address_line IS NOT NULL
+        AND NEW.preferred_address.district IS NOT NULL
+        AND NEW.preferred_address.city IS NOT NULL
+        AND NEW.preferred_address.postal_code IS NOT NULL
+        AND NEW.preferred_address.country IS NOT NULL
+        AND NEW.preferred_address.phone_number IS NOT NULL
+    );
+
+    IF address_filled IS DISTINCT FROM (
+        NEW.preferred_address.address_line IS NULL
+        AND NEW.preferred_address.district IS NULL
+        AND NEW.preferred_address.city IS NULL
+        AND NEW.preferred_address.postal_code IS NULL
+        AND NEW.preferred_address.country IS NULL
+        AND NEW.preferred_address.phone_number IS NULL
+    ) THEN
+        RAISE EXCEPTION 'Address must be either fully complete or entirely null.';
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+</td>
+</tr>
+</table>
+
 
 ### 4. Transactions
- 
-> Transactions needed to assure the integrity of the data.  
 
-| SQL Reference   | Transaction Name                    |
-| --------------- | ----------------------------------- |
-| Justification   | Justification for the transaction.  |
+> Transactions needed to assure the integrity of the data.
+
+| SQL Reference | Transaction Name |
+|---------------|------------------|
+| Justification | Justification for the transaction. |
 | Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code`                                   ||
-
+| `Complete SQL Code` |  |
 
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
-> 
-> The database creation script and the population script should be presented as separate elements.
-> The creation script includes the code necessary to build (and rebuild) the database.
-> The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
+>
+> The database creation script and the population script should be presented as separate elements. The creation script includes the code necessary to build (and rebuild) the database. The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
 >
 > The complete code of each script must be included in the group's git repository and links added here.
 
@@ -580,17 +689,19 @@ CREATE TABLE notified (
 
 ---
 
-
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
 
-***
+1. Item 1
+2. ..
+
+---
+
 GROUP24105, 04/11/2024
 
 * Afonso Neves, up202108884@up.pt (Editor)
 * André Pinto, up202108856@up.pt
 * Beatriz Oliveira, up202204353@up.pt
-* Victor Velasco, up202401431@up.pt
+
+Victor Velasco, up202401431@up.pt
