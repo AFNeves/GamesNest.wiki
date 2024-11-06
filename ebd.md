@@ -545,6 +545,44 @@ EXECUTE FUNCTION update_order_status();
 
 **Table 27:** Trigger to Update Order Status
 
+<table>
+  <tr>
+    <th>Trigger</th>
+    <td>TRIGGER03</td>
+  </tr>
+  <tr>
+    <th>Description</th>
+    <td>This trigger updates the deliver date of an order when its status is set to 'Delivered'.</td>
+  </tr>
+  <tr>
+    <th colspan="2">SQL Code</th>
+  </tr>
+  <tr>
+    <td colspan="2">
+  
+```sql
+CREATE OR REPLACE FUNCTION set_deliver_date()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.status = 'Delivered' THEN
+        NEW.deliver_date = now();
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_set_deliver_date
+BEFORE UPDATE ON orders
+FOR EACH ROW
+EXECUTE FUNCTION set_deliver_date();
+```
+
+</td>
+</tr>
+</table>
+
+**Table 28:** Trigger to Set Deliver Date
+
 ### 4. Transactions
 
 > Transactions needed to assure the integrity of the data.
