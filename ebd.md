@@ -23,46 +23,51 @@ The UML diagram in Figure 1 presents the main organizational entities, the relat
 
 ## A5: Relational Schema, validation and schema refinement
 
-> The purpose of this artifact is to establish a clear relational schema for the GamesNest database. It focus on the key relations, attributes, integrity constraints, and normalization processes necessary to ensure the database's robustness and efficiency. By defining the relational structure and validating it against functional dependencies, this artifact aims to support the core functionalities of the GamesNest platform while maintaining data integrity and optimizing performance.
+The purpose of this artifact is to establish a clear relational schema for the GamesNest database. It focus on the key relations, attributes, integrity constraints, and normalization processes necessary to ensure the database's robustness and efficiency.
 
 ### 1. Relational Schema
 
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.\
-> Relation schemas are specified in the compact notation:
+The relational schema defines the structure of the database, including the tables, attributes, and relationships between them. The schema is derived from the conceptual model and includes the necessary constraints to ensure data integrity.
+
+ | **UK** = UNIQUE KEY | **NN** = NOT NULL | **CK** = CHECK | **DF** = DEFAULT | **IN** = ENUM | **AS** = TYPE
 
 | Reference | Relationships |
 |-----------|---------------|
-| R01 | users(<ins>id</ins>) |
-| R02 | administrator(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN**, email **NN** **UK**, password **NN**) |
-| R03 | authenticated(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN**, profile_picture **NN** DF "default.jpeg", email **NN** **UK**, password **NN**, preferred_address) |
-| R04 | notification(<ins>id</ins>, title **NN**, message **NN**) |
-| R05 | order(<ins>id</ins>, price **NN**, status **NN** DF 'Waiting Payment' **CK** status **IN** Order_status, order_date **NN** DF Today, deliver_date, billing_address, authenticated_id -\> authenticated) |
-| R06 | product(<ins>id</ins>, title **NN**, description **NN**, price **NN**, rating **NN** **CK** rating \> 0 AND rating \<= 5, images **NN**, type **NN** **CK** product_type **IN** Types, platform **NN** **CK** platform **IN** Platforms, region **NN** **CK** region **IN** Regions, visibility **NN**, discount_id -\> discount) |
-| R07 | category(<ins>id</ins>, name **NN** **UK**, description **NN**) |
-| R08 | product_key(<ins>id</ins>, key **NN**, product_id -\> product, order_id -\> order) |
-| R09 | shopping_cart(quantity, <ins>authenticated_id</ins> -\> authenticated, <ins>product_id</ins> -\> product) |
-| R10 | wishlist(<ins>authenticated_id</ins> -\> authenticated, <ins>product_id</ins> -\> product) |
-| R11 | review(<ins>id</ins>, text **NN**, rating **NN** **CK** rating \> 0 AND rating \<= 5, review_date **NN** DF Today, product_id -\> product, authenticated_id -\> authenticated) |
-| R12 | discount(<ins>id</ins>, name **NN** **UK**, percentage **NN** **CK** percentage \> 0 AND percentage \<= 1, start_date **NN**, end_date **NN**, promotion_id -\> promotion) |
-| R13 | promotion(<ins>id</ins>, name **NN**, description **NN**) |
-| R14 | payment_methods(<ins>id</ins>, provider **NN**, details **NN**, authenticated_id -\> authenticated) |
-| R15 | transactions(<ins>id</ins>, date **NN**, amount **NN**, provider **NN** **CK** provider **IN** Payment_methods, details **NN**, status **NN** **CK** status **IN** Order_status, order -\> order) |
-| R16 | notified(<ins>user</ins> -\> authenticated, <ins>notification_id</ins> -\> notification) |
-| R17 | product_category(<ins>product_id</ins> -\> product, <ins>category_id</ins> -\> category) |
+| R01 | user(<ins>id</ins>) |
+| R02 | administrator(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN** **UK** **CK** LENGTH(username) \>= 5 AND LENGTH(username) <= 20, email **NN** **UK**, password **NN**) |
+| R03 | authenticated(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN** **UK** **CK** LENGTH(username) \>= 5 AND LENGTH(username) <= 20, email **NN** **UK**, password **NN**, profile_picture **NN** **DF** "default.jpeg", preferred_address **CK** preferred_address AS Address) |
+| R04 | payment_method(<ins>id</ins>, provider **NN**, details **NN**, user_id **NN** -\> authenticated) |
+| R05 | order(<ins>id</ins>, price **NN** **CK** price \> 0, status **NN** **DF** 'Waiting Payment' **CK** status **IN** Status, order_date **NN** **DF** CurrentTime, deliver_date **CK** deliver_date > order_date, billing_address **CK** billing_address AS Address, user_id **NN** **DF** 1 -\> authenticated) |
+| R06 | transaction(<ins>id</ins>, date **NN** **DF** CurrentTime, amount **NN**, provider **NN** **CK** provider **IN** Provider, status **NN** **DF** 'Completed' **CK** status **IN** Status, order_id **NN** -\> order) |
+| R07 | promotion(<ins>id</ins>, name **NN** **UK**, description **NN**) |
+| R08 | discount(<ins>id</ins>, name **NN** **UK**, percentage **NN** **CK** percentage \> 0 AND percentage \< 1, start_date **NN** **DF** CurrentTime, end_date **NN** **CK** end_date \> start_date, promotion_id -\> promotion) |
+| R09 | product(<ins>id</ins>, title **NN** **UK**, description **NN**, images **NN**, type **NN** **CK** type **IN** ProductType, platform **NN** **CK** platform **IN** Platform, region **NN** **CK** region **IN** Region, price **NN** **CK** price \> 0, rating **CK** rating \>= 0 AND rating \<= 5, visibility **NN** **DF** True, discount_id -\> discount) |
+| R10 | product_key(<ins>id</ins>, key **NN**, receipt, product_id **NN** -\> product, order_id -\> order) |
+| R11 | category(<ins>id</ins>, name **NN** **UK**, description **NN**) |
+| R12 | product_in_category(<ins>product_id, category_id</ins> **NN** -\> product, **NN** -\> category) |
+| R13 | shopping_cart_item(<ins>user_id, product_id</ins> **NN** -\> authenticated, **NN**  -\> product, quantity **NN** **DF** 1 **CK** quantity \>= 1) |
+| R14 | wishlist(<ins>user_id, product_id</ins> **NN** -\> authenticated, **NN**  -\> product) |
+| R15 | review(<ins>id</ins>, text **NN**, rating **NN** **CK** rating \>= 0 AND rating \<= 5, review_date **NN** **DF** CurrentTime, product_id **NN** -\> product, user_id **NN** **DF** 1 -\> authenticated, (product_id, user_id) **UK**) |
+| R16 | notification(<ins>id</ins>, title **NN**, message **NN**) |
+| R17 | notified(<ins>user_id, notification_id</ins> **NN** -\> authenticated, **NN** -\> notification) |
+
+**Table 1:** GamesNest Relational Schema.
 
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:
+The following table specifies additional domains used in the relational schema, providing detailed definitions and constraints for various fields.
 
 | Field | Details |
 |-------|---------|
-| Today | DATE DEFAULT CURRENT_DATE |
-| product_type | ENUM (‘Game’, ‘DLC’, ‘Game Points’, ‘Subscription’) |
-| platform | ENUM (‘Steam’, ‘Xbox Live’, ‘Ubisoft Connect’, ‘Origin’, ‘Nintendo’, ‘PSN’, ‘Epic Games’, ‘Rockstar Games Launcher’, ‘Windows Store’) |
-| region | ENUM (‘Global’, ‘Europe’, ‘North America’, ‘South America’, ‘Africa’, ‘Asia’, ‘Oceania’) |
-| status | ENUM ('Completed', 'Rejected', 'Waiting Payment', 'Waiting Key', 'Waiting Delivery', 'Delivered') |
-| provider | ENUM ('Card', 'PayPal', 'MBWay', 'Revolut') |
-| address | address_line TEXT, district VARCHAR(255), city VARCHAR(255), postal_code VARCHAR(255), country VARCHAR(255), phone_number VARCHAR(255) |
+| CurrentTime | TIMESTAMP NOT NULL DEFAULT now() |
+| Provider | ENUM ('Card', 'PayPal', 'MBWay', 'Revolut') |
+| ProductType | ENUM ('Game', 'DLC', 'Game Points', 'Subscription') |
+| Region | ENUM (‘Global’, ‘Europe’, ‘North America’, ‘South America’, ‘Africa’, ‘Asia’, ‘Oceania’) |
+| Status | ENUM ('Completed', 'Rejected', 'Waiting Payment', 'Waiting Key', 'Waiting Delivery', 'Delivered') |
+| Platform | ENUM (‘Steam’, ‘Xbox Live’, ‘Ubisoft Connect’, ‘Origin’, ‘Nintendo’, ‘PSN’, ‘Epic Games’, ‘Rockstar Games Launcher’, ‘Windows Store’) |
+| Address | TYPE (address_line TEXT, district VARCHAR(255), city VARCHAR(255), postal_code VARCHAR(255), country VARCHAR(255), phone_number VARCHAR(255) |
+
+**Table 2:** GamesNest Domains.
 
 ### 3. Schema validation
 
@@ -904,5 +909,4 @@ GROUP24105, 04/11/2024
 * Afonso Neves, up202108884@up.pt (Editor)
 * André Pinto, up202108856@up.pt
 * Beatriz Oliveira, up202204353@up.pt
-
-Victor Velasco, up202401431@up.pt
+* Victor Velasco, up202401431@up.pt
