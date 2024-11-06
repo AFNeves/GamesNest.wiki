@@ -75,132 +75,137 @@ The following table specifies additional domains used in the relational schema, 
 
 **Table 3:** GamesNest Domains.
 
-### 3. Schema validation
+### 3. Schema Validation
 
-> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
+The schema validation process ensures that the relational schema is free of anomalies and adheres to the normalization rules. The following tables present the functional dependencies, keys, and normal forms for each relation in the GamesNest database.
 
-| Table | R01 (user) |
-|-------|------------|
+| **TABLE R01** | User |
+| ------------- | ---- |
 | **Keys** | {id} |
 | **Functional Dependencies** | None |
 | **Normal Form** | BCNF |
 
-| Table | R02 (administrator) |
-|-------|---------------------|
-| **Keys** | {id}, {email} |
-| **Functional Dependencies** |  |
-| FD0101 | {id} -\> {first_name, last_name, username, email, password} |
-| FD0102 | {email} -\> {first_name, last_name, username, id, password} |
-| **Normal Form** | BCNF |
-
-| Table | R03 (authenticated) |
-|-------|---------------------|
-| **Keys** | {id}, {email} |
-| **Functional Dependencies** |  |
-| FD0301 | {id} -\> {first_name, last_name, username, profile_pictures, email, password, prefered_address} |
-| FD0302 | {email} -\> {first_name, last_name, username, profile_pictures, id, password, prefered_address} |
-| **Normal Form** | BCNF |
-
-| Table | R04 (notification) |
-|-------|--------------------|
+| **TABLE R02** | Administrator |
+| ------------- | ------------- |
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
-| FD0401 | {id} -\> {title, message} |
+| FD0201 | {id} -\> {first_name, last_name, username, email, password} |
+| FD0202 | {username} -\> {id} |
+| FD0203 | {email} -\> {id} |
 | **Normal Form** | BCNF |
 
-| Table | R05 (order) |
-|-------|-------------|
+| **TABLE R03** | Authenticated |
+| ------------- | ------------- |
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
-| FD0501 | {id} -\> {price, status, order_date, deliver_date, authenticated_id, billing_address} |
+| FD0301 | {id} -\> {first_name, last_name, username, profile_pictures, email, password, preferred_address} |
+| FD0302 | {username} -\> {id} |
+| FD0303 | {email} -\> {id} |
 | **Normal Form** | BCNF |
 
-| Table | R06 (product) |
-|-------|---------------|
+| **TABLE R04** | Payment Method |
+| ------------- | -------------- |
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
-| FD0601 | {id} -\> {title, description, price, rating, images, type, platform, region, visibility, discount_id} |
+| FD0401 | {id} -\> {provider, details, user_id} |
+| FD0401 | {user_id, provider} -\> {details} |
 | **Normal Form** | BCNF |
 
-| Table | R07 (category) |
-|-------|----------------|
-| **Keys** | {id}, {name} |
+| **TABLE R05** | Order |
+| ------------- | ----- |
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD0501 | {id} -\> {price, status, order_date, deliver_date, billing_address, user_id} |
+| FD0502 | {user_id, order_date} -\> {id} |
+| **Normal Form** | BCNF |
+
+| **TABLE R06** | Transaction |
+| ------------- | ----------- |
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD0601 | {id} -\> {date, amount, provider, status, order_id} |
+| FD0602 | {order_id} -\> {date, amount, provider, status} |
+| **Normal Form** | BCNF |
+
+| **TABLE R07** | Promotion |
+| ------------- | --------- |
+| **Keys** | {id} |
 | **Functional Dependencies** |  |
 | FD0701 | {id} -\> {name, description} |
-| FD0702 | {name} -\> {id, description} |
+| FD0702 | {name} -\> {id} |
 | **Normal Form** | BCNF |
 
-| Table | R08 (product_key) |
-|-------|-------------------|
+| **TABLE R08** | Discount |
+| ------------- | -------- |
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
-| FD0801 | {id} -\> {key, product_id, order_id} |
+| FD0801 | {id} -\> {name, percentage, start_date, end_date, promotion_id} |
+| FD0802 | {name} -\> {id} |
 | **Normal Form** | BCNF |
 
-| Table | R09 (shopping_cart) |
-|-------|---------------------|
-| **Keys** | {product_id, authenticated_id} |
-| **Functional Dependencies** |  |
-| FD0901 | {product_id, authenticated_id} -\> {quantity} |
-| **Normal Form** | BCNF |
-
-| Table | R10 (wishlist) |
-|-------|----------------|
-| **Keys** | {product_id, authenticated_id} |
-| **Functional Dependencies** | None |
-| **Normal Form** | BCNF |
-
-| Table | R11 (review) |
-|-------|--------------|
+| **TABLE R09** | Product |
+| ------------- | ------- |
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
-| FD1101 | {id} -\> {text, rating, product_id, authenticated_id} |
+| FD0901 | {id} -\> {title, description, images, type, platform, region, price, rating, visibility, discount_id} |
+| FD0902 | {title} -\> {id} |
 | **Normal Form** | BCNF |
 
-| Table | R12 (discount) |
-|-------|----------------|
+| **TABLE R10** | Product Key |
+| ------------- | ----------- |
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
-| FD1201 | {id} -\> {name, percentage, start_date, end_date, promotion_id} |
+| FD1001 | {id} -\> {key, receipt, product_id, order_id} |
+| FD1002 | {key} -\> {id} |
 | **Normal Form** | BCNF |
 
-| Table | R13 (promotion) |
-|-------|-----------------|
+| **TABLE R11** | Category |
+| ------------- | -------- |
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
-| FD1301 | {id} -\> {name, description} |
+| FD1101 | {id} -\> {name, description} |
+| FD1102 | {name} -\> {id} |
 | **Normal Form** | BCNF |
 
-| Table | R14 (payment_methods) |
-|-------|-----------------------|
-| **Keys** | {id} |
-| **Functional Dependencies** |  |
-| FD1401 | {id} -\> {provider, details, authenticated_id} |
-| **Normal Form** | BCNF |
-
-| Table | R15 (transactions) |
-|-------|--------------------|
-| **Keys** | {id} |
-| **Functional Dependencies** |  |
-| FD1501 | {id} -\> {date, amount, provider, details, status, order} |
-| **Normal Form** | BCNF |
-
-| Table | R16 (notified) |
-|-------|----------------|
-| **Keys** | {user, notification_id} |
-| **Functional Dependencies** | None |
-| **Normal Form** | BCNF |
-
-| Table | R17 (product_category) |
-|-------|------------------------|
+| **TABLE R12** | Product In Category |
+| ------------- | ------------------- |
 | **Keys** | {product_id, category_id} |
 | **Functional Dependencies** | None |
 | **Normal Form** | BCNF |
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.\
-> Justification of the BCNF.
+| **TABLE R13** | Shopping Cart Item |
+| ------------- | ------------------ |
+| **Keys** | {user_id, product_id} |
+| **Functional Dependencies** |  |
+| FD1301 | {product_id, user_id} -\> {quantity} |
+| **Normal Form** | BCNF |
 
----
+| **TABLE R14** | Wishlist |
+| ------------- | -------- |
+| **Keys** | {user_id, product_id}|
+| **Functional Dependencies** | None |
+| **Normal Form** | BCNF |
+
+| **TABLE R15** | Review |
+| ------------- | ------ |
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD1501 | {id} -\> {text, rating, review_date, product_id, user_id} |
+| FD1502 | {product_id, user_id} -\> {id} |
+| **Normal Form** | BCNF |
+
+| **TABLE R16** | Notification |
+| ------------- | ------------ |
+| **Keys** | {id} |
+| **Functional Dependencies** |  |
+| FD1601 | {id} -\> {title, message} |
+| **Normal Form** | BCNF |
+
+| **TABLE R17** | Notified |
+| ------------- | -------- |
+| **Keys** | {user, notification_id} |
+| **Functional Dependencies** | None |
+| **Normal Form** | BCNF |
 
 ## A6: Indexes, Triggers, Transactions and Database Population
 
