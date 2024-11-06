@@ -1069,7 +1069,275 @@ EXECUTE FUNCTION set_deliver_date();
 
 ### A.2. Database Population
 
-> Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
+```sql
+SET search_path TO lbaw24105;
+
+INSERT INTO administrator (first_name, last_name, username, email, password)
+VALUES
+    ('Afonso', 'Neves', 'ANeves', 'up202108884@up.pt', 'afonsoneves123'),
+    ('Andre', 'Pinto', 'APinto', 'up202108856@up.pt', 'andrepinto123'),
+    ('Beatriz', 'Oliveira', 'BOliveira', 'up202204353@up.pt', 'beatrizoliveira123'),
+    ('Victor', 'Velasco', 'VVelasco', 'up202401431@up.pt', 'vitorvelasco123');
+
+INSERT INTO authenticated (first_name, last_name, username, email, password) 
+VALUES
+    ('Phyllys', 'Sweatland', 'psweatland60808', 'phyllys.sweatland@bellsouth.net', 'O7XuL!*71*!T8!*'),
+    ('Jena', 'Hush', 'jhush56742', 'jena.hush@hotmail.co.uk', '53*K#2o!%!#6'),
+    ('Sam', 'Beedon', 'sbeedon23501', 'sam.beedon@yahoo.com', '*y*&!k4$w1*N*4'),
+    ('Prissie', 'Novic', 'pnovic28758', 'prissie.novic@yahoo.com', '*%d4*!!#J#V!'),
+    ('James', 'Carter', 'jcarter21', 'james.c4rter@gmail.com', 'tobysplash82'),
+    ('Leroi', 'Naismith', 'lnaismith55963', 'leroi.naismith@gmail.com', 'r!n!*u0!U%4!'),
+    ('Skye', 'Tune', 'stune52338', 'skye.tune@hotmail.com', 'q&!2!lv*!&*!!'),
+    ('Sheffield', 'Errington', 'serrington44687', 'sheffield.errington@hotmail.com', '5!4*!*0!'),
+    ('Obadias', 'Shortt', 'oshortt18768', 'obadias.shortt@yahoo.com', '41%ze!X9'),
+    ('Iver', 'Lynn', 'ilynn42682', 'iver.lynn@yahoo.com', '9Y*s!c*Z#$$p');
+
+INSERT INTO category (name, description) 
+VALUES
+    ('Action', 'Fast-paced games focused on physical challenges, including combat and quick reflexes.'),
+    ('Adventure', 'Games that involve exploration and puzzle-solving in an immersive narrative-driven environment.'),
+    ('Role-Playing', 'Games where players assume the roles of characters in a fictional world, often with complex storylines and character development.'),
+    ('Simulation', 'Games that mimic real-world activities or processes, offering realistic gameplay and environments.'),
+    ('Strategy', 'Games that emphasize strategic thinking, resource management, and tactical decision-making.'),
+    ('Sports', 'Games that simulate real-world sports, allowing players to compete in various athletic events.'),
+    ('Puzzle', 'Games that involve solving puzzles or brain teasers, often focusing on logic and problem-solving.'),
+    ('Multiplayer', 'Games that allow multiple players to interact and compete with each other in real-time.'),
+    ('Horror', 'Games designed to create fear or anxiety, often featuring a dark, eerie atmosphere and suspenseful gameplay.'),
+    ('Platformer', 'Games where players navigate characters across various platforms, often with jumping and timing challenges.'),
+    ('Open World', 'Games set in expansive worlds with a high degree of freedom to explore, complete missions, and interact with the environment.'),
+    ('Indie', 'Games developed by small independent studios, often with unique artistic styles and innovative gameplay mechanics.'),
+    ('Racing', 'Games that focus on speed, control, and competition in various racing scenarios and tracks.'),
+    ('Battle Royale', 'A genre where players fight to be the last one standing in a large, shrinking map with a variety of weapons and strategies.'),
+    ('Fighting', 'Games that involve close combat between characters, often with a focus on moves, combos, and competitive play.'),
+    ('Survival', 'Games where players must gather resources, manage health, and overcome environmental challenges to survive.'),
+    ('Educational', 'Games designed to teach or reinforce knowledge and skills, often targeted at younger audiences.'),
+    ('Rhythm', 'Games that require players to match their actions to the rhythm of music, often with timing-based gameplay.'),
+    ('First-Person Shooter', 'Games that emphasize combat from a first-person perspective, often featuring shooting mechanics and intense action.'),
+    ('Third-Person Shooter', 'Games where players control characters from a third-person perspective while engaging in shooting-based combat.');
+
+INSERT INTO orders (price, status, order_date, deliver_date, billing_address, user_id)
+VALUES
+    (5.99, 'Delivered', '2024-07-20 19:22:40', '2024-07-22 07:24:53', ROW('9742 Wellesly Place','New York','New York City','10009','United States','+1 170 063 0041'), 8),
+    (24.99, 'Waiting Delivery', '2024-02-17 18:32:54', '2024-02-19 06:35:07', ROW('7553 Key Deer Path','Michigan','Saginaw','48604','United States','+1 873 034 0024'), 6),
+    (2.49, 'Delivered', '2024-04-26 09:20:21', '2024-04-27 21:22:34', ROW('7250 Gaffney Street', 'Laurel', 'Laurel', 'Maryland', '20709', 'United States', '+1 176 091 2911'), 9),
+    (2.49, 'Delivered', '2024-07-09 20:28:05', '2024-07-11 08:30:18', ROW('1655 Lintz Lane','California','Sacramento','94207','United States','+1 747 096 0005'), 7),
+    (2.79, 'Completed', '2024-09-14 09:17:21', '2024-09-15 21:19:34', ROW('9742 Wellesly Place','New York','New York City','10009','United States','+1 170 063 0041'), 8),
+    (49.99, 'Delivered', '2024-01-01 02:40:24', '2024-01-02 14:42:37', ROW('9742 Wellesly Place','New York','New York City','10009','United States','+1 170 063 0041'), 8),
+    (7.99, 'Delivered', '2024-09-22 11:07:19', '2024-09-23 23:09:32', ROW('5137 Castro Court','Georgia','Norcross','30092','United States','+1 972 021 0035'), 14),
+    (49.99, 'Delivered', '2023-11-24 14:31:17', '2023-11-26 02:33:30', ROW('5137 Castro Court','Georgia','Norcross','30092','United States','+1 972 021 0035'), 14),
+    (39.99, 'Completed', '2024-03-09 13:29:53', '2024-03-11 01:32:06', ROW('7553 Key Deer Path','Michigan','Saginaw','48604','United States','+1 873 034 0024'), 6),
+    (4.99, 'Delivered', '2024-06-07 06:15:00', '2024-06-08 18:17:13', ROW('5137 Castro Court','Georgia','Norcross','30092','United States','+1 972 021 0035'), 14),
+    (3.49, 'Delivered', '2024-06-13 13:24:04', '2024-06-15 01:26:17', ROW('1655 Lintz Lane','California','Sacramento','94207','United States','+1 747 096 0005'), 7),
+    (3.99, 'Rejected', '2024-06-10 22:16:36', '2024-06-12 10:18:49', ROW('7553 Key Deer Path','Michigan','Saginaw','48604','United States','+1 873 034 0024'), 6),
+    (24.99, 'Delivered', '2023-11-15 13:23:04', '2023-11-17 01:25:17', ROW('13116 Cheryl Court','Texas','Houston','77070','United States','+1 932 048 0040'), 5),
+    (3.99, 'Delivered', '2023-11-27 20:12:22', '2023-11-29 08:14:35', ROW('8293 Aiken Avenue','Mississippi','Jackson','39296','United States','+1 812 060 0027'), 13),
+    (49.99, 'Rejected', '2024-01-08 23:06:26', '2024-01-10 11:08:39', ROW('9742 Wellesly Place','New York','New York City','10009','United States','+1 170 063 0041'), 8),
+    (89.99, 'Waiting Key', '2024-08-03 16:01:30', '2024-08-05 04:03:43', ROW('7571 Amaya Avenue','Michigan','Southfield','48076','United States','+1 462 076 0034'), 11),
+    (5.99, 'Delivered', '2023-11-27 00:11:02', '2023-11-28 12:13:15', ROW('9742 Wellesly Place','New York','New York City','10009','United States','+1 170 063 0041'), 8),
+    (49.99, 'Rejected', '2024-08-26 20:45:56', '2024-08-28 08:48:09', ROW('9742 Wellesly Place','New York','New York City','10009','United States','+1 170 063 0041'), 8),
+    (3.99, 'Completed', '2024-01-23 16:24:45', '2024-01-25 04:26:58', ROW('6072 Yemassee Loop','Indiana','Indianapolis','46247','United States','+1 632 071 0033'), 10),
+    (34.99, 'Delivered', '2024-05-07 16:29:06', '2024-05-09 04:31:19', ROW('7571 Amaya Avenue','Michigan','Southfield','48076','United States','+1 462 076 0034'), 11),
+    (2.69, 'Delivered', '2024-06-19 06:10:21', '2024-06-20 18:12:34', ROW('7553 Key Deer Path','Michigan','Saginaw','48604','United States','+1 873 034 0024'), 6),
+    (3.99, 'Delivered', '2024-04-24 07:23:31', '2024-04-25 19:25:44', ROW('7250 Gaffney Street', 'Laurel', 'Laurel', 'Maryland', '20709', 'United States', '+1 176 091 2911'), 9),
+    (6.99, 'Delivered', '2024-06-08 13:25:27', '2024-06-10 01:27:40', ROW('1655 Lintz Lane','California','Sacramento','94207','United States','+1 747 096 0005'), 7),
+    (3.99, 'Delivered', '2024-10-22 04:10:54', '2024-10-23 16:13:07', ROW('13116 Cheryl Court','Texas','Houston','77070','United States','+1 932 048 0040'), 5),
+    (35.99, 'Delivered', '2024-06-25 22:13:46', '2024-06-27 10:15:59', ROW('8293 Aiken Avenue','Mississippi','Jackson','39296','United States','+1 812 060 0027'), 13),
+    (4.79, 'Delivered', '2024-01-05 11:14:09', '2024-01-06 23:16:22', ROW('7553 Key Deer Path','Michigan','Saginaw','48604','United States','+1 873 034 0024'), 6),
+    (8.99, 'Delivered', '2024-10-19 11:46:26', '2024-10-20 23:48:39', ROW('5137 Castro Court','Georgia','Norcross','30092','United States','+1 972 021 0035'), 14),
+    (49.99, 'Delivered', '2023-12-13 10:38:05', '2023-12-14 22:40:18', ROW('7250 Gaffney Street', 'Laurel', 'Laurel', 'Maryland', '20709', 'United States', '+1 176 091 2911'), 9),
+    (79.99, 'Delivered', '2024-06-03 03:58:11', '2024-06-04 16:00:24', ROW('13508 Gough Place','Texas','San Antonio','78215','United States','+1 103 071 0081'), 14),
+    (1.89, 'Delivered', '2024-06-06 21:58:59', '2024-06-08 10:01:12', ROW('7250 Gaffney Street', 'Laurel', 'Laurel', 'Maryland', '20709', 'United States', '+1 176 091 2911'), 9),
+    (1.99, 'Waiting Payment', '2024-06-13 11:53:09', '2024-06-14 23:55:22', ROW('1655 Lintz Lane','California','Sacramento','94207','United States','+1 747 096 0005'), 7),
+    (3.29, 'Delivered', '2023-12-01 13:51:53', '2023-12-03 01:54:06', ROW('6130 Kelley Margaret Place','Indiana','Muncie','47306','United States','+1 010 071 0038'), 7),
+    (29.99, 'Delivered', '2023-12-04 13:24:32', '2023-12-06 01:26:45', ROW('7250 Gaffney Street', 'Laurel', 'Laurel', 'Maryland', '20709', 'United States', '+1 176 091 2911'), 9),
+
+INSERT INTO discount (name, percentage, start_date, end_date, promotion_id) VALUES
+('Special Week30', 0.3, '2023-12-30T06:01:30+00:00', '2023-12-31T05:08:19+00:00', 2),
+('Rapid Sales40', 0.4, '2024-06-10T23:25:08+00:00', '2024-06-14T14:56:35+00:00', 6),
+('Rapid Sales50', 0.5, '2024-06-27T23:49:13+00:00', '2024-07-01T22:02:21+00:00', 6),
+('Rapid Sales30', 0.3, '2024-07-05T23:23:41+00:00', '2024-07-10T00:45:14+00:00', 6),
+('Rapid Sales20', 0.2, '2024-05-09T02:04:24+00:00', '2024-05-12T04:39:31+00:00', 6),
+('Special Week40', 0.4, '2023-11-09T11:58:38+00:00', '2023-11-09T15:07:29+00:00', 2),
+('Rapid Sales45', 0.45, '2024-06-05T09:14:02+00:00', '2024-06-08T22:33:31+00:00', 6),
+('Special Week50', 0.5, '2024-03-03T15:15:49+00:00', '2024-03-05T15:42:25+00:00', 2);
+
+\set file_path :current_dir'/notification.csv'
+
+COPY "notification"("id","title","message")
+FROM :'file_path'
+WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
+
+INSERT INTO notified (user_id, notification_id) VALUES
+(10,16),
+(6,4),
+(6,12),
+(5,4),
+(9,1),
+(9,13),
+(9,14),
+(9,13),
+(10,16),
+(8,18),
+(14,10),
+(5,29),
+(14,21),
+(5,9),
+(8,1),
+(12,28),
+(14,29),
+(7,12),
+(11,1),
+(11,10),
+(7,9),
+(13,23),
+(7,30),
+(13,21),
+(5,28),
+(7,21),
+(9,8),
+(7,12),
+(6,19),
+(9,24),
+(6,20),
+(5,8),
+(12,21),
+(8,12),
+(11,25),
+(8,18),
+(13,27),
+(14,7),
+(7,26),
+(12,24),
+(13,1),
+(12,12),
+(5,8),
+(7,13),
+(5,8),
+(5,12),
+(8,4),
+(6,13),
+(8,5),
+(12,1),
+(14,21),
+(12,23),
+(11,11),
+(10,15),
+(14,20),
+(11,11),
+(12,26),
+(9,28),
+(14,8),
+(7,23),
+(5,30),
+(7,25),
+(8,23),
+(7,2),
+(9,21),
+(10,8),
+(8,1),
+(5,9),
+(10,1),
+(9,11),
+(7,5),
+(8,11),
+(9,23),
+(12,28),
+(14,15),
+(12,22),
+(13,19),
+(11,16),
+(8,29),
+(12,9),
+(12,6),
+(6,6),
+(5,19),
+(7,22),
+(7,13),
+(8,9),
+(14,29),
+(8,8),
+(9,2),
+(13,7),
+(14,18),
+(11,11),
+(8,7),
+(14,3),
+(13,13),
+(13,2),
+(12,30),
+(8,16),
+(11,21),
+(8,10);
+
+INSERT INTO payment_methods (provider, details, user_id) VALUES
+('Card', 'Credit Card ending in 1234', 9),
+('Card', 'Credit Card ending in 5679', 6),
+('PayPal', 'Account: james.c4rter@gmail.com', 9),
+('Card', 'Credit Card ending in 4236', 8),
+('Card', 'Credit Card ending in 6457', 7),
+('Revolut', 'Account: wthewheh@gmail.com', 11),
+('Paypal', 'Account: efbewhew@gmail.com', 12),
+('Card', 'Credit Card ending in 4596', 14),
+('Paypal', 'Account linked to wethehe@gmail.com', 5),
+('Card', 'Credit Card ending in 5412', 10);
+
+\set file_path :current_dir'/product.csv'
+
+COPY "product"("id","title","description","images","type","platform","region","price","rating","visibility","discount_id")
+FROM :'file_path'
+WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
+
+\set file_path :current_dir'/product_in_category.csv'
+
+COPY "product_in_category"("product_id","category_id")
+FROM :'file_path'
+WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
+
+\set file_path :current_dir'/product_key.csv'
+
+COPY "product_key"("id","key","order_id","key_receipt","product_id")
+FROM :'file_path'
+WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
+
+INSERT INTO promotion (name, description)
+VALUES
+    ('Mega Discounts', 'Big savings are just a click away!'),
+    ('Special Week', 'The discounts youve been waiting for'),
+    ('Action Days', 'Deals that make you double-take!'),
+    ('Flash Sales', 'Flash Sale Alert! Prices drop'),
+    ('Extra Sales', 'Dont miss out!'),
+    ('Rapid Sales', 'Stock up and save big! Limited-time offers');
+
+\set file_path :current_dir'/review.csv'
+
+COPY "review"("id","text","rating","review_date","product_id","user_id")
+FROM :'file_path'
+WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
+
+\set file_path :current_dir'/shopping_cart.csv'
+
+COPY "shopping_cart"("quantity","user_id","product_id")
+FROM :'file_path'
+WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
+
+\set file_path :current_dir'/transaction.csv'
+
+COPY "transaction"("id","date","amount","provider","status","order_id")
+FROM :'file_path'
+WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
+
+\set file_path :current_dir'/users.csv'
+
+COPY "users"("id")
+FROM :'file_path'
+WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
+
+\set file_path :current_dir'/wishlist.csv'
+
+COPY "wishlist"("user_id","product_id")
+FROM :'file_path'
+WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
+```
 
 ---
 
