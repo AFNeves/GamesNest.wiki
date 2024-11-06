@@ -503,7 +503,7 @@ FOR EACH ROW EXECUTE FUNCTION update_rating();
 </tr>
 </table>
 
-**Table 25:** Trigger to Update Product Rating
+**Table 26:** Trigger to Update Product Rating
 
 <table>
   <tr>
@@ -711,12 +711,12 @@ DROP TABLE IF EXISTS review CASCADE;
 DROP TABLE IF EXISTS notification CASCADE;
 DROP TABLE IF EXISTS notified CASCADE;
 
-DROP TABLE IF EXISTS address CASCADE;
-DROP TABLE IF EXISTS provider CASCADE;
-DROP TABLE IF EXISTS product_type CASCADE;
-DROP TABLE IF EXISTS region CASCADE;
-DROP TABLE IF EXISTS status CASCADE;
-DROP TABLE IF EXISTS platform CASCADE;
+DROP TYPE IF EXISTS address CASCADE;
+DROP TYPE IF EXISTS provider CASCADE;
+DROP TYPE IF EXISTS product_type CASCADE;
+DROP TYPE IF EXISTS region CASCADE;
+DROP TYPE IF EXISTS status CASCADE;
+DROP TYPE IF EXISTS platform CASCADE;
 
 -----------------------------------------
 -- CREATE TYPES
@@ -787,6 +787,7 @@ CREATE TABLE orders (
     deliver_date TIMESTAMP,
     billing_address address,
     user_id INT NOT NULL DEFAULT 1,
+    CONSTRAINT order_price_ck CHECK (price > 0),
     CONSTRAINT order_delivery_date_ck CHECK (deliver_date > order_date),
     FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE SET DEFAULT
 );
@@ -814,6 +815,7 @@ CREATE TABLE discount (
     start_date TIMESTAMP NOT NULL DEFAULT now(),
     end_date TIMESTAMP NOT NULL,
     promotion_id INT,
+    CONSTRAINT discount_dates_ck CHECK (end_date > start_date),
     CONSTRAINT discount_percent_ck CHECK (percentage > 0 AND percentage < 1),
     FOREIGN KEY (promotion_id) REFERENCES promotion(id) ON DELETE CASCADE
 );
@@ -830,13 +832,14 @@ CREATE TABLE product (
     rating DECIMAL(3,2),
     visibility BOOLEAN NOT NULL DEFAULT TRUE,
     discount_id INT,
+    CONSTRAINT product_price_ck CHECK (price > 0),
     CONSTRAINT product_rating_ck CHECK (rating >= 0 AND rating <= 5),
     FOREIGN KEY (discount_id) REFERENCES discount(id) ON DELETE SET NULL
 );
 
 CREATE TABLE product_key (
     id SERIAL PRIMARY KEY,
-    key VARCHAR(255) NOT NULL,
+    key VARCHAR(255) NOT NULL CONSTRAINT product_key_uk UNIQUE,
     receipt TEXT,
     order_id INT,
     product_id INT NOT NULL,
@@ -863,6 +866,7 @@ CREATE TABLE shopping_cart_item (
     user_id INT NOT NULL,
     product_id INT NOT NULL,
     PRIMARY KEY (user_id, product_id),
+    CONSTRAINT shopping_cart_item_quantity_ck CHECK (quantity >= 1),
     FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
     FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE
 );
@@ -879,9 +883,10 @@ CREATE TABLE review (
     id SERIAL PRIMARY KEY,
     text TEXT NOT NULL,
     rating DECIMAL(3,2) NOT NULL,
-    review_date TIMESTAMP DEFAULT now(),
+    review_date TIMESTAMP NOT NULL DEFAULT now(),
     product_id INT NOT NULL,
     user_id INT NOT NULL DEFAULT 1,
+    CONSTRAINT review_duplicated_ck UNIQUE (product_id, user_id),
     CONSTRAINT review_rating_ck CHECK (rating >= 0 AND rating <= 5),
     FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
     FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE SET DEFAULT
@@ -900,6 +905,114 @@ CREATE TABLE notified (
     FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE,
     FOREIGN KEY (notification_id) REFERENCES notification(id) ON DELETE CASCADE
 );
+
+-----------------------------------------
+-- PERFORMANCE INDEXES
+-----------------------------------------
+
+CREATE INDEX orders_idx ON orders USING hash(user_id);
+
+CREATE INDEX product_key_idx ON product_key USING btree(order_id, product_id);
+
+CREATE INDEX transaction_idx ON transaction USING hash(order_id);
+
+-----------------------------------------
+-- FULL-TEXT SEARCH INDEX
+-----------------------------------------
+
+ALTER TABLE product
+ADD COLUMN tsvectors TSVECTOR;
+
+CREATE FUNCTION product_search_update() RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+            setweight(to_tsvector('english', NEW.title), 'A') ||
+            setweight(to_tsvector('english', NEW.region), 'B') ||
+            setweight(to_tsvector('english', NEW.platform), 'C') ||
+            setweight(to_tsvector('english', NEW.description), 'D')
+        );
+    END IF;
+    IF TG_OP = 'UPDATE' THEN
+        IF (NEW.title <> OLD.title OR NEW.description <> OLD.description
+            OR NEW.region <> OLD.region OR NEW.platform <> OLD.platform) THEN
+            NEW.tsvectors = (
+                setweight(to_tsvector('english', NEW.title), 'A') ||
+                setweight(to_tsvector('english', NEW.region), 'B') ||
+                setweight(to_tsvector('english', NEW.platform), 'C') ||
+                setweight(to_tsvector('english', NEW.description), 'D')
+            );
+        END IF;
+    END IF;
+    RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER product_search_update
+    BEFORE INSERT OR UPDATE
+    ON product
+    FOR EACH ROW
+EXECUTE PROCEDURE product_search_update();
+
+CREATE INDEX product_search_idx ON product USING GIN(tsvectors);
+
+-----------------------------------------
+-- TRIGGERS
+-----------------------------------------
+
+-- TRIGGER01
+
+CREATE OR REPLACE FUNCTION update_rating()
+RETURNS TRIGGER AS $$
+BEGIN
+    UPDATE product
+    SET rating = (
+        SELECT AVG(rating) FROM review WHERE product_id = NEW.product_id
+    )
+    WHERE id = NEW.product_id;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_update_rating
+AFTER INSERT OR UPDATE ON review
+FOR EACH ROW EXECUTE FUNCTION update_rating();
+
+-- TRIGGER02
+
+CREATE OR REPLACE FUNCTION update_order_status()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.status = 'Completed' AND NEW.amount = (SELECT price FROM orders WHERE id = NEW.order_id) THEN
+        UPDATE orders
+        SET status = 'Waiting Delivery'
+        WHERE id = NEW.order_id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_update_order_status
+AFTER INSERT ON transaction
+FOR EACH ROW
+EXECUTE FUNCTION update_order_status();
+
+-- TRIGGER03
+
+CREATE OR REPLACE FUNCTION set_deliver_date()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.status = 'Delivered' THEN
+        NEW.deliver_date = now();
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_set_deliver_date
+BEFORE UPDATE ON orders
+FOR EACH ROW
+EXECUTE FUNCTION set_deliver_date();
 ```
 
 ### A.2. Database population
