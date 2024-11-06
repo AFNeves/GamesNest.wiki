@@ -473,7 +473,7 @@ This section outlines the triggers implemented in the database to ensure data in
   </tr>
   <tr>
     <th>Description</th>
-    <td>This trigger updates the average rating of a product according to their reviews.</td>
+    <td>Since a product rating is the average of all reviews, this trigger updates the product rating whenever a new review is added or updated.</td>
   </tr>
   <tr>
     <th colspan="2">SQL Code</th>
@@ -482,7 +482,7 @@ This section outlines the triggers implemented in the database to ensure data in
     <td colspan="2">
   
 ```sql
-CREATE OR REPLACE FUNCTION update_rating()
+CREATE OR REPLACE FUNCTION update_product_rating()
 RETURNS TRIGGER AS $$
 BEGIN
     UPDATE product
@@ -494,9 +494,9 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trigger_update_rating
+CREATE TRIGGER trigger_update_product_rating
 AFTER INSERT OR UPDATE ON review
-FOR EACH ROW EXECUTE FUNCTION update_rating();
+FOR EACH ROW EXECUTE FUNCTION update_product_rating();
 ```
 
 </td>
@@ -512,7 +512,7 @@ FOR EACH ROW EXECUTE FUNCTION update_rating();
   </tr>
   <tr>
     <th>Description</th>
-    <td>This trigger updates the status of an order to 'Waiting Delivery' when a transaction is completed and the amount matches the order price.</td>
+    <td>Since a transaction is required to prove the payment of an order, this trigger updates the status of an order to 'Waiting Delivery' when the transaction is markeded as 'Completed' and the amount matches the order price.</td>
   </tr>
   <tr>
     <th colspan="2">SQL Code</th>
@@ -552,7 +552,7 @@ EXECUTE FUNCTION update_order_status();
   </tr>
   <tr>
     <th>Description</th>
-    <td>This trigger updates the deliver date of an order when its status is set to 'Delivered'.</td>
+    <td>When a product is marked as 'Delivered', this trigger sets the deliver date to the current timestamp.</td>
   </tr>
   <tr>
     <th colspan="2">SQL Code</th>
@@ -962,7 +962,7 @@ CREATE INDEX product_search_idx ON product USING GIN(tsvectors);
 
 -- TRIGGER01
 
-CREATE OR REPLACE FUNCTION update_rating()
+CREATE OR REPLACE FUNCTION update_product_rating()
 RETURNS TRIGGER AS $$
 BEGIN
     UPDATE product
@@ -974,9 +974,9 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trigger_update_rating
+CREATE TRIGGER trigger_update_product_rating
 AFTER INSERT OR UPDATE ON review
-FOR EACH ROW EXECUTE FUNCTION update_rating();
+FOR EACH ROW EXECUTE FUNCTION update_product_rating();
 
 -- TRIGGER02
 
@@ -1013,6 +1013,7 @@ CREATE TRIGGER trigger_set_deliver_date
 BEFORE UPDATE ON orders
 FOR EACH ROW
 EXECUTE FUNCTION set_deliver_date();
+
 ```
 
 ### A.2. Database population
