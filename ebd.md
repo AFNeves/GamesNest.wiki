@@ -10,7 +10,7 @@ This artifact contains the identification and description of the entities and re
 
 The UML diagram in Figure 1 presents the main organizational entities, the relationships between them, attributes and their domains, and the multiplicity of relationships for the GamesNest platform.
 
-![A4ClassDiagramFinal2](uploads/f751f468ec6a1b6e722878b27a2565b1/A4ClassDiagramFinal2.png)
+![A4ClassDiagramFinal3](uploads/307a2de0c86b5075219b6b5d0b5ac4d3/A4ClassDiagramFinal3.png)
 
 **Figure 1:** GamesNest Conceptual Data Model.
 
@@ -27,7 +27,7 @@ The following table presents additional business rules that are not directly rep
 
 **Table 1:** GamesNest Business Rules
 
-## A5: Relational Schema, validation and schema refinement
+## A5: Relational Schema, Validation and Schema Refinement
 
 The purpose of this artifact is to establish a clear relational schema for the GamesNest database. It focus on the key relations, attributes, integrity constraints, and normalization processes necessary to ensure the database's robustness and efficiency.
 
@@ -207,6 +207,8 @@ The schema validation process ensures that the relational schema is free of anom
 | **Keys** | {user, notification_id} |
 | **Functional Dependencies** | None |
 | **Normal Form** | BCNF |
+
+**Tables 4 to 20:** Schema Validation Tables
 
 ## A6: Indexes, Triggers, Transactions and Database Population
 
