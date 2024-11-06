@@ -611,6 +611,9 @@ CREATE OR REPLACE PROCEDURE delete_user(user_to_delete INT)
 LANGUAGE plpgsql
 AS $$
 BEGIN
+    BEGIN TRANSACTION;
+    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ;
+
     DELETE FROM notified
     WHERE user_id = user_to_delete;
 
@@ -633,6 +636,9 @@ BEGIN
 
     DELETE FROM authenticated
     WHERE id = user_to_delete;
+
+    COMMIT;
+    END TRANSACTION;
 
     RAISE NOTICE 'User % was deleted successfully', user_to_delete;
 
@@ -680,6 +686,9 @@ DECLARE
     promotion_id INT;
     product_rec RECORD;
 BEGIN
+    BEGIN TRANSACTION;
+    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
     FOR product_rec IN 
         SELECT p.id, p.price, d.percentage, d.start_date, d.end_date
         FROM product p
@@ -700,6 +709,9 @@ BEGIN
     IF NOT FOUND THEN
         RAISE NOTICE 'No active promotions; no products were updated.';
     END IF;
+
+    COMMIT;
+    END TRANSACTION;
 
 EXCEPTION
     WHEN OTHERS THEN
