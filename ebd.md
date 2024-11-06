@@ -1,6 +1,6 @@
 # EBD: Database Specification Component
 
-> Project vision.
+GamesNest is an online marketplace designed for gamers to easily and securely buy digital game keys for platforms like Steam, Epic Games, and Origin. A clean, user-friendly interface, simplifies the shopping experience by offering essential features like reviews, personalized recommendations, and secure payments. Tailored for casual and advanced users, GamesNest prioritizes accessibility and efficiency, making it the go-to platform for hassle-free game purchases.
 
 ## A4: Conceptual Data Model
 
@@ -10,7 +10,7 @@ This artifact contains the identification and description of the entities and re
 
 The UML diagram in Figure 1 presents the main organizational entities, the relationships between them, attributes and their domains, and the multiplicity of relationships for the GamesNest platform.
 
-![A4ClassDiagram](uploads/9bedff3af384fa4b1eaf50cb7f96c5aa/A4ClassDiagram.png)
+![A4ClassDiagramFinal](uploads/c900ceb3eecf37f55035bf2bff25d891/A4ClassDiagramFinal.png)
 
 **Figure 1:** GamesNest Conceptual Data Model.
 
