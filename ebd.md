@@ -188,9 +188,9 @@
 
 ---
 
-## A6: Indexes, triggers, transactions and database population
+## A6: Indexes, Triggers, Transactions and Database Population
 
-> This artifact aims to define the database workload, propose performance and full-text search indices, establish triggers for data integrity and automated updates, and outline critical transactions to maintain the integrity of the database. Each section is crafted to ensure efficient data handling, rapid query response times, and adherence to business rules.
+This artifact aims to define the database workload, propose performance and full-text search indices, establish triggers for data integrity and automated updates, and outline critical transactions to maintain the integrity of the database.
 
 ### 1. Database Workload
 
@@ -220,23 +220,144 @@ This section provides an analysis of the predicted system load for the database.
 
 ### 2. Proposed Indices
 
+This section outlines the proposed indices for the GamesNest database. It includes performance indices to optimize query execution and full-text search indices to enhance search capabilities.
+
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries.
+This section details the performance indices implemented in the database to optimize query execution and enhance overall system performance.
 
-| **Index** | IDX01 |
-|-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Cardinality** | Attribute cardinality: low/medium/high |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+<table>
+<tr>
+<th>Index</th>
+<td>IDX01</td>
+</tr>
+<tr>
+<th>Relation</th>
+<td>orders</td>
+</tr>
+<tr>
+<th>Attribute</th>
+<td>user_id</td>
+</tr>
+<tr>
+<th>Type</th>
+<td>Hash</td>
+</tr>
+<tr>
+<th>Cardinality</th>
+<td>High</td>
+</tr>
+<tr>
+<th>Clustering</th>
+<td>No</td>
+</tr>
+<tr>
+<th>Justification</th>
+<td>Since the orders table experiences frequent inserts and removals, there was no benefit in using clustering, as it would require constant re-clustering and introduce significant overhead. With that in mind, the most common way of querying the orders table is by user_id, using an equality comparison, and so, a hash type index was selected for its efficiency in such operations.</td>
+</tr>
+<tr>
+<th colspan="2">SQL code</th>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+CREATE INDEX orders_idx ON orders USING hash(user_id);
+```
+
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Index</th>
+<td>IDX02</td>
+</tr>
+<tr>
+<th>Relation</th>
+<td>shopping_cart_item</td>
+</tr>
+<tr>
+<th>Attribute</th>
+<td>user_id, product_id</td>
+</tr>
+<tr>
+<th>Type</th>
+<td>B-Tree</td>
+</tr>
+<tr>
+<th>Cardinality</th>
+<td>High</td>
+</tr>
+<tr>
+<th>Clustering</th>
+<td>No</td>
+</tr>
+<tr>
+<th>Justification</th>
+<td>Knowing that the shopping_cart_item table is updated and queried almost every minute, a clustered index would be impractical due to the constant need for re-clustering, which would introduce significant overhead. Since the shopping_cart_item table is born for a many-to-many relationship between users and products, the most common way of querying the table is by user_id and product_id, using an equality comparison. This need for a multicolumn index led to the selection of a B-tree index, since hash indexes do not support such feature, even though they are faster for equality comparisons.</td>
+</tr>
+<tr>
+<th colspan="2">SQL code</th>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+CREATE INDEX shopping_cart_idx ON shopping_cart_item USING btree(user_id, product_id);
+```
+
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>Index</th>
+<td>IDX03</td>
+</tr>
+<tr>
+<th>Relation</th>
+<td>product_key</td>
+</tr>
+<tr>
+<th>Attribute</th>
+<td>order_id, product_id</td>
+</tr>
+<tr>
+<th>Type</th>
+<td>B-Tree</td>
+</tr>
+<tr>
+<th>Cardinality</th>
+<td>High</td>
+</tr>
+<tr>
+<th>Clustering</th>
+<td>No</td>
+</tr>
+<tr>
+<th>Justification</th>
+<td>For this table, we wanted to optimize the search for a product key based on the order_id and product_id. Since the order_id is going to be altered when a user buys a product, clustering would not be beneficial, as it would require constant re-clustering. For that same reason, knowing that hash indexes do not support multicolumn indexes, a B-tree index was selected, as it is the most suitable for this scenario.</td>
+</tr>
+<tr>
+<th colspan="2">SQL code</th>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+CREATE INDEX product_key_idx ON product_key USING btree(order_id, product_id);
+```
+
+</td>
+</tr>
+</table>
 
 #### 2.2. Full-Text Search Indices
 
-This section outlines the implementation of full-text search indices within the database. Full-text search indices are essential for enabling efficient and effective search capabilities on text-heavy fields.
+This section details the full-text search indices implemented in the database to enhance search capabilities and improve the efficiency of text-based queries.
 
 <table>
 <tr>
