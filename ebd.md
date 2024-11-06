@@ -16,10 +16,16 @@ The UML diagram in Figure 1 presents the main organizational entities, the relat
 
 ### 2. Additional Business Rules
 
-- BR01. A product can never be deleted from the database.
-- BR02. The deliver date of a order is when the key is opened.
-- BR03. An user may only write one review per product.
-- BR04. Usernames and emails must be unique across the administrator and authenticated tables.
+The following table presents additional business rules that are not directly represented in the conceptual model but are relevant to the database specification.
+
+| Identifier | Description |
+| ---------- | ----------- |
+| BR01 | A product can never be deleted from the database. |
+| BR02 | The deliver date of a order is when the key is opened. |
+| BR03 | An user may only write one review per product. |
+| BR04 | Usernames and emails must be unique across the administrator and authenticated tables. |
+
+**Table 1:** GamesNest Business Rules
 
 ## A5: Relational Schema, validation and schema refinement
 
@@ -51,7 +57,7 @@ The relational schema defines the structure of the database, including the table
 | R16 | notification(<ins>id</ins>, title **NN**, message **NN**) |
 | R17 | notified(<ins>user_id, notification_id</ins> **NN** -\> authenticated, **NN** -\> notification) |
 
-**Table 1:** GamesNest Relational Schema.
+**Table 2:** GamesNest Relational Schema.
 
 ### 2. Domains
 
@@ -67,7 +73,7 @@ The following table specifies additional domains used in the relational schema, 
 | Platform | ENUM (‘Steam’, ‘Xbox Live’, ‘Ubisoft Connect’, ‘Origin’, ‘Nintendo’, ‘PSN’, ‘Epic Games’, ‘Rockstar Games Launcher’, ‘Windows Store’) |
 | Address | TYPE (address_line TEXT, district VARCHAR(255), city VARCHAR(255), postal_code VARCHAR(255), country VARCHAR(255), phone_number VARCHAR(255) |
 
-**Table 2:** GamesNest Domains.
+**Table 3:** GamesNest Domains.
 
 ### 3. Schema validation
 
