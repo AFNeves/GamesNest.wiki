@@ -37,25 +37,25 @@ The relational schema defines the structure of the database, including the table
 
  | **UK** = UNIQUE KEY | **NN** = NOT NULL | **CK** = CHECK | **DF** = DEFAULT | **IN** = ENUM | **AS** = TYPE
 
-| Reference | Relationships |
+| Relation Reference | Relation Compact Notation  |
 |-----------|---------------|
 | R01 | user(<ins>id</ins>) |
 | R02 | administrator(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN** **UK** **CK** LENGTH(username) \>= 5 AND LENGTH(username) <= 20, email **NN** **UK**, password **NN**) |
 | R03 | authenticated(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN** **UK** **CK** LENGTH(username) \>= 5 AND LENGTH(username) <= 20, email **NN** **UK**, password **NN**, profile_picture **NN** **DF** "default.jpeg", preferred_address **CK** preferred_address AS Address) |
-| R04 | payment_method(<ins>id</ins>, provider **NN**, details **NN**, user_id **NN** -\> authenticated) |
-| R05 | order(<ins>id</ins>, price **NN** **CK** price \> 0, status **NN** **DF** 'Waiting Payment' **CK** status **IN** Status, order_date **NN** **DF** CurrentTime, deliver_date **CK** deliver_date > order_date, billing_address **CK** billing_address AS Address, user_id **NN** **DF** 1 -\> authenticated) |
-| R06 | transaction(<ins>id</ins>, date **NN** **DF** CurrentTime, amount **NN**, provider **NN** **CK** provider **IN** Provider, status **NN** **DF** 'Completed' **CK** status **IN** Status, order_id **NN** -\> order) |
+| R04 | payment_method(<ins>id</ins>, provider **NN**, details **NN**, user_id -\> authenticated **NN**) |
+| R05 | order(<ins>id</ins>, price **NN** **CK** price \> 0, status **NN** **DF** 'Waiting Payment' **CK** status **IN** Status, order_date **NN** **DF** CurrentTime, deliver_date **CK** deliver_date > order_date, billing_address **CK** billing_address AS Address, user_id -\> authenticated **NN** **DF** 1) |
+| R06 | transaction(<ins>id</ins>, date **NN** **DF** CurrentTime, amount **NN**, provider **NN** **CK** provider **IN** Provider, status **NN** **DF** 'Completed' **CK** status **IN** Status, order_id -\> order **NN**) |
 | R07 | promotion(<ins>id</ins>, name **NN** **UK**, description **NN**) |
 | R08 | discount(<ins>id</ins>, name **NN** **UK**, percentage **NN** **CK** percentage \> 0 AND percentage \< 1, start_date **NN** **DF** CurrentTime, end_date **NN** **CK** end_date \> start_date, promotion_id -\> promotion) |
 | R09 | product(<ins>id</ins>, title **NN** **UK**, description **NN**, images **NN**, type **NN** **CK** type **IN** ProductType, platform **NN** **CK** platform **IN** Platform, region **NN** **CK** region **IN** Region, price **NN** **CK** price \> 0, rating **CK** rating \>= 0 AND rating \<= 5, visibility **NN** **DF** True, discount_id -\> discount) |
-| R10 | product_key(<ins>id</ins>, key **NN**, receipt, product_id **NN** -\> product, order_id -\> order) |
+| R10 | product_key(<ins>id</ins>, key **NN**, receipt, product_id -\> product **NN**, order_id -\> order) |
 | R11 | category(<ins>id</ins>, name **NN** **UK**, description **NN**) |
-| R12 | product_in_category(<ins>product_id, category_id</ins> **NN** -\> product, **NN** -\> category) |
-| R13 | shopping_cart_item(<ins>user_id, product_id</ins> **NN** -\> authenticated, **NN**  -\> product, quantity **NN** **DF** 1 **CK** quantity \>= 1) |
-| R14 | wishlist(<ins>user_id, product_id</ins> **NN** -\> authenticated, **NN**  -\> product) |
-| R15 | review(<ins>id</ins>, text **NN**, rating **NN** **CK** rating \>= 0 AND rating \<= 5, review_date **NN** **DF** CurrentTime, product_id **NN** -\> product, user_id **NN** **DF** 1 -\> authenticated, (product_id, user_id) **UK**) |
+| R12 | product_in_category((<ins>product_id, category_id</ins>)-\> (product **NN**, category **NN**)) |
+| R13 | shopping_cart_item((<ins>user_id, product_id</ins>) -\> (authenticated **NN**, product **NN**), quantity **NN** **DF** 1 **CK** quantity \>= 1) |
+| R14 | wishlist((<ins>user_id, product_id</ins>) -\> (authenticated **NN**, product **NN** )) |
+| R15 | review(<ins>id</ins>, text **NN**, rating **NN** **CK** rating \>= 0 AND rating \<= 5, review_date **NN** **DF** CurrentTime, product_id -\> product **NN**, user_id -\> authenticated **NN** **DF** 1 , (product_id, user_id) **UK**) |
 | R16 | notification(<ins>id</ins>, title **NN**, message **NN**) |
-| R17 | notified(<ins>user_id, notification_id</ins> **NN** -\> authenticated, **NN** -\> notification) |
+| R17 | notified((<ins>user_id, notification_id</ins>) -\> (authenticated **NN**, notification **NN**)) |
 
 **Table 2:** GamesNest Relational Schema.
 
