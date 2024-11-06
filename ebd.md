@@ -585,11 +585,26 @@ EXECUTE FUNCTION set_deliver_date();
 
 ### 4. Transactions
 
-> Transactions needed to assure the integrity of the data.
+This section outlines the critical transactions implemented in the database to ensure data integrity and consistency. Transactions are sequences of operations performed as a single logical unit of work, which are crucial for maintaining the integrity of the database, especially in multi-user environments.
 
-| **Transaction Name**                   | **Justification**                                                                                                        | **Isolation Level** | **Complete SQL Code** |
-|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------|----------------------|------------------------|
-| **Delete User**                        | This transaction removes all records associated with a specific user, ensuring the database maintains referential integrity when a user is deleted. | `SERIALIZABLE`       | See code below.        |
+<table>
+<tr>
+<th>Transaction Name</th>
+<td>Delete User</td>
+</tr>
+<tr>
+<th>Justification</th>
+<td>This transaction removes all records associated with a specific user, ensuring the database maintains referential integrity when a user is deleted.</td>
+</tr>
+<tr>
+<th>Isolation Level</th>
+<td>SERIALIZABLE</td>
+</tr>
+<tr>
+<th colspan="2">Complete SQL Code</th>
+</tr>
+<tr>
+<td colspan="2">
 
 ```sql
 CREATE OR REPLACE PROCEDURE delete_user(user_to_delete INT)
@@ -627,9 +642,31 @@ EXCEPTION
 END;
 $$;
 ```
-| **Transaction Name**                   | **Justification**                                                                                                        | **Isolation Level** | **Complete SQL Code** |
-|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------|----------------------|------------------------|
-| **Apply Promotion to All Products**    | This transaction applies any active discount to all eligible products, updating prices based on a specified discount rate. | `READ COMMITTED`     | See code below.        |
+
+</td>
+</tr>
+</table>
+
+**Table 29:** Transaction to Delete User
+
+<table>
+<tr>
+<th>Transaction Name</th>
+<td>Apply Promotion to All Products</td>
+</tr>
+<tr>
+<th>Justification</th>
+<td>This transaction applies any active discount to all eligible products, updating prices based on a specified discount rate.</td>
+</tr>
+<tr>
+<th>Isolation Level</th>
+<td>READ COMMITTED</td>
+</tr>
+<tr>
+<th colspan="2">Complete SQL Code</th>
+</tr>
+<tr>
+<td colspan="2">
 
 ```sql
 CREATE OR REPLACE PROCEDURE apply_promotion_price()
@@ -670,13 +707,16 @@ EXCEPTION
 END;
 $$;
 ```
+
+</td>
+</tr>
+</table>
+
+**Table 30:** Transaction to Apply Promotion to All Products
+
 ## Annex A. SQL Code
 
-> The database scripts are included in this annex to the EBD component.
->
-> The database creation script and the population script should be presented as separate elements. The creation script includes the code necessary to build (and rebuild) the database. The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
->
-> The complete code of each script must be included in the group's git repository and links added here.
+This section provides the SQL scripts necessary to create and manage the database schema, indices, triggers, and other database objects for the GamesNest platform.
 
 ### A.1. Database Schema
 
@@ -1013,21 +1053,18 @@ CREATE TRIGGER trigger_set_deliver_date
 BEFORE UPDATE ON orders
 FOR EACH ROW
 EXECUTE FUNCTION set_deliver_date();
-
 ```
 
-### A.2. Database population
+### A.2. Database Population
 
 > Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
 
 ---
 
-## Revision history
+## Revision History
 
-Changes made to the first submission:
-
-1. Item 1
-2. ..
+This section documents the revision history of the database specification, including future updates.
+As this is the first version of the document, no changes have been made yet.
 
 ---
 
