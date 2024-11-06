@@ -1339,8 +1339,6 @@ FROM :'file_path'
 WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
 ```
 
----
-
 ## Revision History
 
 This section documents the revision history of the database specification, including future updates.
