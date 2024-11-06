@@ -48,7 +48,7 @@ The relational schema defines the structure of the database, including the table
 | R07 | promotion(<ins>id</ins>, name **NN** **UK**, description **NN**) |
 | R08 | discount(<ins>id</ins>, name **NN** **UK**, percentage **NN** **CK** percentage \> 0 AND percentage \< 1, start_date **NN** **DF** CurrentTime, end_date **NN** **CK** end_date \> start_date, promotion_id -\> promotion) |
 | R09 | product(<ins>id</ins>, title **NN** **UK**, description **NN**, images **NN**, type **NN** **CK** type **IN** ProductType, platform **NN** **CK** platform **IN** Platform, region **NN** **CK** region **IN** Region, price **NN** **CK** price \> 0, rating **CK** rating \>= 0 AND rating \<= 5, visibility **NN** **DF** True, discount_id -\> discount) |
-| R10 | product_key(<ins>id</ins>, key **NN**, receipt, product_id -\> product **NN**, order_id -\> order) |
+| R10 | product_key(<ins>id</ins>, key **NN** **UK**, receipt, product_id -\> product **NN**, order_id -\> order) |
 | R11 | category(<ins>id</ins>, name **NN** **UK**, description **NN**) |
 | R12 | product_in_category((<ins>product_id, category_id</ins>)-\> (product **NN**, category **NN**)) |
 | R13 | shopping_cart_item((<ins>user_id, product_id</ins>) -\> (authenticated **NN**, product **NN**), quantity **NN** **DF** 1 **CK** quantity \>= 1) |
@@ -63,9 +63,9 @@ The relational schema defines the structure of the database, including the table
 
 The following table specifies additional domains used in the relational schema, providing detailed definitions and constraints for various fields.
 
-| Field | Details |
+| Domain Name | Domain Specification |
 |-------|---------|
-| CurrentTime | TIMESTAMP NOT NULL DEFAULT now() |
+| CurrentTime | TIMESTAMP DEFAULT now() |
 | Provider | ENUM ('Card', 'PayPal', 'MBWay', 'Revolut') |
 | ProductType | ENUM ('Game', 'DLC', 'Game Points', 'Subscription') |
 | Region | ENUM (‘Global’, ‘Europe’, ‘North America’, ‘South America’, ‘Africa’, ‘Asia’, ‘Oceania’) |
@@ -87,20 +87,20 @@ The schema validation process ensures that the relational schema is free of anom
 
 | **TABLE R02** | Administrator |
 | ------------- | ------------- |
-| **Keys** | {id} |
+| **Keys** | {id}, {username}, {email} |
 | **Functional Dependencies** |  |
 | FD0201 | {id} -\> {first_name, last_name, username, email, password} |
-| FD0202 | {username} -\> {id} |
-| FD0203 | {email} -\> {id} |
+| FD0202 | {username} -\> {id, first_name, last_name, email, password} |
+| FD0203 | {email} -\> {id, first_name, last_name, username, password} |
 | **Normal Form** | BCNF |
 
 | **TABLE R03** | Authenticated |
 | ------------- | ------------- |
-| **Keys** | {id} |
+| **Keys** | {id}, {username}, {email} |
 | **Functional Dependencies** |  |
-| FD0301 | {id} -\> {first_name, last_name, username, profile_pictures, email, password, preferred_address} |
-| FD0302 | {username} -\> {id} |
-| FD0303 | {email} -\> {id} |
+| FD0301 | {id} -\> {first_name, last_name, username, email, password, profile_pictures, preferred_address} |
+| FD0302 | {username} -\> {id, first_name, last_name, email, password, profile_pictures, preferred_address} |
+| FD0303 | {email} -\> {id, first_name, last_name, username, password, profile_pictures, preferred_address} |
 | **Normal Form** | BCNF |
 
 | **TABLE R04** | Payment Method |
@@ -108,63 +108,64 @@ The schema validation process ensures that the relational schema is free of anom
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
 | FD0401 | {id} -\> {provider, details, user_id} |
-| FD0401 | {user_id, provider} -\> {details} |
 | **Normal Form** | BCNF |
 
 | **TABLE R05** | Order |
 | ------------- | ----- |
-| **Keys** | {id} |
+| **Keys** | {id}, {user_id, order_date} |
 | **Functional Dependencies** |  |
 | FD0501 | {id} -\> {price, status, order_date, deliver_date, billing_address, user_id} |
-| FD0502 | {user_id, order_date} -\> {id} |
+| FD0502 | {user_id, order_date} -\> {id, price, status, deliver_date, billing_address} |
 | **Normal Form** | BCNF |
 
 | **TABLE R06** | Transaction |
 | ------------- | ----------- |
-| **Keys** | {id} |
+| **Keys** | {id}, {order_id} |
 | **Functional Dependencies** |  |
 | FD0601 | {id} -\> {date, amount, provider, status, order_id} |
-| FD0602 | {order_id} -\> {date, amount, provider, status} |
+| FD0602 | {order_id} -\> {id, date, amount, provider, status} |
 | **Normal Form** | BCNF |
 
 | **TABLE R07** | Promotion |
 | ------------- | --------- |
-| **Keys** | {id} |
+| **Keys** | {id}, {name} |
 | **Functional Dependencies** |  |
 | FD0701 | {id} -\> {name, description} |
-| FD0702 | {name} -\> {id} |
+| FD0702 | {name} -\> {id, description} |
 | **Normal Form** | BCNF |
 
 | **TABLE R08** | Discount |
 | ------------- | -------- |
-| **Keys** | {id} |
+| **Keys** | {id}, {name}, {promotion_id, percentage} |
 | **Functional Dependencies** |  |
 | FD0801 | {id} -\> {name, percentage, start_date, end_date, promotion_id} |
-| FD0802 | {name} -\> {id} |
+| FD0802 | {name} -\> {id, percentage, start_date, end_date, promotion_id} |
+| FD0803 | {promotion_id, percentage} -\> {id, name, start_date, end_date} |
 | **Normal Form** | BCNF |
 
 | **TABLE R09** | Product |
 | ------------- | ------- |
-| **Keys** | {id} |
+| **Keys** | {id}, {title} |
 | **Functional Dependencies** |  |
 | FD0901 | {id} -\> {title, description, images, type, platform, region, price, rating, visibility, discount_id} |
-| FD0902 | {title} -\> {id} |
+| FD0902 | {title} -\> {id, description, images, type, platform, region, price, rating, visibility, discount_id} |
 | **Normal Form** | BCNF |
 
 | **TABLE R10** | Product Key |
 | ------------- | ----------- |
-| **Keys** | {id} |
+| **Keys** | {id}, {key}, {order_id, product_id} |
 | **Functional Dependencies** |  |
 | FD1001 | {id} -\> {key, receipt, product_id, order_id} |
-| FD1002 | {key} -\> {id} |
+| FD1002 | {key} -\> {id, receipt, product_id, order_id} |
+| FD1003 | {order_id, product_id} -\> {id, key, receipt} |
 | **Normal Form** | BCNF |
 
 | **TABLE R11** | Category |
 | ------------- | -------- |
-| **Keys** | {id} |
+| **Keys** | {id}, {name} |
 | **Functional Dependencies** |  |
 | FD1101 | {id} -\> {name, description} |
-| FD1102 | {name} -\> {id} |
+| FD1102 | {name} -\> {id, description} |
 | **Normal Form** | BCNF |
 
 | **TABLE R12** | Product In Category |
@@ -188,10 +189,10 @@ The schema validation process ensures that the relational schema is free of anom
 
 | **TABLE R15** | Review |
 | ------------- | ------ |
-| **Keys** | {id} |
+| **Keys** | {id}, {product_id, user_id} |
 | **Functional Dependencies** |  |
 | FD1501 | {id} -\> {text, rating, review_date, product_id, user_id} |
-| FD1502 | {product_id, user_id} -\> {id} |
+| FD1502 | {product_id, user_id} -\> {id, text, rating, review_date} |
 | **Normal Form** | BCNF |
 
 | **TABLE R16** | Notification |
