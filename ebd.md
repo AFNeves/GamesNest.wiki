@@ -4,19 +4,22 @@
 
 ## A4: Conceptual Data Model
 
-> This artifact is crafted to capture the essential structure of GamesNest database. The included model aims to accurately represent the key entities, relationships, and added business rules necessary for managing users, products, orders, reviews, and other features integral to the platform. Serving as a foundational guide, the conceptual model will aid in designing and implementing a robust database that supports the core functions of GamesNest, including user management, game purchasing, reviews, and notifications. 
+This artifact contains the identification and description of the entities and relationships that are relevant to the database specification. 
 
-### 1. Class diagram
+### 1. Class Diagram
 
-![lbawUMLFinaldrawio](uploads/68b2cb24709ed3c54be5c6b23741fac6/lbawUMLFinaldrawio.png)
+The UML diagram in Figure 1 presents the main organizational entities, the relationships between them, attributes and their domains, and the multiplicity of relationships for the GamesNest platform.
+
+![A4ClassDiagram](uploads/9bedff3af384fa4b1eaf50cb7f96c5aa/A4ClassDiagram.png)
+
+**Figure 1:** GamesNest Conceptual Data Model.
 
 ### 2. Additional Business Rules
 
 - BR01. A product can never be deleted from the database.
-- BR02. The deilver date of a order is when the key is opened.
-- BR03. An user might only review a product once.
-
----
+- BR02. The deliver date of a order is when the key is opened.
+- BR03. An user may only write one review per product.
+- BR04. Usernames and emails must be unique across the administrator and authenticated tables.
 
 ## A5: Relational Schema, validation and schema refinement
 
