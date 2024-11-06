@@ -140,7 +140,6 @@ The schema validation process ensures that the relational schema is free of anom
 | **Functional Dependencies** |  |
 | FD0801 | {id} -\> {name, percentage, start_date, end_date, promotion_id} |
 | FD0802 | {name} -\> {id, percentage, start_date, end_date, promotion_id} |
-| FD0803 | {promotion_id, percentage} -\> {id, name, start_date, end_date} |
 | **Normal Form** | BCNF |
 
 | **TABLE R09** | Product |
@@ -209,6 +208,8 @@ The schema validation process ensures that the relational schema is free of anom
 | **Normal Form** | BCNF |
 
 **Tables 4 to 20:** Schema Validation Tables
+
+The schema is in **Boyce-Codd Normal Form** (BCNF) because it satisfies the core condition of BCNF: For every non-trivial functional dependency *(X → Y)*, X must be a superkey. Since this condition holds for every table, the entire schema is in BCNF.
 
 ## A6: Indexes, Triggers, Transactions and Database Population
 
