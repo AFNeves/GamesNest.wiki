@@ -464,52 +464,12 @@ CREATE INDEX product_search_idx ON product USING GIN(tsvectors);
 
 ### 3. Triggers
 
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
+This section outlines the triggers implemented in the database to ensure data integrity and automate updates. The triggers are designed to enforce business rules and maintain the consistency of the database.
 
 <table>
   <tr>
     <th>Trigger</th>
     <td>TRIGGER01</td>
-  </tr>
-  <tr>
-    <th>Description</th>
-    <td>This trigger checks if no user reviewed a product more than once, according to BR03.</td>
-  </tr>
-  <tr>
-    <th colspan="2">SQL Code</th>
-  </tr>
-  <tr>
-    <td colspan="2">
-  
-```sql
-CREATE OR REPLACE FUNCTION prevent_dup_reviews()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF EXISTS(
-        SELECT 1 FROM review
-        WHERE user_id = NEW.user_id AND 
-              product_id = NEW.product_id AND
-              user_id != 1
-    ) THEN
-        RAISE EXCEPTION 'This user already reviewed this product';
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_prevent_dup_reviews
-BEFORE INSERT ON review
-FOR EACH ROW EXECUTE FUNCTION prevent_dup_reviews();
-```
-
-</td>
-</tr>
-</table>
-
-<table>
-  <tr>
-    <th>Trigger</th>
-    <td>TRIGGER02</td>
   </tr>
   <tr>
     <th>Description</th>
@@ -543,14 +503,16 @@ FOR EACH ROW EXECUTE FUNCTION update_rating();
 </tr>
 </table>
 
+**Table 25:** Trigger to Update Product Rating
+
 <table>
   <tr>
     <th>Trigger</th>
-    <td>TRIGGER03</td>
+    <td>TRIGGER02</td>
   </tr>
   <tr>
     <th>Description</th>
-    <td>This trigger checks if the preferred address of an user is either all filled or not filled at all.</td>
+    <td>This trigger updates the status of an order to 'Waiting Delivery' when a transaction is completed and the amount matches the order price.</td>
   </tr>
   <tr>
     <th colspan="2">SQL Code</th>
@@ -559,40 +521,29 @@ FOR EACH ROW EXECUTE FUNCTION update_rating();
     <td colspan="2">
   
 ```sql
-CREATE OR REPLACE FUNCTION verify_address_is_complete()
+CREATE OR REPLACE FUNCTION update_order_status()
 RETURNS TRIGGER AS $$
-DECLARE
-    address_filled BOOLEAN;
 BEGIN
-    address_filled := (
-        NEW.preferred_address.address_line IS NOT NULL
-        AND NEW.preferred_address.district IS NOT NULL
-        AND NEW.preferred_address.city IS NOT NULL
-        AND NEW.preferred_address.postal_code IS NOT NULL
-        AND NEW.preferred_address.country IS NOT NULL
-        AND NEW.preferred_address.phone_number IS NOT NULL
-    );
-
-    IF address_filled IS DISTINCT FROM (
-        NEW.preferred_address.address_line IS NULL
-        AND NEW.preferred_address.district IS NULL
-        AND NEW.preferred_address.city IS NULL
-        AND NEW.preferred_address.postal_code IS NULL
-        AND NEW.preferred_address.country IS NULL
-        AND NEW.preferred_address.phone_number IS NULL
-    ) THEN
-        RAISE EXCEPTION 'Address must be either fully complete or entirely null.';
+    IF NEW.status = 'Completed' AND NEW.amount = (SELECT price FROM orders WHERE id = NEW.order_id) THEN
+        UPDATE orders
+        SET status = 'Waiting Delivery'
+        WHERE id = NEW.order_id;
     END IF;
-
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_update_order_status
+AFTER INSERT ON transaction
+FOR EACH ROW
+EXECUTE FUNCTION update_order_status();
 ```
 
 </td>
 </tr>
 </table>
 
+**Table 27:** Trigger to Update Order Status
 
 ### 4. Transactions
 
