@@ -239,7 +239,7 @@ This section provides an analysis of the predicted system load for the database.
 | R16                    | notification        | 1k (thousands)               | tens per day         |
 | R17                    | notified            | 100k (hundreds of thousands) | thousands per day    |
 
-**Table N:** GamesNest Database Workload
+**Table 21:** GamesNest Database Workload
 
 ### 2. Proposed Indices
 
@@ -277,6 +277,7 @@ This section details the performance indices implemented in the database to opti
 <tr>
 <th>Justification</th>
 <td>Since the orders table experiences frequent inserts and removals, there was no benefit in using clustering, as it would require constant re-clustering and introduce significant overhead. With that in mind, the most common way of querying the orders table is by user_id, using an equality comparison, and so, a hash type index was selected for its efficiency in such operations.</td>
+</td>
 </tr>
 <tr>
 <th colspan="2">SQL code</th>
@@ -292,6 +293,8 @@ CREATE INDEX orders_idx ON orders USING hash(user_id);
 </tr>
 </table>
 
+**Table 22:** Hash Index on Orders
+
 <table>
 <tr>
 <th>Index</th>
@@ -299,15 +302,15 @@ CREATE INDEX orders_idx ON orders USING hash(user_id);
 </tr>
 <tr>
 <th>Relation</th>
-<td>shopping_cart_item</td>
+<td>transaction</td>
 </tr>
 <tr>
 <th>Attribute</th>
-<td>user_id, product_id</td>
+<td>order_id</td>
 </tr>
 <tr>
 <th>Type</th>
-<td>B-Tree</td>
+<td>Hash</td>
 </tr>
 <tr>
 <th>Cardinality</th>
@@ -319,7 +322,7 @@ CREATE INDEX orders_idx ON orders USING hash(user_id);
 </tr>
 <tr>
 <th>Justification</th>
-<td>Knowing that the shopping_cart_item table is updated and queried almost every minute, a clustered index would be impractical due to the constant need for re-clustering, which would introduce significant overhead. Since the shopping_cart_item table is born for a many-to-many relationship between users and products, the most common way of querying the table is by user_id and product_id, using an equality comparison. This need for a multicolumn index led to the selection of a B-tree index, since hash indexes do not support such feature, even though they are faster for equality comparisons.</td>
+<td>Since the transaction table follows the order table, it is logic to create a index for it. As the order table searches for an user_id, the transaction seeks a order_id. For that reason, no clustering was applied due to the high volatility of the data, and with that a hash type was selected. The hash type also benefits from the fact that equality operations are the only type to be performed.</td>
 </tr>
 <tr>
 <th colspan="2">SQL code</th>
@@ -328,12 +331,14 @@ CREATE INDEX orders_idx ON orders USING hash(user_id);
 <td colspan="2">
 
 ```sql
-CREATE INDEX shopping_cart_idx ON shopping_cart_item USING btree(user_id, product_id);
+CREATE INDEX transaction_idx ON transaction USING hash(order_id);
 ```
 
 </td>
 </tr>
 </table>
+
+**Table 23:** Hash Index on Transaction
 
 <table>
 <tr>
@@ -377,6 +382,8 @@ CREATE INDEX product_key_idx ON product_key USING btree(order_id, product_id);
 </td>
 </tr>
 </table>
+
+**Table 24:** B-Tree Index on Product Key
 
 #### 2.2. Full-Text Search Indices
 
@@ -452,6 +459,8 @@ CREATE INDEX product_search_idx ON product USING GIN(tsvectors);
 </td>
 </tr>
 </table>
+
+**Table 25:** Full-Text Search Index on Product
 
 ### 3. Triggers
 
