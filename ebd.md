@@ -746,22 +746,20 @@ SET search_path TO lbaw24105;
 -----------------------------------------
 
 DROP TABLE IF EXISTS users CASCADE;
-DROP TABLE IF EXISTS administrator CASCADE;
-DROP TABLE IF EXISTS authenticated CASCADE;
 DROP TABLE IF EXISTS payment_methods CASCADE;
 DROP TABLE IF EXISTS orders CASCADE;
-DROP TABLE IF EXISTS transaction CASCADE;
-DROP TABLE IF EXISTS promotion CASCADE;
-DROP TABLE IF EXISTS discount CASCADE;
-DROP TABLE IF EXISTS product CASCADE;
-DROP TABLE IF EXISTS product_key CASCADE;
-DROP TABLE IF EXISTS category CASCADE;
+DROP TABLE IF EXISTS transactions CASCADE;
+DROP TABLE IF EXISTS promotions CASCADE;
+DROP TABLE IF EXISTS discounts CASCADE;
+DROP TABLE IF EXISTS products CASCADE;
+DROP TABLE IF EXISTS product_keys CASCADE;
+DROP TABLE IF EXISTS categories CASCADE;
 DROP TABLE IF EXISTS product_in_category CASCADE;
 DROP TABLE IF EXISTS shopping_cart CASCADE;
 DROP TABLE IF EXISTS wishlist CASCADE;
-DROP TABLE IF EXISTS review CASCADE;
-DROP TABLE IF EXISTS notification CASCADE;
-DROP TABLE IF EXISTS notified CASCADE;
+DROP TABLE IF EXISTS reviews CASCADE;
+DROP TABLE IF EXISTS notifications CASCADE;
+DROP TABLE IF EXISTS users_notified CASCADE;
 
 DROP TYPE IF EXISTS address CASCADE;
 DROP TYPE IF EXISTS provider CASCADE;
@@ -798,21 +796,7 @@ CREATE TYPE platform AS ENUM ('Steam','Xbox Live', 'Ubisoft Connect', 'Origin', 
 -----------------------------------------
 
 CREATE TABLE users (
-    id SERIAL PRIMARY KEY
-);
-
-CREATE TABLE administrator (
-    PRIMARY KEY (id),
-    first_name VARCHAR(255) NOT NULL,
-    last_name VARCHAR(255) NOT NULL,
-    username VARCHAR(255) NOT NULL CONSTRAINT admin_username_uk UNIQUE,
-    email VARCHAR(255) NOT NULL CONSTRAINT admin_email_uk UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    CONSTRAINT admin_username_length CHECK (LENGTH(username) >= 5 AND LENGTH(username) <= 20)
-) INHERITS (users);
-
-CREATE TABLE authenticated (
-    PRIMARY KEY (id),
+    id SERIAL PRIMARY KEY,
     first_name VARCHAR(255) NOT NULL,
     last_name VARCHAR(255) NOT NULL,
     username VARCHAR(255) NOT NULL CONSTRAINT auth_username_uk UNIQUE,
@@ -820,15 +804,16 @@ CREATE TABLE authenticated (
     password VARCHAR(255) NOT NULL,
     profile_picture TEXT NOT NULL DEFAULT 'default.jpg',
     preferred_address address,
+    is_admin BOOLEAN NOT NULL DEFAULT FALSE,
     CONSTRAINT auth_username_length CHECK (LENGTH(username) >= 5 AND LENGTH(username) <= 20)
-) INHERITS (users);
+);
 
 CREATE TABLE payment_methods (
     id SERIAL PRIMARY KEY,
     provider provider NOT NULL,
     details TEXT NOT NULL,
     user_id INT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 CREATE TABLE orders (
@@ -841,10 +826,10 @@ CREATE TABLE orders (
     user_id INT NOT NULL DEFAULT 1,
     CONSTRAINT order_price_ck CHECK (price > 0),
     CONSTRAINT order_delivery_date_ck CHECK (deliver_date > order_date),
-    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE SET DEFAULT
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET DEFAULT
 );
 
-CREATE TABLE transaction (
+CREATE TABLE transactions (
     id SERIAL PRIMARY KEY,
     date TIMESTAMP NOT NULL DEFAULT now(),
     amount DECIMAL(5,2) NOT NULL,
@@ -854,13 +839,13 @@ CREATE TABLE transaction (
     FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
 );
 
-CREATE TABLE promotion (
+CREATE TABLE promotions (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL CONSTRAINT promotion_name_uk UNIQUE,
     description TEXT NOT NULL
 );
 
-CREATE TABLE discount (
+CREATE TABLE discounts (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL CONSTRAINT discount_name_uk UNIQUE,
     percentage DECIMAL(3,2) NOT NULL,
@@ -869,10 +854,10 @@ CREATE TABLE discount (
     promotion_id INT,
     CONSTRAINT discount_dates_ck CHECK (end_date > start_date),
     CONSTRAINT discount_percent_ck CHECK (percentage > 0 AND percentage < 1),
-    FOREIGN KEY (promotion_id) REFERENCES promotion(id) ON DELETE CASCADE
+    FOREIGN KEY (promotion_id) REFERENCES promotions(id) ON DELETE CASCADE
 );
 
-CREATE TABLE product (
+CREATE TABLE products (
     id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL CONSTRAINT product_title_uk UNIQUE,
     description TEXT NOT NULL,
@@ -886,20 +871,19 @@ CREATE TABLE product (
     discount_id INT,
     CONSTRAINT product_price_ck CHECK (price > 0),
     CONSTRAINT product_rating_ck CHECK (rating >= 0 AND rating <= 5),
-    FOREIGN KEY (discount_id) REFERENCES discount(id) ON DELETE SET NULL
+    FOREIGN KEY (discount_id) REFERENCES discounts(id) ON DELETE SET NULL
 );
 
-CREATE TABLE product_key (
+CREATE TABLE product_keys (
     id SERIAL PRIMARY KEY,
     key VARCHAR(255) NOT NULL CONSTRAINT product_key_uk UNIQUE,
-    receipt TEXT,
     order_id INT,
     product_id INT NOT NULL,
     FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
-    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 );
 
-CREATE TABLE category (
+CREATE TABLE categories (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL CONSTRAINT category_name_uk UNIQUE,
     description TEXT NOT NULL
@@ -909,29 +893,29 @@ CREATE TABLE product_in_category (
     product_id INT NOT NULL,
     category_id INT NOT NULL,
     PRIMARY KEY (product_id, category_id),
-    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
-    FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE CASCADE
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
 );
 
-CREATE TABLE shopping_cart_item (
+CREATE TABLE shopping_cart (
     quantity INT NOT NULL DEFAULT 1,
     user_id INT NOT NULL,
     product_id INT NOT NULL,
     PRIMARY KEY (user_id, product_id),
     CONSTRAINT shopping_cart_item_quantity_ck CHECK (quantity >= 1),
-    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 CREATE TABLE wishlist (
     user_id INT NOT NULL,
     product_id INT NOT NULL,
     PRIMARY KEY (user_id, product_id),
-    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE review (
+CREATE TABLE reviews (
     id SERIAL PRIMARY KEY,
     text TEXT NOT NULL,
     rating DECIMAL(3,2) NOT NULL,
@@ -940,22 +924,22 @@ CREATE TABLE review (
     user_id INT NOT NULL DEFAULT 1,
     CONSTRAINT review_duplicated_ck UNIQUE (product_id, user_id),
     CONSTRAINT review_rating_ck CHECK (rating >= 0 AND rating <= 5),
-    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE SET DEFAULT
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET DEFAULT
 );
 
-CREATE TABLE notification (
+CREATE TABLE notifications (
     id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     message TEXT NOT NULL
 );
 
-CREATE TABLE notified (
+CREATE TABLE users_notified (
     user_id INT NOT NULL,
     notification_id INT NOT NULL,
     PRIMARY KEY (user_id, notification_id),
-    FOREIGN KEY (user_id) REFERENCES authenticated(id) ON DELETE CASCADE,
-    FOREIGN KEY (notification_id) REFERENCES notification(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (notification_id) REFERENCES notifications(id) ON DELETE CASCADE
 );
 
 -----------------------------------------
@@ -964,15 +948,15 @@ CREATE TABLE notified (
 
 CREATE INDEX orders_idx ON orders USING hash(user_id);
 
-CREATE INDEX product_key_idx ON product_key USING btree(order_id, product_id);
+CREATE INDEX product_key_idx ON product_keys USING btree(order_id, product_id);
 
-CREATE INDEX transaction_idx ON transaction USING hash(order_id);
+CREATE INDEX transaction_idx ON transactions USING hash(order_id);
 
 -----------------------------------------
 -- FULL-TEXT SEARCH INDEX
 -----------------------------------------
 
-ALTER TABLE product
+ALTER TABLE products
 ADD COLUMN tsvectors TSVECTOR;
 
 CREATE FUNCTION product_search_update() RETURNS TRIGGER AS $$
@@ -1002,11 +986,11 @@ LANGUAGE plpgsql;
 
 CREATE TRIGGER product_search_update
     BEFORE INSERT OR UPDATE
-    ON product
+    ON products
     FOR EACH ROW
 EXECUTE PROCEDURE product_search_update();
 
-CREATE INDEX product_search_idx ON product USING GIN(tsvectors);
+CREATE INDEX product_search_idx ON products USING GIN(tsvectors);
 
 -----------------------------------------
 -- TRIGGERS
@@ -1017,9 +1001,9 @@ CREATE INDEX product_search_idx ON product USING GIN(tsvectors);
 CREATE OR REPLACE FUNCTION update_product_rating()
 RETURNS TRIGGER AS $$
 BEGIN
-    UPDATE product
+    UPDATE products
     SET rating = (
-        SELECT AVG(rating) FROM review WHERE product_id = NEW.product_id
+        SELECT AVG(rating) FROM reviews WHERE product_id = NEW.product_id
     )
     WHERE id = NEW.product_id;
     RETURN NEW;
@@ -1027,8 +1011,10 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trigger_update_product_rating
-AFTER INSERT OR UPDATE ON review
-FOR EACH ROW EXECUTE FUNCTION update_product_rating();
+    AFTER INSERT OR UPDATE OR DELETE
+    ON reviews
+    FOR EACH ROW
+EXECUTE FUNCTION update_product_rating();
 
 -- TRIGGER02
 
@@ -1045,26 +1031,51 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trigger_update_order_status
-AFTER INSERT ON transaction
-FOR EACH ROW
+    AFTER INSERT
+    ON transactions
+    FOR EACH ROW
 EXECUTE FUNCTION update_order_status();
 
 -- TRIGGER03
 
-CREATE OR REPLACE FUNCTION set_deliver_date()
+CREATE OR REPLACE FUNCTION ensure_cart_stock()
 RETURNS TRIGGER AS $$
 BEGIN
-    IF NEW.status = 'Delivered' THEN
-        NEW.deliver_date = now();
+    IF (SELECT COUNT(*) FROM product_keys WHERE product_id = NEW.product_id AND order_id IS NULL) < NEW.quantity THEN
+        RAISE EXCEPTION 'Not enough stock available for product ID %.', NEW.product_id;
     END IF;
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trigger_set_deliver_date
-BEFORE UPDATE ON orders
-FOR EACH ROW
-EXECUTE FUNCTION set_deliver_date();
+CREATE TRIGGER trigger_ensure_cart_stock
+    BEFORE INSERT OR UPDATE
+    ON shopping_cart
+    FOR EACH ROW
+EXECUTE FUNCTION ensure_cart_stock();
+
+-- TRIGGER04
+
+CREATE FUNCTION ensure_discount_overlap()
+RETURNS TRIGGER AS $$
+DECLARE
+    overlap_counter INT;
+BEGIN
+    SELECT COUNT(*) INTO overlap_counter
+    FROM discounts
+    WHERE promotion_id = NEW.promotion_id AND NEW.start_date < end_date;
+
+    IF overlap_counter != 0 THEN
+        RAISE EXCEPTION 'Overlapping discounts detected for promotion ID %.', NEW.promotion_id;
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trigger_ensure_discount_overlap
+    BEFORE INSERT OR UPDATE
+    ON discounts
+    FOR EACH ROW
+EXECUTE FUNCTION ensure_discount_overlap();
 ```
 
 ### A.2. Database Population
@@ -1341,8 +1352,11 @@ WITH (FORMAT csv, DELIMITER ',', NULL 'NULL', QUOTE '"');
 
 ## Revision History
 
-This section documents the revision history of the database specification, including future updates.
-As this is the first version of the document, no changes have been made yet.
+Here are the changes made to the different submissions of the document:
+
+1. **Update Schema - User Table**
+   *Afonso Machado Neves, (18/11/2024)*
+   - Updated the A1 section.
 
 ---
 
