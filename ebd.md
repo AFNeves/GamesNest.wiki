@@ -10,7 +10,7 @@ This artifact contains the identification and description of the entities and re
 
 The UML diagram in Figure 1 presents the main organizational entities, the relationships between them, attributes and their domains, and the multiplicity of relationships for the GamesNest platform.
 
-
+![A4ClassDiagramFinal4](uploads/5856d767f8fd41b64134a83711349ead/A4ClassDiagramFinal4.png)
 
 **Figure 1:** GamesNest Conceptual Data Model.
 
@@ -1342,11 +1342,14 @@ Here are the changes made to the different submissions of the document:
 
 2. **Update A4 and A5 - User Table**
    *Afonso Machado Neves, (19/11/2024)*
-   - Updated the A4 Class Diagram merging all the users tables.
    - Removed a business rule that became pointless.
    - Updated the relational schema with the new Users table.
    - Updated the tables naming to suit Laravel convenctions.
    - Updated the Schema Validation to reflect such changes.
+
+3. **Add Class Diagram - User Table**
+   *Afonso Machado Neves, (19/11/2024)*
+   - Updated the A4 Class Diagram merging all the users tables.
 
 ---
 
