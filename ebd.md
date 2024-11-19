@@ -10,7 +10,7 @@ This artifact contains the identification and description of the entities and re
 
 The UML diagram in Figure 1 presents the main organizational entities, the relationships between them, attributes and their domains, and the multiplicity of relationships for the GamesNest platform.
 
-![A4ClassDiagramFinal3](uploads/307a2de0c86b5075219b6b5d0b5ac4d3/A4ClassDiagramFinal3.png)
+
 
 **Figure 1:** GamesNest Conceptual Data Model.
 
@@ -20,10 +20,9 @@ The following table presents additional business rules that are not directly rep
 
 | Identifier | Description |
 | ---------- | ----------- |
-| BR01 | A product can never be deleted from the database. |
-| BR02 | The deliver date of a order is when the key is opened. |
-| BR03 | An user may only write one review per product. |
-| BR04 | Usernames and emails must be unique across the administrator and authenticated tables. |
+| BR01       | A product can never be deleted from the database. |
+| BR02       | The deliver date of a order is when the key is opened. |
+| BR03       | An user may only write one review per product. |
 
 **Table 1:** GamesNest Business Rules
 
@@ -35,27 +34,25 @@ The purpose of this artifact is to establish a clear relational schema for the G
 
 The relational schema defines the structure of the database, including the tables, attributes, and relationships between them. The schema is derived from the conceptual model and includes the necessary constraints to ensure data integrity.
 
- | **UK** = UNIQUE KEY | **NN** = NOT NULL | **CK** = CHECK | **DF** = DEFAULT | **IN** = ENUM | **AS** = TYPE
+| **UK** = UNIQUE | **NN** = NOT NULL | **CK** = CHECK | **DF** = DEFAULT | **IN** = ENUM | **AS** = TYPE |
 
-| Relation Reference | Relation Compact Notation  |
-|-----------|---------------|
-| R01 | user(<ins>id</ins>) |
-| R02 | administrator(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN** **UK** **CK** LENGTH(username) \>= 5 AND LENGTH(username) <= 20, email **NN** **UK**, password **NN**) |
-| R03 | authenticated(<ins>id</ins> -\> user, first_name **NN**, last_name **NN**, username **NN** **UK** **CK** LENGTH(username) \>= 5 AND LENGTH(username) <= 20, email **NN** **UK**, password **NN**, profile_picture **NN** **DF** "default.jpeg", preferred_address **CK** preferred_address AS Address) |
-| R04 | payment_method(<ins>id</ins>, provider **NN**, details **NN**, user_id -\> authenticated **NN**) |
-| R05 | order(<ins>id</ins>, price **NN** **CK** price \> 0, status **NN** **DF** 'Waiting Payment' **CK** status **IN** Status, order_date **NN** **DF** CurrentTime, deliver_date **CK** deliver_date > order_date, billing_address **CK** billing_address AS Address, user_id -\> authenticated **NN** **DF** 1) |
-| R06 | transaction(<ins>id</ins>, date **NN** **DF** CurrentTime, amount **NN**, provider **NN** **CK** provider **IN** Provider, status **NN** **DF** 'Completed' **CK** status **IN** Status, order_id -\> order **NN**) |
-| R07 | promotion(<ins>id</ins>, name **NN** **UK**, description **NN**) |
-| R08 | discount(<ins>id</ins>, name **NN** **UK**, percentage **NN** **CK** percentage \> 0 AND percentage \< 1, start_date **NN** **DF** CurrentTime, end_date **NN** **CK** end_date \> start_date, promotion_id -\> promotion) |
-| R09 | product(<ins>id</ins>, title **NN** **UK**, description **NN**, images **NN**, type **NN** **CK** type **IN** ProductType, platform **NN** **CK** platform **IN** Platform, region **NN** **CK** region **IN** Region, price **NN** **CK** price \> 0, rating **CK** rating \>= 0 AND rating \<= 5, visibility **NN** **DF** True, discount_id -\> discount) |
-| R10 | product_key(<ins>id</ins>, key **NN** **UK**, receipt, product_id -\> product **NN**, order_id -\> order) |
-| R11 | category(<ins>id</ins>, name **NN** **UK**, description **NN**) |
-| R12 | product_in_category((<ins>product_id, category_id</ins>)-\> (product **NN**, category **NN**)) |
-| R13 | shopping_cart_item((<ins>user_id, product_id</ins>) -\> (authenticated **NN**, product **NN**), quantity **NN** **DF** 1 **CK** quantity \>= 1) |
-| R14 | wishlist((<ins>user_id, product_id</ins>) -\> (authenticated **NN**, product **NN** )) |
-| R15 | review(<ins>id</ins>, text **NN**, rating **NN** **CK** rating \>= 0 AND rating \<= 5, review_date **NN** **DF** CurrentTime, product_id -\> product **NN**, user_id -\> authenticated **NN** **DF** 1 , (product_id, user_id) **UK**) |
-| R16 | notification(<ins>id</ins>, title **NN**, message **NN**) |
-| R17 | notified((<ins>user_id, notification_id</ins>) -\> (authenticated **NN**, notification **NN**)) |
+| Relation Reference | Relation Compact Notation |
+| ------------------ | ------------------------- |
+| R01 | users(<ins>id</ins>, first_name **NN**, last_name **NN**, username **NN** **UK** **CK** LENGTH(username) \>= 5 AND LENGTH(username) <= 20, email **NN** **UK**, password **NN**, profile_picture **NN** **DF** "default.jpeg", preferred_address **CK** preferred_address **AS** Address, is_admin **NN** **DF** False) |
+| R02 | payment_methods(<ins>id</ins>, provider **NN**, details **NN**, user_id -\> users **NN**) |
+| R03 | orders(<ins>id</ins>, price **NN** **CK** price \> 0, status **NN** **DF** 'Waiting Payment' **CK** status **IN** Status, order_date **NN** **DF** CurrentTime, deliver_date **CK** deliver_date > order_date, billing_address **CK** billing_address **AS** Address, user_id -\> users **NN** **DF** 1) |
+| R04 | transactions(<ins>id</ins>, date **NN** **DF** CurrentTime, amount **NN**, provider **NN** **CK** provider **IN** Provider, status **NN** **DF** 'Completed' **CK** status **IN** Status, order_id -\> orders **NN**) |
+| R05 | promotions(<ins>id</ins>, name **NN** **UK**, description **NN**) |
+| R06 | discounts(<ins>id</ins>, name **NN** **UK**, percentage **NN** **CK** percentage \> 0 AND percentage \< 1, start_date **NN** **DF** CurrentTime, end_date **NN** **CK** end_date \> start_date, promotion_id -\> promotions) |
+| R07 | products(<ins>id</ins>, title **NN** **UK**, description **NN**, images **NN**, type **NN** **CK** type **IN** ProductType, platform **NN** **CK** platform **IN** Platform, region **NN** **CK** region **IN** Region, price **NN** **CK** price \> 0, rating **CK** rating \>= 0 AND rating \<= 5, visibility **NN** **DF** True, discount_id -\> discounts) |
+| R08 | product_keys(<ins>id</ins>, key **NN** **UK**, product_id -\> products **NN**, order_id -\> orders) |
+| R09 | categories(<ins>id</ins>, name **NN** **UK**, description **NN**) |
+| R10 | product_in_category((<ins>product_id, category_id</ins>)-\> (products **NN**, categories **NN**)) |
+| R11 | shopping_cart((<ins>user_id, product_id</ins>) -\> (users **NN**, products **NN**), quantity **NN** **DF** 1 **CK** quantity \>= 1) |
+| R12 | wishlist((<ins>user_id, product_id</ins>) -\> (users **NN**, products **NN** )) |
+| R13 | reviews(<ins>id</ins>, text **NN**, rating **NN** **CK** rating \>= 0 AND rating \<= 5, review_date **NN** **DF** CurrentTime, product_id -\> products **NN**, user_id -\> users **NN** **DF** 1 , (product_id, user_id) **UK**) |
+| R14 | notifications(<ins>id</ins>, title **NN**, message **NN**) |
+| R15 | users_notified((<ins>user_id, notification_id</ins>) -\> (users **NN**, notifications **NN**)) |
 
 **Table 2:** GamesNest Relational Schema.
 
@@ -64,14 +61,14 @@ The relational schema defines the structure of the database, including the table
 The following table specifies additional domains used in the relational schema, providing detailed definitions and constraints for various fields.
 
 | Domain Name | Domain Specification |
-|-------|---------|
+| ----------- | -------------------- |
 | CurrentTime | TIMESTAMP DEFAULT now() |
-| Provider | ENUM ('Card', 'PayPal', 'MBWay', 'Revolut') |
+| Provider    | ENUM ('Card', 'PayPal', 'MBWay', 'Revolut') |
 | ProductType | ENUM ('Game', 'DLC', 'Game Points', 'Subscription') |
-| Region | ENUM (‘Global’, ‘Europe’, ‘North America’, ‘South America’, ‘Africa’, ‘Asia’, ‘Oceania’) |
-| Status | ENUM ('Completed', 'Rejected', 'Waiting Payment', 'Waiting Key', 'Waiting Delivery', 'Delivered') |
-| Platform | ENUM (‘Steam’, ‘Xbox Live’, ‘Ubisoft Connect’, ‘Origin’, ‘Nintendo’, ‘PSN’, ‘Epic Games’, ‘Rockstar Games Launcher’, ‘Windows Store’) |
-| Address | TYPE (address_line TEXT, district VARCHAR(255), city VARCHAR(255), postal_code VARCHAR(255), country VARCHAR(255), phone_number VARCHAR(255) |
+| Region      | ENUM (‘Global’, ‘Europe’, ‘North America’, ‘South America’, ‘Africa’, ‘Asia’, ‘Oceania’) |
+| Status      | ENUM ('Completed', 'Rejected', 'Waiting Payment', 'Waiting Key', 'Waiting Delivery', 'Delivered') |
+| Platform    | ENUM (‘Steam’, ‘Xbox Live’, ‘Ubisoft Connect’, ‘Origin’, ‘Nintendo’, ‘PSN’, ‘Epic Games’, ‘Rockstar Games Launcher’, ‘Windows Store’) |
+| Address     | TYPE (address_line TEXT, district VARCHAR(255), city VARCHAR(255), postal_code VARCHAR(255), country VARCHAR(255), phone_number VARCHAR(255) |
 
 **Table 3:** GamesNest Domains.
 
@@ -79,79 +76,64 @@ The following table specifies additional domains used in the relational schema, 
 
 The schema validation process ensures that the relational schema is free of anomalies and adheres to the normalization rules. The following tables present the functional dependencies, keys, and normal forms for each relation in the GamesNest database.
 
-| **TABLE R01** | User |
-| ------------- | ---- |
-| **Keys** | {id} |
-| **Functional Dependencies** | None |
-| **Normal Form** | BCNF |
-
-| **TABLE R02** | Administrator |
-| ------------- | ------------- |
+| **TABLE R01** | Users |
+| ------------- | ----- |
 | **Keys** | {id}, {username}, {email} |
 | **Functional Dependencies** |  |
-| FD0201 | {id} -\> {first_name, last_name, username, email, password} |
-| FD0202 | {username} -\> {id, first_name, last_name, email, password} |
-| FD0203 | {email} -\> {id, first_name, last_name, username, password} |
+| FD0301 | {id} -\> {first_name, last_name, username, email, password, profile_picture, preferred_address, is_admin} |
+| FD0302 | {username} -\> {id, first_name, last_name, email, password, profile_picture, preferred_address, is_admin} |
+| FD0303 | {email} -\> {id, first_name, last_name, username, password, profile_picture, preferred_address, is_admin} |
 | **Normal Form** | BCNF |
 
-| **TABLE R03** | Authenticated |
-| ------------- | ------------- |
-| **Keys** | {id}, {username}, {email} |
-| **Functional Dependencies** |  |
-| FD0301 | {id} -\> {first_name, last_name, username, email, password, profile_pictures, preferred_address} |
-| FD0302 | {username} -\> {id, first_name, last_name, email, password, profile_pictures, preferred_address} |
-| FD0303 | {email} -\> {id, first_name, last_name, username, password, profile_pictures, preferred_address} |
-| **Normal Form** | BCNF |
-
-| **TABLE R04** | Payment Method |
-| ------------- | -------------- |
+| **TABLE R02** | Payment Methods |
+| ------------- | --------------- |
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
 | FD0401 | {id} -\> {provider, details, user_id} |
 | **Normal Form** | BCNF |
 
-| **TABLE R05** | Order |
-| ------------- | ----- |
+| **TABLE R03** | Orders |
+| ------------- | ------ |
 | **Keys** | {id}, {user_id, order_date} |
 | **Functional Dependencies** |  |
 | FD0501 | {id} -\> {price, status, order_date, deliver_date, billing_address, user_id} |
 | FD0502 | {user_id, order_date} -\> {id, price, status, deliver_date, billing_address} |
 | **Normal Form** | BCNF |
 
-| **TABLE R06** | Transaction |
-| ------------- | ----------- |
+| **TABLE R04** | Transactions |
+| ------------- | ------------ |
 | **Keys** | {id}, {order_id} |
 | **Functional Dependencies** |  |
 | FD0601 | {id} -\> {date, amount, provider, status, order_id} |
 | FD0602 | {order_id} -\> {id, date, amount, provider, status} |
 | **Normal Form** | BCNF |
 
-| **TABLE R07** | Promotion |
-| ------------- | --------- |
+| **TABLE R05** | Promotions |
+| ------------- | ---------- |
 | **Keys** | {id}, {name} |
 | **Functional Dependencies** |  |
 | FD0701 | {id} -\> {name, description} |
 | FD0702 | {name} -\> {id, description} |
 | **Normal Form** | BCNF |
 
-| **TABLE R08** | Discount |
-| ------------- | -------- |
+| **TABLE R06** | Discounts |
+| ------------- | --------- |
 | **Keys** | {id}, {name}, {promotion_id, percentage} |
 | **Functional Dependencies** |  |
 | FD0801 | {id} -\> {name, percentage, start_date, end_date, promotion_id} |
 | FD0802 | {name} -\> {id, percentage, start_date, end_date, promotion_id} |
 | **Normal Form** | BCNF |
 
-| **TABLE R09** | Product |
-| ------------- | ------- |
+| **TABLE R07** | Products |
+| ------------- | -------- |
 | **Keys** | {id}, {title} |
 | **Functional Dependencies** |  |
 | FD0901 | {id} -\> {title, description, images, type, platform, region, price, rating, visibility, discount_id} |
 | FD0902 | {title} -\> {id, description, images, type, platform, region, price, rating, visibility, discount_id} |
 | **Normal Form** | BCNF |
 
-| **TABLE R10** | Product Key |
-| ------------- | ----------- |
+| **TABLE R08** | Product Keys |
+| ------------- | ------------ |
 | **Keys** | {id}, {key}, {order_id, product_id} |
 | **Functional Dependencies** |  |
 | FD1001 | {id} -\> {key, receipt, product_id, order_id} |
@@ -159,55 +141,55 @@ The schema validation process ensures that the relational schema is free of anom
 | FD1003 | {order_id, product_id} -\> {id, key, receipt} |
 | **Normal Form** | BCNF |
 
-| **TABLE R11** | Category |
-| ------------- | -------- |
+| **TABLE R09** | Categories |
+| ------------- | ---------- |
 | **Keys** | {id}, {name} |
 | **Functional Dependencies** |  |
 | FD1101 | {id} -\> {name, description} |
 | FD1102 | {name} -\> {id, description} |
 | **Normal Form** | BCNF |
 
-| **TABLE R12** | Product In Category |
+| **TABLE R10** | Product In Category |
 | ------------- | ------------------- |
 | **Keys** | {product_id, category_id} |
 | **Functional Dependencies** | None |
 | **Normal Form** | BCNF |
 
-| **TABLE R13** | Shopping Cart Item |
-| ------------- | ------------------ |
+| **TABLE R11** | Shopping Cart |
+| ------------- | ------------- |
 | **Keys** | {user_id, product_id} |
 | **Functional Dependencies** |  |
 | FD1301 | {product_id, user_id} -\> {quantity} |
 | **Normal Form** | BCNF |
 
-| **TABLE R14** | Wishlist |
+| **TABLE R12** | Wishlist |
 | ------------- | -------- |
 | **Keys** | {user_id, product_id}|
 | **Functional Dependencies** | None |
 | **Normal Form** | BCNF |
 
-| **TABLE R15** | Review |
-| ------------- | ------ |
+| **TABLE R13** | Reviews |
+| ------------- | ------- |
 | **Keys** | {id}, {product_id, user_id} |
 | **Functional Dependencies** |  |
 | FD1501 | {id} -\> {text, rating, review_date, product_id, user_id} |
 | FD1502 | {product_id, user_id} -\> {id, text, rating, review_date} |
 | **Normal Form** | BCNF |
 
-| **TABLE R16** | Notification |
-| ------------- | ------------ |
+| **TABLE R14** | Notifications |
+| ------------- | ------------- |
 | **Keys** | {id} |
 | **Functional Dependencies** |  |
 | FD1601 | {id} -\> {title, message} |
 | **Normal Form** | BCNF |
 
-| **TABLE R17** | Notified |
-| ------------- | -------- |
+| **TABLE R15** | Users Notified |
+| ------------- | -------------- |
 | **Keys** | {user, notification_id} |
 | **Functional Dependencies** | None |
 | **Normal Form** | BCNF |
 
-**Tables 4 to 20:** Schema Validation Tables
+**Tables 4 to 18:** Schema Validation Tables
 
 The schema is in **Boyce-Codd Normal Form** (BCNF) because it satisfies the core condition of BCNF: For every non-trivial functional dependency *(X → Y)*, X must be a superkey. Since this condition holds for every table, the entire schema is in BCNF.
 
@@ -1356,7 +1338,15 @@ Here are the changes made to the different submissions of the document:
 
 1. **Update Schema - User Table**
    *Afonso Machado Neves, (18/11/2024)*
-   - Updated the A1 section.
+   - Updated the A.1 appendix section.
+
+2. **Update A4 and A5 - User Table**
+   *Afonso Machado Neves, (19/11/2024)*
+   - Updated the A4 Class Diagram merging all the users tables.
+   - Removed a business rule that became pointless.
+   - Updated the relational schema with the new Users table.
+   - Updated the tables naming to suit Laravel convenctions.
+   - Updated the Schema Validation to reflect such changes.
 
 ---
 
