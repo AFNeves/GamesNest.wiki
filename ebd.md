@@ -204,24 +204,22 @@ This section provides an analysis of the predicted system load for the database.
 | **Relation Reference** | **Relation Name**   | **Order of Magnitude**       | **Estimated Growth** |
 | ---------------------- | ------------------- | ---------------------------- | -------------------- |
 | R01                    | users               | 10k (tens of thousands)      | tens per day         |
-| R02                    | administrator       | 10 (tens)                    | no growth            |
-| R03                    | authenticated       | 10k (tens of thousands)      | tens per day         |
-| R04                    | payment_methods     | 10k (tens of thousands)      | units per day        |
-| R05                    | orders              | 100k (hundreds of thousands) | hundreds per day     |
-| R06                    | transaction         | 100k (hundreds of thousands) | hundreds per day     |
-| R07                    | promotion           | 100 (hundreds)               | units per month      |
-| R08                    | discount            | 1k (thousands)               | tens per month       |
-| R09                    | product             | 1k (thousands)               | units per week       |
-| R10                    | product_key         | 1M (millions)                | hundreds per week    |
-| R11                    | category            | 100 (hundreds)               | units per year       |
-| R12                    | product_in_category | 10k (tens of thousands)      | tens per week        |
-| R13                    | shopping_cart       | 10k (tens of thousands)      | units per day        |
-| R14                    | wishlist            | 100k (hundreds of thousands) | tens per day         |
-| R15                    | review              | 10k (tens of thousands)      | tens per day         |
-| R16                    | notification        | 1k (thousands)               | tens per day         |
-| R17                    | notified            | 100k (hundreds of thousands) | thousands per day    |
+| R02                    | payment_methods     | 10k (tens of thousands)      | units per day        |
+| R03                    | orders              | 100k (hundreds of thousands) | hundreds per day     |
+| R04                    | transactions        | 100k (hundreds of thousands) | hundreds per day     |
+| R05                    | promotions          | 100 (hundreds)               | units per month      |
+| R06                    | discounts           | 1k (thousands)               | tens per month       |
+| R07                    | products            | 1k (thousands)               | units per week       |
+| R08                    | product_keys        | 1M (millions)                | hundreds per week    |
+| R09                    | categories          | 100 (hundreds)               | units per year       |
+| R10                    | product_in_category | 10k (tens of thousands)      | tens per week        |
+| R11                    | shopping_cart       | 10k (tens of thousands)      | units per day        |
+| R12                    | wishlist            | 100k (hundreds of thousands) | tens per day         |
+| R13                    | reviews             | 10k (tens of thousands)      | tens per day         |
+| R14                    | notifications       | 1k (thousands)               | tens per day         |
+| R15                    | users_notified      | 100k (hundreds of thousands) | thousands per day    |
 
-**Table 21:** GamesNest Database Workload
+**Table 19:** GamesNest Database Workload
 
 ### 2. Proposed Indices
 
@@ -275,7 +273,7 @@ CREATE INDEX orders_idx ON orders USING hash(user_id);
 </tr>
 </table>
 
-**Table 22:** Hash Index on Orders
+**Table 20:** Hash Index on Orders
 
 <table>
 <tr>
@@ -313,14 +311,14 @@ CREATE INDEX orders_idx ON orders USING hash(user_id);
 <td colspan="2">
 
 ```sql
-CREATE INDEX transaction_idx ON transaction USING hash(order_id);
+CREATE INDEX transaction_idx ON transactions USING hash(order_id);
 ```
 
 </td>
 </tr>
 </table>
 
-**Table 23:** Hash Index on Transaction
+**Table 21:** Hash Index on Transaction
 
 <table>
 <tr>
@@ -358,14 +356,14 @@ CREATE INDEX transaction_idx ON transaction USING hash(order_id);
 <td colspan="2">
 
 ```sql
-CREATE INDEX product_key_idx ON product_key USING btree(order_id, product_id);
+CREATE INDEX product_key_idx ON product_keys USING btree(order_id, product_id);
 ```
 
 </td>
 </tr>
 </table>
 
-**Table 24:** B-Tree Index on Product Key
+**Table 22:** B-Tree Index on Product Key
 
 #### 2.2. Full-Text Search Indices
 
@@ -403,7 +401,7 @@ This section details the full-text search indices implemented in the database to
 <td colspan="2">
 
 ```sql
-ALTER TABLE product
+ALTER TABLE products
 ADD COLUMN tsvectors TSVECTOR;
 
 CREATE FUNCTION product_search_update() RETURNS TRIGGER AS $$
@@ -432,17 +430,18 @@ END $$
 LANGUAGE plpgsql;
 
 CREATE TRIGGER product_search_update
-    BEFORE INSERT OR UPDATE ON product
+    BEFORE INSERT OR UPDATE
+    ON products
     FOR EACH ROW
-    EXECUTE PROCEDURE product_search_update();
+EXECUTE PROCEDURE product_search_update();
 
-CREATE INDEX product_search_idx ON product USING GIN(tsvectors);
+CREATE INDEX product_search_idx ON products USING GIN(tsvectors);
 ```
 </td>
 </tr>
 </table>
 
-**Table 25:** Full-Text Search Index on Product
+**Table 23:** Full-Text Search Index on Product
 
 ### 3. Triggers
 
@@ -455,7 +454,7 @@ This section outlines the triggers implemented in the database to ensure data in
   </tr>
   <tr>
     <th>Description</th>
-    <td>Since a product rating is the average of all reviews, this trigger updates the product rating whenever a new review is added or updated.</td>
+    <td>Since a product rating is the average of all reviews, this trigger updates the product rating whenever a new review is added, updated or deleted.</td>
   </tr>
   <tr>
     <th colspan="2">SQL Code</th>
@@ -467,9 +466,9 @@ This section outlines the triggers implemented in the database to ensure data in
 CREATE OR REPLACE FUNCTION update_product_rating()
 RETURNS TRIGGER AS $$
 BEGIN
-    UPDATE product
+    UPDATE products
     SET rating = (
-        SELECT AVG(rating) FROM review WHERE product_id = NEW.product_id
+        SELECT AVG(rating) FROM reviews WHERE product_id = NEW.product_id
     )
     WHERE id = NEW.product_id;
     RETURN NEW;
@@ -477,15 +476,17 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trigger_update_product_rating
-AFTER INSERT OR UPDATE ON review
-FOR EACH ROW EXECUTE FUNCTION update_product_rating();
+    AFTER INSERT OR UPDATE OR DELETE
+    ON reviews
+    FOR EACH ROW
+EXECUTE FUNCTION update_product_rating();
 ```
 
 </td>
 </tr>
 </table>
 
-**Table 26:** Trigger to Update Product Rating
+**Table 24:** Trigger to Update Product Rating
 
 <table>
   <tr>
@@ -494,7 +495,7 @@ FOR EACH ROW EXECUTE FUNCTION update_product_rating();
   </tr>
   <tr>
     <th>Description</th>
-    <td>Since a transaction is required to prove the payment of an order, this trigger updates the status of an order to 'Waiting Delivery' when the transaction is markeded as 'Completed' and the amount matches the order price.</td>
+    <td>Since a transaction is required to prove the payment of an order, this trigger updates the status of an order to 'Waiting Delivery' when the transaction is marked as 'Completed' and the amount matches the order price.</td>
   </tr>
   <tr>
     <th colspan="2">SQL Code</th>
@@ -516,8 +517,9 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trigger_update_order_status
-AFTER INSERT ON transaction
-FOR EACH ROW
+    AFTER INSERT
+    ON transactions
+    FOR EACH ROW
 EXECUTE FUNCTION update_order_status();
 ```
 
@@ -525,7 +527,7 @@ EXECUTE FUNCTION update_order_status();
 </tr>
 </table>
 
-**Table 27:** Trigger to Update Order Status
+**Table 25:** Trigger to Update Order Status
 
 <table>
   <tr>
@@ -534,7 +536,7 @@ EXECUTE FUNCTION update_order_status();
   </tr>
   <tr>
     <th>Description</th>
-    <td>When a product is marked as 'Delivered', this trigger sets the deliver date to the current timestamp.</td>
+    <td>Ensures that a product has sufficient stock available before it can be added to the shopping cart and proceed to checkout.</td>
   </tr>
   <tr>
     <th colspan="2">SQL Code</th>
@@ -543,27 +545,28 @@ EXECUTE FUNCTION update_order_status();
     <td colspan="2">
   
 ```sql
-CREATE OR REPLACE FUNCTION set_deliver_date()
+CREATE OR REPLACE FUNCTION ensure_cart_stock()
 RETURNS TRIGGER AS $$
 BEGIN
-    IF NEW.status = 'Delivered' THEN
-        NEW.deliver_date = now();
+    IF (SELECT COUNT(*) FROM product_keys WHERE product_id = NEW.product_id AND order_id IS NULL) < NEW.quantity THEN
+        RAISE EXCEPTION 'Not enough stock available for product ID %.', NEW.product_id;
     END IF;
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER trigger_set_deliver_date
-BEFORE UPDATE ON orders
-FOR EACH ROW
-EXECUTE FUNCTION set_deliver_date();
+CREATE TRIGGER trigger_ensure_cart_stock
+    BEFORE INSERT OR UPDATE
+    ON shopping_cart
+    FOR EACH ROW
+EXECUTE FUNCTION ensure_cart_stock();
 ```
 
 </td>
 </tr>
 </table>
 
-**Table 28:** Trigger to Set Deliver Date
+**Table 26:** Trigger to Check Stock of Keys
 
 ### 4. Transactions
 
@@ -571,7 +574,11 @@ This section outlines the critical transactions implemented in the database to e
 
 <table>
 <tr>
-<th>Transaction Name</th>
+<th>Transaction</th>
+<td>TRAN01</td>
+</tr>
+<tr>
+<th>Description</th>
 <td>Delete User</td>
 </tr>
 <tr>
@@ -580,7 +587,7 @@ This section outlines the critical transactions implemented in the database to e
 </tr>
 <tr>
 <th>Isolation Level</th>
-<td>SERIALIZABLE</td>
+<td>SERIALIZABLE READ</td>
 </tr>
 <tr>
 <th colspan="2">Complete SQL Code</th>
@@ -589,124 +596,43 @@ This section outlines the critical transactions implemented in the database to e
 <td colspan="2">
 
 ```sql
-CREATE OR REPLACE PROCEDURE delete_user(user_to_delete INT)
-LANGUAGE plpgsql
-AS $$
-BEGIN
-    BEGIN TRANSACTION;
-    SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ;
+BEGIN TRANSACTION;
 
-    DELETE FROM notified
-    WHERE user_id = user_to_delete;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ;
 
-    UPDATE review
-    SET user_id = 1
-    WHERE user_id = user_to_delete;
+DELETE FROM notified
+WHERE user_id = user_to_delete;
 
-    DELETE FROM wishlist
-    WHERE user_id = user_to_delete;
+UPDATE review
+SET user_id = 1
+WHERE user_id = user_to_delete;
 
-    DELETE FROM shopping_cart
-    WHERE user_id = user_to_delete;
+DELETE FROM wishlist
+WHERE user_id = user_to_delete;
 
-    DELETE FROM payment_methods
-    WHERE user_id = user_to_delete;
+DELETE FROM shopping_cart
+WHERE user_id = user_to_delete;
 
-    UPDATE orders
-    SET user_id = 1
-    WHERE user_id = user_to_delete;
+DELETE FROM payment_methods
+WHERE user_id = user_to_delete;
 
-    DELETE FROM authenticated
-    WHERE id = user_to_delete;
+UPDATE orders
+SET user_id = 1
+WHERE user_id = user_to_delete;
 
-    COMMIT;
-    END TRANSACTION;
+DELETE FROM authenticated
+WHERE id = user_to_delete;
 
-    RAISE NOTICE 'User % was deleted successfully', user_to_delete;
+COMMIT;
 
-EXCEPTION
-    WHEN OTHERS THEN
-        RAISE EXCEPTION 'Error occurred while deleting user %: %', user_to_delete, SQLERRM;
-END;
-$$;
+END TRANSACTION;
 ```
 
 </td>
 </tr>
 </table>
 
-**Table 29:** Transaction to Delete User
-
-<table>
-<tr>
-<th>Transaction Name</th>
-<td>Apply Promotion to All Products</td>
-</tr>
-<tr>
-<th>Justification</th>
-<td>This transaction applies any active discount to all eligible products, updating prices based on a specified discount rate.</td>
-</tr>
-<tr>
-<th>Isolation Level</th>
-<td>READ COMMITTED</td>
-</tr>
-<tr>
-<th colspan="2">Complete SQL Code</th>
-</tr>
-<tr>
-<td colspan="2">
-
-```sql
-CREATE OR REPLACE PROCEDURE apply_promotion_price()
-LANGUAGE plpgsql
-AS $$
-DECLARE
-    original_price DECIMAL(5,2);
-    discount_percentage DECIMAL(3,2);
-    start_date TIMESTAMP;
-    end_date TIMESTAMP;
-    promotion_id INT;
-    product_rec RECORD;
-BEGIN
-    BEGIN TRANSACTION;
-    SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
-
-    FOR product_rec IN 
-        SELECT p.id, p.price, d.percentage, d.start_date, d.end_date
-        FROM product p
-        JOIN discount d ON p.discount_id = d.id
-        WHERE d.start_date <= CURRENT_TIMESTAMP AND d.end_date >= CURRENT_TIMESTAMP
-    LOOP
-        original_price := product_rec.price;
-        discount_percentage := product_rec.percentage;
-
-        UPDATE product
-        SET price = original_price * (1 - discount_percentage)
-        WHERE id = product_rec.id;
-
-        RAISE NOTICE 'Applied discount of % to product %: new price is %', 
-                     discount_percentage, product_rec.id, original_price * (1 - discount_percentage);
-    END LOOP;
-
-    IF NOT FOUND THEN
-        RAISE NOTICE 'No active promotions; no products were updated.';
-    END IF;
-
-    COMMIT;
-    END TRANSACTION;
-
-EXCEPTION
-    WHEN OTHERS THEN
-        RAISE EXCEPTION 'Error applying promotions: %', SQLERRM;
-END;
-$$;
-```
-
-</td>
-</tr>
-</table>
-
-**Table 30:** Transaction to Apply Promotion to All Products
+**Table 27:** Transaction to Delete User
 
 ## Annex A. SQL Code
 
@@ -1035,29 +961,6 @@ CREATE TRIGGER trigger_ensure_cart_stock
     ON shopping_cart
     FOR EACH ROW
 EXECUTE FUNCTION ensure_cart_stock();
-
--- TRIGGER04
-
-CREATE FUNCTION ensure_discount_overlap()
-RETURNS TRIGGER AS $$
-DECLARE
-    overlap_counter INT;
-BEGIN
-    SELECT COUNT(*) INTO overlap_counter
-    FROM discounts
-    WHERE promotion_id = NEW.promotion_id AND NEW.start_date < end_date;
-
-    IF overlap_counter != 0 THEN
-        RAISE EXCEPTION 'Overlapping discounts detected for promotion ID %.', NEW.promotion_id;
-    END IF;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_ensure_discount_overlap
-    BEFORE INSERT OR UPDATE
-    ON discounts
-    FOR EACH ROW
-EXECUTE FUNCTION ensure_discount_overlap();
 ```
 
 ### A.2. Database Population
@@ -1350,6 +1253,13 @@ Here are the changes made to the different submissions of the document:
 3. **Add Class Diagram - User Table**
    *Afonso Machado Neves, (19/11/2024)*
    - Updated the A4 Class Diagram merging all the users tables.
+
+4. **Update A6 - User Table**
+   *Afonso Machado Neves, (19/11/2024)*
+   - Updated the database workload table.
+   - Updated the indices, changing the tables names to fit the new ones.
+   - Replaced one trigger since it didn't made much sense.
+   - Updated the TRAN01 SQL code and removed the second transaction.
 
 ---
 
