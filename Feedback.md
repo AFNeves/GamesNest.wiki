@@ -1,28 +1,28 @@
-ER:
+**ER:**
 - Editor of submitted document not identified
 
-A1:
+**A1:**
 - Advanced search features not mentioned
 - Project title not presented in headline
 - Not all core features are described
 - Not all topic features are described
 
-A2:
+**A2:**
 - Generalization wrongly presented, arrow should only have the contour (not a black arrow)
 - As authenticated user should be a generalization, other roles actores should been introduced
 - No business rule for date validation
 
-A3:
+**A3:**
 - Only Search page, not Search Results
 - Only view profile page, no edit profile page
 - No View Product Category page
 - Navigation structure could be clearer
 
-EBD:
+**EBD:**
 - No EBD tag was defined
 - Includes revision history section, but does not include any actual content
 
-A4:
+**A4:**
 - No generalization is represented
 - Roles are not entirely defined, no directionality is presented on associations
 - Not all business rules are represented (e.g., limit the number of purchases, BR07?)
@@ -31,7 +31,7 @@ A4:
 - No 1-1 associations are defined
 - Associations do not support all user stories (e.g., Preordering Games, US327?)
 
-A5:
+**A5:**
 - Code executed without errors
 - No justification for normal form is presented
 - FKs not represented in N-Ns with the correct format in compact notation
@@ -39,7 +39,7 @@ A5:
 - No 1-1 associations are defined
 - Generalization could be improved (e.g., why first name, last name, password, email, and username attributes are not in Users the table?)
 
-A6:
+**A6:**
 - Code executed without errors
 - Indexes are proposed to PKs (e.g., user_id, order_id, product_id)
 - In FTS, field weighting is provided in the code, but not mentioned in the index text
