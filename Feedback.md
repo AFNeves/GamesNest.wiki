@@ -17,3 +17,30 @@ A3:
 - Only view profile page, no edit profile page
 - No View Product Category page
 - Navigation structure could be clearer
+
+EBD:
+- No EBD tag was defined
+- Includes revision history section, but does not include any actual content
+
+A4:
+- No generalization is represented
+- Roles are not entirely defined, no directionality is presented on associations
+- Not all business rules are represented (e.g., limit the number of purchases, BR07?)
+- Classes do not support all user stories (e.g., Preordering Games, US327?)
+- Not null associations are not defined in diagram
+- No 1-1 associations are defined
+- Associations do not support all user stories (e.g., Preordering Games, US327?)
+
+A5:
+- Code executed without errors
+- No justification for normal form is presented
+- FKs not represented in N-Ns with the correct format in compact notation
+- Use of NN and DF for FKs not correct in compact notation (e.g., user_id in order relation)
+- No 1-1 associations are defined
+- Generalization could be improved (e.g., why first name, last name, password, email, and username attributes are not in Users the table?)
+
+A6:
+- Code executed without errors
+- Indexes are proposed to PKs (e.g., user_id, order_id, product_id)
+- In FTS, field weighting is provided in the code, but not mentioned in the index text
+- Amount of transactions could be further improved
