@@ -8,7 +8,19 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ### 1. Overview
 
-> Identify and overview the modules that will be part of the application.
+A brief analysis of the web application will be presented here, dividing it into the most relevant modules. Each module represents a distinct area of functionality within the system. The necessary resources for each module will be detailed later in the **OpenAPI specification**.
+
+
+## Modules
+
+| **Module** | **Name**                                  | **Description**                                                             |
+|------------|-------------------------------------------|-----------------------------------------------------------------------------|
+| M01        | Authentication and Individual Profile    | Handles user login, registration, profile viewing, and editing functionality. |
+| M02        | Reviews, Wishlist, and Shopping Cart     | Manages product reviews, wishlists, and shopping cart actions.              |
+| M03        | User Administration and Static Pages     | Provides user administration tools and static page management.              |
+| M04        | Product and Product Keys                 | Handles product listings, details, and key assignment functionality.        |
+| M05        | Discounts and Promotions                 | Manages creation and application of discounts and promotional offers.       |
+| M06        | Orders and Transactions                  | Covers order placement, transaction management, and payment processing.     |
 
 ### 2. Permissions
 
