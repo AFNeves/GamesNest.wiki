@@ -749,7 +749,7 @@ paths:
 
 ## A8: Vertical prototype
 
-The vertical prototype includes the development of the features specified as required in both the common and specific requirements.
+The vertical prototype includes the development of key features and functionalities, encompassing both common and specific requirements.
 
 ### 1. Implemented Features
 
