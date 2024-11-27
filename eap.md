@@ -4,7 +4,7 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ## A7: Web Resources Specification
 
-> Brief presentation of the artifact's goals.
+The objective of A7: Web Resources Specification is to define the architecture of the web application to be developed. This includes organizing resources into groups, detailing the properties of each resource, and specifying the required format for JSON responses. The provided specification will comply with the OpenAPI standard in YAML format.
 
 ### 1. Overview
 
@@ -24,11 +24,17 @@ A brief analysis of the web application will be presented here, dividing it into
 
 ### 2. Permissions
 
-> Define the permissions used by each module, necessary to access its data and features.
+The API defines specific access levels for various resources:
+
+| Permission | Description                                    |
+|------------|------------------------------------------------|
+| **PUB**    | Unauthenticated users without privileges.     |
+| **OWN**    | Authenticated users owning the resource.      |
+| **ADM**    | System administrators.                        |
 
 ### 3. OpenAPI Specification
 
-> OpenAPI specification in YAML format to describe the vertical prototype's web resources.
+OpenAPI specification in YAML format to describe the web application's web resources.
 
 > Link to the `a7_openapi.yaml` file in the group's repository.
 
