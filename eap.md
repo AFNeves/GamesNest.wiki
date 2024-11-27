@@ -794,7 +794,14 @@ The implemented user stories can be found here
 
 ### 2. Prototype
 
-> Command to start the Docker image from the group's Container Registry. User credentials necessary to test all features. Link to the source code in the group's Git repository.
+Credentials:
+
+- Admin User: tiagocunha@admin.com / FETiago24CunhaUP
+- Regular User: tiagocunha@client.com / FETiago24CunhaUP
+
+The submitted version of the code is available at
+
+https://gitlab.up.pt/lbaw/lbaw2425/lbaw24105
 
 ---
 
