@@ -748,13 +748,13 @@ paths:
 
 ## A8: Vertical prototype
 
-> Brief presentation of the artifact goals.
+The vertical prototype includes the development of the features specified as required in both the common and specific requirements.
 
 ### 1. Implemented Features
 
 #### 1.1. Implemented User Stories
 
-> Identify the user stories that were implemented in the prototype.
+The implemented user stories can be found here
 
 | User Story reference | Name | Priority | Responsible | Description |
 |----------------------|------|----------|-------------|-------------|
