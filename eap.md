@@ -31,6 +31,7 @@ The API defines specific access levels for various resources:
 | **PUB**    | Unauthenticated users without privileges.     |
 | **OWN**    | Authenticated users owning the resource.      |
 | **ADM**    | System administrators.                        |
+| **USR**    | Authenticated users with privileges           |
 
 ### 3. OpenAPI Specification
 
