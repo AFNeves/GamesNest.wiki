@@ -37,7 +37,7 @@ The API defines specific access levels for various resources:
 
 OpenAPI specification in YAML format to describe the web application's web resources.
 
-> Link to the `a7_openapi.yaml` file in the group's repository.
+Link to the a7_openapi.yaml file in the group's repository: [GamesNest OpenAPI Specification](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24105/-/tree/main/public/openapi?ref_type=heads)
 
 ```yaml
 openapi: 3.0.0
@@ -779,19 +779,49 @@ The implemented user stories can be found here
 
 #### 1.2. Implemented Web Resources
 
-> Identify the web resources that were implemented in the prototype.
+The implemented web resources are described here:
 
-> Module M01: Module Name
+## Web Resource Reference
 
-| Web Resource Reference | URL |
-|------------------------|-----|
-| R01: Web resource name | URL to access the web resource |
+### M01: Authentication and Individual Profile
 
-...
+| Resource ID | URL                                   |
+|-------------|---------------------------------------|
+| R101        | GET /login                            |
+| R102        | POST /login                           |
+| R103        | GET /logout                           |
+| R104        | GET /register                         |
+| R105        | POST /register                        |
+| R106        | GET /profile/{id}                     |
+| R107        | GET /profile/{id}/edit_profile        |
+| R108        | POST /profile/{id}/edit_profile       |
 
-> Module M02: Module Name
+### M02: Reviews, Wishlist, and Shopping Cart
 
-...
+| Resource ID | URL              |
+|-------------|------------------|
+| R201        | GET /view_cart   |
+| R202        | PUT /view_cart   |
+| R203        | GET /checkout    |
+
+
+### M04: Product and Product Keys
+
+| Resource ID | URL                   |
+|-------------|-----------------------|
+| R401        | GET /products/{id}    |
+| R402        | GET /products         |
+| R403        | GET /keys/{id}        |
+
+
+### M06: Orders and Transactions
+
+| Resource ID | URL                      |
+|-------------|--------------------------|
+| R601        | GET /orders/{id}         |
+| R602        | GET /order/{id}/details  |
+
+---
 
 ### 2. Prototype
 
