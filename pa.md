@@ -17,16 +17,18 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 > Administration URL: URL  
 
-| Username | Password |
-| -------- | -------- |
-| admin    | password |
+| Username     | Password        |
+| ------------ | --------------- |
+| TuxCommander | KernelPanic!123 |
 
 #### 2.2. User Credentials
 
-| Type          | Username  | Password |
-| ------------- | --------- | -------- |
-| basic account | user 1    | password |
-| news editor   | user 1    | password |
+| Username   | Password           |
+| ---------- | ------------------ |
+| AppleTree  | 1MoreThing...      |
+| MusketeerX | D0geC01nToDaMoon   |
+| MacroGates | W1nd0ws98?NoThanks |
+| ZuckerBro  | MetaVerse4Life$$   |
 
 ### 3. Application Help
 
