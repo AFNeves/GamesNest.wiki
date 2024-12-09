@@ -44,3 +44,19 @@
 - Indexes are proposed to PKs (e.g., user_id, order_id, product_id)
 - In FTS, field weighting is provided in the code, but not mentioned in the index text
 - Amount of transactions could be further improved
+
+**EAP:**
+- Revision History not present or without meaningful data
+
+**A7:**
+- Granularity of modules could be further improved (e.g., Search Module, Static Pages Module, Individual Profile, etc.)
+- M03 and M05 resources not specified in YAML
+- Description of permission could be further improved
+
+**A8:**
+- Serious problems with routes (manual URL was required to access login page)
+- Wrong credentials (required registration of user account)
+- UI template requires deep attention, almost unusable (CSS problems?? Text is invisible...)
+- No AJAX or API features are implemented
+- No delete feature implemented
+- Limited access to admin page
