@@ -36,7 +36,7 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ### 4. Input Validation
 
-> Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.  
+> Data was validated both on the client and server side, for example: on the client side passwords have a minimum size and on the server side, inputs from forms are validated for their data type. 
 
 ### 5. Check Accessibility and Usability
 
