@@ -4,7 +4,7 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ## A9: Product
 
-> Brief presentation of the product developed.  
+> GamesNest is an online marketplace designed for gamers to easily and securely buy digital game keys for platforms like Steam, Epic Games, and Origin. A clean, user-friendly interface, simplifies the shopping experience by offering essential features like reviews and secure payments. Tailored for casual and advanced users, GamesNest prioritizes accessibility and efficiency, making it the go-to platform for hassle-free game purchases. 
 
 ### 1. Installation
 
