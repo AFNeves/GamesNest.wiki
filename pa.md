@@ -8,8 +8,7 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository.  
-> Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database.  
+`docker run -d --name lbaw24105 -p 8001:80 gitlab.up.pt:5050/lbaw/lbaw2425/lbaw24105`
 
 ### 2. Usage
 
