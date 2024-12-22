@@ -54,7 +54,7 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
+> Some changes were made to the requirements specification, specially regarding the site architecture.  
 
 ### 8. Implementation Details
 
