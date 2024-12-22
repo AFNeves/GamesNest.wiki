@@ -15,7 +15,7 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL  
+> Administration URL: http://localhost:8001/admin  
 
 | Username     | Password        |
 | ------------ | --------------- |
