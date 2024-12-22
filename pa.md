@@ -71,12 +71,71 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 > The owner of the user story should have the name in **bold**.
 > This table should be updated when a user story is completed and another one started. 
 
-| US Identifier | Name    | Module | Priority                       | Team Members               | State  |
-| ------------- | ------- | ------ | ------------------------------ | -------------------------- | ------ |
-|  US01          | US Name 1 | Module A | High | **John Silva**, Ana Alice   |  100%  |
-|  US02          | US Name 2 | Module A | Medium | **Ana Alice**, John Silva                 |   75%  | 
-|  US03          | US Name 3 | Module B | Low | **Francisco Alves**                 |   5%  | 
-|  US04          | US Name 4 | Module A | Low | -                 |   0%  | 
+| Identifier | Name                             | Priority | Responsible | State |
+| ---------- | -------------------------------- | -------- | ----------- | ----- |
+| US101      | View Products List               | High     | Afonso      | 100%   |
+| US102      | View Product Details             | High     | Afonso      | 100%   |
+| US103      | Exact Match Search               | High     | Afonso       | 100%   |
+| US104      | Full-Text Search                 | High     | Afonso       | 100%   |
+| US105      | Add Product to Shopping Cart     | High     | Victor       | 100%   |
+| US106      | Manage Shopping Cart             | High     | Victor       | 100%   |
+| US107      | Browse Product Categories        | Medium   | André      | 100%   |
+| US108      | View Product Reviews             | Medium   | Beatriz      | 100%   |
+| US109      | Contextual Error Messages        | Medium   | Afonso      | 100%   |
+| US110      | Search over Multiple Attributes  | Medium   | André       | 100%   |
+| US111      | Search Filtering                 | Medium   | André       | 100%   |
+| US112      | About Us                         | Medium   | Victor     | 100%   |
+| US113      | FAQ                              | Medium   | Victor     | 100%   |
+| US114      | Main Feature List                | Medium   | -     | 0%   |
+| US115      | Contact Information              | Medium   | Victor     | 100%   |
+| US116      | Placeholders in Form Inputs      | Medium   | Afonso     | 100%   |
+| US117      | Contextual Help                  | Medium   | Afonso      | 100%   |
+| US118      | Ordering of Results              | Low      | -      | 0%   |
+| US119      | Best Sellers                     | Low      | -     | 0%   |
+| US120      | Change Language                  | Low      | -    | 0%   |
+| US121      | Subscribe to Newsletter          | Low      | - | 0%   |
+| US201      | Login                            | High     | Beatriz      | 100%   |
+| US202      | Registration                     | High     | Beatriz      | 100%   |
+| US301      | Logout                           | High     | Beatriz      | 100%   |
+| US302      | View Profile                     | High     | André      | 100%   |
+| US303      | Edit Profile                     | High     | André      | 100%   |
+| US304      | View Purchase History            | High     | André      | 100%   |
+| US305      | View Key Inventory               | High     | André      | 100%   |
+| US306      | Checkout                         | High     | Victor       | 80%   |
+| US307      | Recover Password                 | Medium   | Beatriz      | 100%   |
+| US308      | Delete Account                   | Medium   | Afonso      | 100%   |
+| US309      | Support Profile Picture          | Medium   | Afonso      | 100%   |
+| US310      | Track Order                      | Medium   | André       | 100%   |
+| US311      | Cancel Order                     | Medium   | André       | 100%   |
+| US312      | Payment Approved                 | Medium   | -   | 0%   |
+| US313      | Change in Order Processing Stage | Medium   | -   | 0%   |
+| US314      | Product in Wishlist Available    | Medium   | -   | 0%   |
+| US315      | Product on Cart Price Change     | Medium   | -     | 0%   |
+| US316      | Product on Wishlist Discounted   | Medium   | -     | 0%   |
+| US317      | Review Product                   | Medium   | Beatriz     | 100%   |
+| US318      | Edit Review                      | Medium   | Beatriz     | 100%   |
+| US319      | Remove Review                    | Medium   | Beatriz     | 100%   |
+| US320      | Add Product to Wishlist          | Medium   | André      | 100%   |
+| US321      | Manage Wishlist                  | Medium   | André      | 100%   |
+| US322      | Have Product Recommendations     | Low      | -    | 0%   |
+| US323      | Use Account Credits              | Low      | -    | 0%   |
+| US324      | Manage Multiple Payment Methods  | Low      | -      | 0%   |
+| US325      | Appeal for Unblock               | Low      | -    | 0%   |
+| US326      | Report Review                    | Low      | -    | 0%   |
+| US327      | Preordering Games                | Low      | -     | 0%   |
+| US401      | Administer User Accounts         | High     | Afonso      | 100%   |
+| US402      | Administrator Accounts           | Medium   | Afonso      | 100%   |
+| US403      | Block and Unblock User Accounts  | Medium   | Afonso      | 100%   |
+| US404      | Delete User Accounts             | Medium   | Afonso      | 100%   |
+| US405      | Add / Remove Product Listing     | Medium   | Afonso      | 100%   |
+| US406      | Edit Product Information         | Medium   | Afonso      | 100%   |
+| US407      | Manage Products Stock            | Medium   | Afonso      | 100%   |
+| US408      | Manage Product Categories        | Medium   | Afonso      | 100%   |
+| US409      | View Users’ Purchase History     | Medium   | Afonso      | 100% |
+| US410      | Manage Order Status              | Medium   | Afonso      | 100% |
+| US411      | View Sales Statistics            | Low      | -     | 0%   |
+| US412      | Manage Product Discounts         | Low      | -     | 0%   |
+| US413      | Manage Reports                   | Low      | -      | 0%   |
 
 ---
 
