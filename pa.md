@@ -32,7 +32,7 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.  
+> Error messages for the user were implemented to help them navigate the site, for example when filtering products by their price, it will throw an error if the minimum price is higher than the max price.  
 
 ### 4. Input Validation
 
