@@ -14,8 +14,6 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 #### 2.1. Administration Credentials
 
-> Administration URL: http://localhost:8001/admin  
-
 | Username     | Password        |
 | ------------ | --------------- |
 | TuxCommander | KernelPanic!123 |
@@ -134,13 +132,12 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ## A10: Presentation
  
-> This artifact corresponds to the presentation of the product.
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
->
-> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+> GamesNest is an inline markplace for digital game keys for popular platforms like Steam, Epic, etc. With focus on simplicity and security our platform offers a clean, user-friendly interface. Users can browse and extensive catalog of games, vier product details and complete their purschases with secure payment methids.
+
+> In this platform you will have access to a wishlist to track you desired games, a profile to manage on your own, full purchases history and key iventory. Advance filtering and category browsing are also avaiable at GamesNest. 
 
 ### 2. Video presentation
 
