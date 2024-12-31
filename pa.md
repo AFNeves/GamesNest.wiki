@@ -141,10 +141,9 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbawYYgg.mp4 file.
+![screen_shot video](uploads/ec033a04ca592cce3a141b05da6d02e8/image.png)
 
-> - Upload the lbawYYgg.mp4 file to Moodle.
-> - The video must not exceed 2 minutes.
+https://gitlab.up.pt/lbaw/lbaw2425/lbaw24105/-/blob/main/public/videos/lbaw24105.mp4
 
 ---
 
