@@ -60,3 +60,13 @@
 - No AJAX or API features are implemented
 - No delete feature implemented
 - Limited access to admin page
+
+**A9:**
+- Some routes not correctly implemented (e.g., search bar returns 403 error, Checkout cart returns 400 error, 500 error when navigating categories)
+- Full text search cannot be tested (e.g., 403 Error)
+- README.md was not updated
+- Revision history section with changes to A2 and A7 not included
+- HTML and CSS validation reports not provided
+- Usability and Accessibility reports not provided
+- Not all medium US were implemented
+- Code comments could be improved
