@@ -15,12 +15,10 @@ GamesNest is an online marketplace designed for gamers to easily and securely bu
 
 ## Team
 
-- **Afonso Neves** — up202108884@up.pt
-- **André Pinto** — up202108856@up.pt
-- **Beatriz Oliveira** — up202204353@up.pt
-- **Victor Velasco** — up202401431@up.pt
+* Afonso Neves, up202108884@up.pt
+* André Pinto, up202108856@up.pt
+* Beatriz Oliveira, up202204353@up.pt
+* Victor Velasco, up202401431@up.pt
 
----
-
-**GROUP24105**  
-*03/10/2024*
+***
+GROUP24105, 03/10/2024
