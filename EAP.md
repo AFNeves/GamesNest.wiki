@@ -834,7 +834,7 @@ The submitted version of the vertical prototype is available at the following re
 [https://github.com/AFNeves/GamesNest/tree/b9da77a6682483a9f3b45c10097d050fbc9ebefb](https://github.com/AFNeves/GamesNest/tree/b9da77a6682483a9f3b45c10097d050fbc9ebefb)
 
 ***
-GROUP24105, 04/11/2024
+GROUP24105, 28/11/2024
 
 * Afonso Neves, up202108884@up.pt (Editor)
 * André Pinto, up202108856@up.pt
