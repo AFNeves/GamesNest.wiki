@@ -8,10 +8,7 @@ The objective of A7: Web Resources Specification is to define the architecture o
 
 ### 1. Overview
 
-A brief analysis of the web application will be presented here, dividing it into the most relevant modules. Each module represents a distinct area of functionality within the system. The necessary resources for each module will be detailed later in the **OpenAPI specification**.
-
-
-## Modules
+Below is a concise analysis of the web application, structured by its primary modules. Each module encapsulates a core area of functionality, ensuring a clear separation of concerns and streamlined development. The specific web resources associated with each module are defined in detail in the **OpenAPI specification** section.
 
 | **Module** | **Name**                                  | **Description**                                                             |
 |------------|-------------------------------------------|-----------------------------------------------------------------------------|
@@ -22,25 +19,29 @@ A brief analysis of the web application will be presented here, dividing it into
 | M05        | Discounts and Promotions                 | Manages creation and application of discounts and promotional offers.       |
 | M06        | Orders and Transactions                  | Covers order placement, transaction management, and payment processing.     |
 
+**Table 1:** GamesNest OpenAPI Modules
+
 ### 2. Permissions
 
-The API defines specific access levels for various resources:
+The API specifies distinct access levels for different resources to ensure appropriate authorization and security:
 
-| Permission | Description                                    |
-|------------|------------------------------------------------|
-| **PUB**    | Unauthenticated users without privileges.     |
-| **OWN**    | Authenticated users owning the resource.      |
-| **ADM**    | System administrators.                        |
-| **USR**    | Authenticated users with privileges           |
+| **Permission** | **Description**                               |
+|----------------|-----------------------------------------------|
+| **PUB**        | Unauthenticated users without privileges.     |
+| **OWN**        | Authenticated users owning the resource.      |
+| **ADM**        | System administrators.                        |
+| **USR**        | Authenticated users with privileges           |
+
+**Table 2:** GamesNest OpenAPI Permissions
 
 ### 3. OpenAPI Specification
 
-OpenAPI specification in YAML format to describe the web application's web resources.
+The OpenAPI specification below provides a comprehensive YAML description of the web application's web resources, ensuring clarity and consistency for API consumers and developers.
 
-Link to the a7_openapi.yaml file in the group's repository: [GamesNest OpenAPI Specification](https://gitlab.up.pt/lbaw/lbaw2425/lbaw24105/-/tree/main/public/openapi?ref_type=heads)
+For the latest and most detailed version, refer to the official YAML file in the group's repository: [GamesNest OpenAPI Specification](https://github.com/AFNeves/GamesNest/blob/main/public/openapi/a7_openapi.yaml)
 
 ```yaml
-openapi: 3.0.0
+openapi: '3.0.0'
 
 info:
   version: '1.0'
@@ -490,8 +491,6 @@ paths:
                             type: number
                             format: float
 
-    #add order/{id}/details
-
   /order/{id}/details:
     get:
       operationId: R602
@@ -745,17 +744,15 @@ paths:
                   cartTotal: 59.98
 ```
 
----
+## A8: Vertical Prototype
 
-## A8: Vertical prototype
-
-The vertical prototype includes the development of key features and functionalities, encompassing both common and specific requirements.
+The vertical prototype demonstrates the implementation of essential features, covering both general and specific requirements of the GamesNest platform.
 
 ### 1. Implemented Features
 
 #### 1.1. Implemented User Stories
 
-The implemented user stories can be found here
+The following user stories have been implemented as part of the vertical prototype, ensuring core functionality and a seamless user experience.
 
 | User Story reference | Name | Priority | Responsible | Description |
 |----------------------|------|----------|-------------|-------------|
@@ -775,15 +772,11 @@ The implemented user stories can be found here
 | US306 | Checkout | High | Victor | As an Authenticated User, I want to complete the checkout process smoothly, so that I can finalize my purchase and receive the products I’ve selected. |
 | US401 | Administer User Accounts | High | Afonso | As an Administrator, I want to be able to search, view, edit, and create user accounts, so that I can manage the user's account database more efficiently. |
 
-...
+**Table 3:** GamesNest Implemented User Stories
 
 #### 1.2. Implemented Web Resources
 
-The implemented web resources are described here:
-
-## Web Resource Reference
-
-### M01: Authentication and Individual Profile
+Below is a summary table of the implemented web resources, detailing their resource IDs and corresponding endpoint URLs:
 
 | Resource ID | URL                                   |
 |-------------|---------------------------------------|
@@ -796,7 +789,7 @@ The implemented web resources are described here:
 | R107        | GET /profile/{id}/edit_profile        |
 | R108        | POST /profile/{id}/edit_profile       |
 
-### M02: Reviews, Wishlist, and Shopping Cart
+**Table 4:** M01: Authentication and Individual Profile
 
 | Resource ID | URL              |
 |-------------|------------------|
@@ -804,8 +797,7 @@ The implemented web resources are described here:
 | R202        | PUT /view_cart   |
 | R203        | GET /checkout    |
 
-
-### M04: Product and Product Keys
+**Table 5:** M02: Reviews, Wishlist, and Shopping Cart
 
 | Resource ID | URL                   |
 |-------------|-----------------------|
@@ -813,33 +805,35 @@ The implemented web resources are described here:
 | R402        | GET /products         |
 | R403        | GET /keys/{id}        |
 
-
-### M06: Orders and Transactions
+**Table 6:** M04: Product and Product Keys
 
 | Resource ID | URL                      |
 |-------------|--------------------------|
 | R601        | GET /orders/{id}         |
 | R602        | GET /order/{id}/details  |
 
----
+**Table 7:** M06: Orders and Transactions
 
 ### 2. Prototype
 
-Credentials:
+#### Demo Credentials
 
-- Admin User: tiagocunha@admin.com / FETiago24CunhaUP
-- Regular User: tiagocunha@client.com / FETiago24CunhaUP
+To facilitate testing and demonstration, you may use the following credentials:
 
-The submitted version of the code is available at
+- **Administrator:**  
+  - Email: `tiagocunha@admin.com`  
+  - Password: `FETiago24CunhaUP`
+- **Regular User:**  
+  - Email: `tiagocunha@client.com`  
+  - Password: `FETiago24CunhaUP`
 
-https://gitlab.up.pt/lbaw/lbaw2425/lbaw24105
+#### Source Code
 
----
+The submitted version of the vertical prototype is available at the following repository and commit:
 
-## Revision History
+[https://github.com/AFNeves/GamesNest/tree/b9da77a6682483a9f3b45c10097d050fbc9ebefb](https://github.com/AFNeves/GamesNest/tree/b9da77a6682483a9f3b45c10097d050fbc9ebefb)
 
-This section documents the revision history of the database specification, including future updates. As this is the first version of the document, no changes have been made yet.
-
+***
 GROUP24105, 04/11/2024
 
 * Afonso Neves, up202108884@up.pt (Editor)
