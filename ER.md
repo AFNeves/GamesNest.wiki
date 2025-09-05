@@ -26,7 +26,7 @@ This artifact contains the specifications of the actors and their user stories. 
 
 The following actor diagram and accompanying table provide a detailed overview of the various actors interacting with the GamesNest system, outlining their roles and responsibilities within the platform.
 
-![](uploads/8bf54d27ecc74f02a2cbf534647e8944/image.png)
+![GamesNest Actors](uploads/8bf54d27ecc74f02a2cbf534647e8944/image.png)
 
 **Figure 1:** GamesNest Actors.
 
@@ -183,7 +183,7 @@ The Information Architecture artifact provides an overview of the system's struc
 
 The GamesNest system is structured into various modules, each serving specific roles for users and administrators. At its core, the **Homepage** connects users to key sections such as **Static Pages** (FAQ, Contact Us, About Us, and Main Features), **Authentication Pages** (Login and Registration), and **Product Browsing Pages** (including Dynamic Promotions, Catalog, Product Page, and Search). Users can manage their purchases through **Purchase Pages** (Checkout and Shopping Cart) and their profiles, orders, key inventory, and wishlists via **User Pages**. **Admin Pages** offer tools for administrators to handle orders, product management, user accounts, and access reports.
 
-![A3_Sitemap](uploads/b737729d9fdcaeff62568216c80e3cd9/A3_Sitemap.png)
+![GamesNest Sitemap](uploads/b737729d9fdcaeff62568216c80e3cd9/A3_Sitemap.png)
 
 **Figure 2:** GamesNest Sitemap.
 
@@ -193,7 +193,7 @@ For the GamesNest system, the wireframes for the Homepage and the Product Page a
 
 #### UI01: Homepage
 
-![Untitled](uploads/2d8b63453765118d2e90699dcac45894/Untitled.png)
+![GamesNest Homepage](uploads/2d8b63453765118d2e90699dcac45894/Untitled.png)
 
 **Figure 3:** GamesNest Homepage.
 
@@ -204,7 +204,7 @@ For the GamesNest system, the wireframes for the Homepage and the Product Page a
 
 #### UI02: Product Page
 
-![ProductPage](uploads/5e15f53019f4dcaf50d699654eb77f68/ProductPage.png)
+![GamesNest ProductPage](uploads/5e15f53019f4dcaf50d699654eb77f68/ProductPage.png)
 
 **Figure 4:** GamesNest Product Page.
 
