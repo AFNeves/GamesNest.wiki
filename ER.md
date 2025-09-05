@@ -26,7 +26,7 @@ This artifact contains the specifications of the actors and their user stories. 
 
 The following actor diagram and accompanying table provide a detailed overview of the various actors interacting with the GamesNest system, outlining their roles and responsibilities within the platform.
 
-![GamesNest Actors](uploads/8bf54d27ecc74f02a2cbf534647e8944/image.png)
+![GamesNest Actors](uploads/8bf54d27ecc74f02a2cbf534647e8944/A2_Actors.png)
 
 **Figure 1:** GamesNest Actors.
 
@@ -193,7 +193,7 @@ For the GamesNest system, the wireframes for the Homepage and the Product Page a
 
 #### UI01: Homepage
 
-![GamesNest Homepage](uploads/2d8b63453765118d2e90699dcac45894/Untitled.png)
+![GamesNest Homepage](uploads/2d8b63453765118d2e90699dcac45894/A3_Homepage.png)
 
 **Figure 3:** GamesNest Homepage.
 
@@ -204,7 +204,7 @@ For the GamesNest system, the wireframes for the Homepage and the Product Page a
 
 #### UI02: Product Page
 
-![GamesNest ProductPage](uploads/5e15f53019f4dcaf50d699654eb77f68/ProductPage.png)
+![GamesNest ProductPage](uploads/5e15f53019f4dcaf50d699654eb77f68/A3_ProductPage.png)
 
 **Figure 4:** GamesNest Product Page.
 
