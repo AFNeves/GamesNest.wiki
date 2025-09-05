@@ -34,6 +34,8 @@ Below are example credentials for accessing the platform as an administrator or 
 | ------------ | ---------------- |
 | TuxCommander | KernelPanic!123  |
 
+**Table 1:** GamesNest Administrator Account
+
 #### 2.2. Test User Accounts
 
 | Username    | Password            |
@@ -42,6 +44,8 @@ Below are example credentials for accessing the platform as an administrator or 
 | MusketeerX  | D0geC01nToDaMoon    |
 | MacroGates  | W1nd0ws98?NoThanks  |
 | ZuckerBro   | MetaVerse4Life$$    |
+
+**Table 2:** GamesNest Test User Accounts
 
 ### 3. Implementation Details
 
@@ -114,6 +118,8 @@ The table below shows the current progress of all user stories, including their 
 | US411      | View Sales Statistics            | Low      |             | 0%    |
 | US412      | Manage Product Discounts         | Low      |             | 0%    |
 | US413      | Manage Reports                   | Low      |             | 0%    |
+
+**Table 3:** GamesNest User Stories Progress
 
 ## A10: Presentation
 
