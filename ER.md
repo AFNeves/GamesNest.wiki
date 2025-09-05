@@ -26,7 +26,7 @@ This artifact contains the specifications of the actors and their user stories. 
 
 The following actor diagram and accompanying table provide a detailed overview of the various actors interacting with the GamesNest system, outlining their roles and responsibilities within the platform.
 
-![image](uploads/8bf54d27ecc74f02a2cbf534647e8944/image.png)
+![](uploads/8bf54d27ecc74f02a2cbf534647e8944/image.png)
 
 **Figure 1:** GamesNest Actors.
 
@@ -185,6 +185,8 @@ The GamesNest system is structured into various modules, each serving specific r
 
 ![A3_Sitemap](uploads/b737729d9fdcaeff62568216c80e3cd9/A3_Sitemap.png)
 
+**Figure 2:** GamesNest Sitemap.
+
 ### 2. Wireframes
 
 For the GamesNest system, the wireframes for the Homepage and the Product Page are presented in Figures 2 and 3, respectively.
@@ -193,7 +195,7 @@ For the GamesNest system, the wireframes for the Homepage and the Product Page a
 
 ![Untitled](uploads/2d8b63453765118d2e90699dcac45894/Untitled.png)
 
-**Figure 2:** GamesNest Homepage.
+**Figure 3:** GamesNest Homepage.
 
 1. Direct access to the search feature.
 2. Trending games section showing on the main page.
@@ -204,17 +206,12 @@ For the GamesNest system, the wireframes for the Homepage and the Product Page a
 
 ![ProductPage](uploads/5e15f53019f4dcaf50d699654eb77f68/ProductPage.png)
 
-**Figure 3:** GamesNest Product Page.
+**Figure 4:** GamesNest Product Page.
 
 1. Breadcrumbs to help to navigate the page.
 2. Button to wishlist the product.
 3. Button to add the product to the car.
 4. Arrows to help navigate through the game preview images.
-
-## Revision History
-
-This section documents the revision history of the database specification, including future updates.
-As this is the first version of the document, no changes have been made yet.
 
 ***
 GROUP24105, 08/10/2024
