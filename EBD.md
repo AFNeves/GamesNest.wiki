@@ -10,7 +10,7 @@ This artifact contains the identification and description of the entities and re
 
 The UML diagram in Figure 1 presents the main organizational entities, the relationships between them, attributes and their domains, and the multiplicity of relationships for the GamesNest platform.
 
-![A4ClassDiagramFinal4](uploads/5856d767f8fd41b64134a83711349ead/A4ClassDiagramFinal4.png)
+![GamesNest Class Diagram](uploads/5856d767f8fd41b64134a83711349ead/A4_ClassDiagram.png)
 
 **Figure 1:** GamesNest Conceptual Data Model.
 
